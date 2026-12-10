@@ -82,6 +82,37 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .fld p{margin:0;color:#d6e1f3}
 .fld.cli{background:rgba(251,191,36,.07);border-left:3px solid var(--warn);padding:8px 10px;border-radius:0 10px 10px 0}
 .fld.cli b{color:var(--warn)}
+.gal{display:flex;gap:8px;overflow-x:auto;padding:4px 0 6px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.gal-i{flex:0 0 auto;position:relative;width:128px;height:128px;border-radius:12px;overflow:hidden;border:1px solid var(--line);background:#0a0f1c;padding:0;scroll-snap-align:start;cursor:zoom-in}
+.gal-i img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
+.gal-k{position:absolute;left:5px;bottom:5px;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:99px;background:rgba(7,10,18,.82);color:#cfe0ff;letter-spacing:.2px}
+.gal-k.k0{color:#7ef0b0}.gal-k.k1{color:#7cc8ff}.gal-k.k2{color:#f5d28a}.gal-k.k3{color:#c7a6ff}
+.gal-msg{font-size:13px;color:var(--mut);padding:8px 0;line-height:1.45}
+.gal-src{font-weight:500;text-transform:none;letter-spacing:0;color:var(--mut);font-size:11px;margin-left:6px}
+.gal-links{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:4px;font-size:12.5px}
+.gal-links a{color:var(--acc);text-decoration:none}
+.gal-more{flex:0 0 auto;width:128px;height:128px;border-radius:12px;border:1px dashed var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-size:12px;color:var(--mut);text-align:center;padding:8px}
+.gal-more .spin.sm{margin:0}
+.gal-note{font-size:11.5px;color:var(--mut);margin-top:6px;line-height:1.4}
+.lnk{background:none;border:0;color:var(--acc);padding:0;font:inherit;text-decoration:underline;cursor:pointer}
+.spin.sm{width:14px;height:14px;border-width:2px;display:inline-block;vertical-align:-2px;margin-right:6px}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(3,5,10,.97);display:none;flex-direction:column}
+#lb.on{display:flex}
+.lb-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 12px 8px;color:#cfd9ea;font-size:13px}
+#lbCount{min-width:44px;font-variant-numeric:tabular-nums}
+#lbName{flex:1;text-align:center;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#lbX{background:rgba(255,255,255,.1);border:0;color:#fff;width:40px;height:40px;border-radius:50%;font-size:17px;cursor:pointer}
+.lb-stage{flex:1;position:relative;overflow:hidden;touch-action:none;display:flex;align-items:center;justify-content:center;min-height:0}
+#lbImg{max-width:100%;max-height:100%;object-fit:contain;transform-origin:center;user-select:none;-webkit-user-drag:none;background:#fff;will-change:transform}
+.lb-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.lb-nav{position:absolute;top:44%;width:40px;height:60px;border:0;background:rgba(20,28,48,.7);color:#fff;font-size:30px;line-height:1;border-radius:12px;z-index:2;cursor:pointer}
+.lb-nav.prev{left:6px}.lb-nav.next{right:6px}
+.lb-cap{padding:10px 14px calc(12px + env(safe-area-inset-bottom));max-height:34vh;overflow:auto;color:#d6e1f3;font-size:13.5px;border-top:1px solid rgba(255,255,255,.08)}
+.lb-cap .gal-k{position:static;display:inline-block}
+.lb-cap p{margin:6px 0}
+.lb-cap small{display:block;color:var(--mut);font-size:12px;margin-top:4px;line-height:1.4}
+.lb-cap a{color:var(--acc)}
+.lb-hint{opacity:.7}
 
 /* ---------- Panel de capas / vistas ---------- */
 .panel{position:absolute;right:70px;top:calc(112px + var(--sat));width:min(300px,calc(100vw - 86px));max-height:calc(100% - 140px);overflow-y:auto;background:rgba(13,20,36,.97);border:1px solid var(--line);border-radius:16px;padding:12px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.45)}
@@ -4112,6 +4143,497 @@ I('globo_ocular', {
   c: 'Ojo rojo con signos de alarma (dolor, baja de visión, fotofobia, pupila anómala) → oftalmología: glaucoma agudo (pupila media fija, ojo duro), uveítis, queratitis. Oclusión de la a. central de la retina (pérdida visual súbita indolora, mancha rojo cereza). Desprendimiento de retina (moscas volantes, destellos, cortina). III par: ojo «abajo y afuera» + ptosis ± midriasis. Horner: ptosis, miosis, anhidrosis. Quemadura química: irrigar ya.',
 });
 
+/* ---- 26_imagenes_mapa.js ---- */
+/* =====================================================================
+   IMÁGENES REALES: artículo de Wikipedia (inglés) de cada estructura.
+   Sus imágenes están alojadas en Wikimedia Commons y se cargan por enlace
+   (no se guardan en el archivo). Ver 27_imagenes.js
+   ===================================================================== */
+const WIKI = {
+  // ---- huesos ----
+  occipital: 'Occipital bone', esfenoides: 'Sphenoid bone', temporal: 'Temporal bone', frontal: 'Frontal bone', parietal: 'Parietal bone',
+  cigomatico: 'Zygomatic bone', maxilar: 'Maxilla', nasal: 'Nasal bone', orbita: 'Orbit (anatomy)', fosas_nasales: 'Nasal cavity',
+  mandibula: 'Mandible', dientes: 'Human tooth', hioides: 'Hyoid bone', atlas: 'Atlas (anatomy)', axis: 'Axis (anatomy)',
+  vert_cerv: 'Cervical vertebrae', vert_tor: 'Thoracic vertebrae', vert_lum: 'Lumbar vertebrae', disco: 'Intervertebral disc',
+  sacro: 'Sacrum', coccix: 'Coccyx', esternon: 'Sternum', costilla: 'Rib', cartilago_costal: 'Costal cartilage',
+  clavicula: 'Clavicle', escapula: 'Scapula', humero: 'Humerus', cubito: 'Ulna', radio: 'Radius (bone)',
+  escafoides: 'Scaphoid bone', semilunar: 'Lunate bone', piramidal: 'Triquetral bone', pisiforme: 'Pisiform bone',
+  trapecio: 'Trapezium (bone)', trapezoide: 'Trapezoid bone', grande: 'Capitate bone', ganchoso: 'Hamate bone',
+  metacarpianos: 'Metacarpal bones', falanges_mano: 'Phalanx bone', coxal: 'Hip bone', femur: 'Femur', rotula: 'Patella',
+  tibia: 'Tibia', perone: 'Fibula', astragalo: 'Talus bone', calcaneo: 'Calcaneus', navicular: 'Navicular bone',
+  cuboides: 'Cuboid bone', cuneiformes: 'Cuneiform bones', metatarsianos: 'Metatarsal bones', falanges_pie: 'Toe',
+  // ---- músculos ----
+  temporal_m: 'Temporalis muscle', masetero: 'Masseter muscle', frontal_m: 'Frontalis muscle', orbicular_ojo: 'Orbicularis oculi muscle',
+  orbicular_boca: 'Orbicularis oris muscle', cigomatico_mayor: 'Zygomaticus major muscle', ecm: 'Sternocleidomastoid muscle',
+  esplenio: 'Splenius capitis muscle', elevador_escapula: 'Levator scapulae muscle', escalenos: 'Scalene muscles',
+  infrahioideos: 'Infrahyoid muscles', trapecio_m: 'Trapezius', dorsal_ancho: 'Latissimus dorsi muscle',
+  romboide_menor: 'Rhomboid minor muscle', romboide_mayor: 'Rhomboid major muscle', erector_columna: 'Erector spinae muscles',
+  cuadrado_lumbar: 'Quadratus lumborum muscle', deltoides: 'Deltoid muscle', supraespinoso: 'Supraspinatus muscle',
+  infraespinoso: 'Infraspinatus muscle', redondo_menor: 'Teres minor muscle', redondo_mayor: 'Teres major muscle',
+  subescapular: 'Subscapularis muscle', pectoral_mayor: 'Pectoralis major muscle', pectoral_menor: 'Pectoralis minor muscle',
+  serrato_anterior: 'Serratus anterior muscle', diafragma: 'Thoracic diaphragm', recto_abdominal: 'Rectus abdominis muscle',
+  linea_alba: 'Linea alba (abdomen)', oblicuo_externo: 'Abdominal external oblique muscle', oblicuo_interno: 'Abdominal internal oblique muscle',
+  transverso_abdomen: 'Transverse abdominal muscle', ligamento_inguinal: 'Inguinal ligament', biceps: 'Biceps', braquial: 'Brachialis muscle',
+  coracobraquial: 'Coracobrachialis muscle', triceps: 'Triceps', pronador_redondo: 'Pronator teres muscle',
+  flexor_radial_carpo: 'Flexor carpi radialis muscle', palmar_largo: 'Palmaris longus muscle', flexor_cubital_carpo: 'Flexor carpi ulnaris muscle',
+  flexor_superficial_dedos: 'Flexor digitorum superficialis muscle', flexor_profundo_dedos: 'Flexor digitorum profundus muscle',
+  braquiorradial: 'Brachioradialis', extensor_radial_largo: 'Extensor carpi radialis longus muscle',
+  extensor_radial_corto: 'Extensor carpi radialis brevis muscle', extensor_dedos: 'Extensor digitorum muscle',
+  extensor_cubital_carpo: 'Extensor carpi ulnaris muscle', abductor_largo_pulgar: 'Abductor pollicis longus muscle',
+  tenar: 'Thenar eminence', hipotenar: 'Hypothenar eminence', aductor_pulgar: 'Adductor pollicis muscle',
+  gluteo_mayor: 'Gluteus maximus', gluteo_medio: 'Gluteus medius', piriforme: 'Piriformis muscle',
+  tensor_fascia_lata: 'Tensor fasciae latae muscle', tracto_iliotibial: 'Iliotibial tract', psoas: 'Psoas major muscle',
+  iliaco: 'Iliacus muscle', sartorio: 'Sartorius muscle', recto_femoral: 'Rectus femoris muscle', vasto_lateral: 'Vastus lateralis muscle',
+  vasto_medial: 'Vastus medialis', vasto_intermedio: 'Vastus intermedius muscle', ligamento_rotuliano: 'Patellar ligament',
+  aductor_largo: 'Adductor longus muscle', aductor_mayor: 'Adductor magnus muscle', pectineo: 'Pectineus muscle', gracil: 'Gracilis muscle',
+  biceps_femoral: 'Biceps femoris muscle', semitendinoso: 'Semitendinosus muscle', semimembranoso: 'Semimembranosus muscle',
+  gastrocnemio: 'Gastrocnemius muscle', tendon_calcaneo: 'Achilles tendon', soleo: 'Soleus muscle', tibial_anterior: 'Tibialis anterior muscle',
+  extensor_largo_dedos: 'Extensor digitorum longus muscle', extensor_largo_hallux: 'Extensor hallucis longus muscle',
+  peroneo_largo: 'Fibularis longus', peroneo_corto: 'Fibularis brevis', tibial_posterior: 'Tibialis posterior muscle',
+  flexor_largo_dedos: 'Flexor digitorum longus muscle', extensor_corto_dedos: 'Extensor digitorum brevis muscle',
+  flexor_corto_dedos: 'Flexor digitorum brevis muscle', abductor_hallux: 'Abductor hallucis muscle',
+  // ---- sistema nervioso ----
+  cerebro: 'Cerebrum', cerebelo: 'Cerebellum', tronco_encefalico: 'Brainstem', medula_espinal: 'Spinal cord', cola_caballo: 'Cauda equina',
+  intercostales: 'Intercostal nerves', optico: 'Optic nerve', trigemino: 'Trigeminal nerve', facial: 'Facial nerve', vago: 'Vagus nerve',
+  laringeo_recurrente: 'Recurrent laryngeal nerve', accesorio: 'Accessory nerve', hipogloso: 'Hypoglossal nerve', frenico: 'Phrenic nerve',
+  plexo_braquial: 'Brachial plexus', musculocutaneo: 'Musculocutaneous nerve', axilar: 'Axillary nerve', radial: 'Radial nerve',
+  mediano: 'Median nerve', cubital: 'Ulnar nerve', femoral_n: 'Femoral nerve', safeno: 'Saphenous nerve', obturador: 'Obturator nerve',
+  cutaneo_femoral_lateral: 'Lateral cutaneous nerve of thigh', ciatico: 'Sciatic nerve', tibial_n: 'Tibial nerve',
+  peroneo_comun: 'Common fibular nerve', peroneo_superficial: 'Superficial fibular nerve', peroneo_profundo: 'Deep fibular nerve',
+  sural: 'Sural nerve', pudendo: 'Pudendal nerve', gluteo_superior: 'Superior gluteal nerve',
+  // ---- arterias ----
+  aorta_ascendente: 'Ascending aorta', arco_aortico: 'Aortic arch', aorta_toracica: 'Descending thoracic aorta', aorta_abdominal: 'Abdominal aorta',
+  tronco_braquiocefalico: 'Brachiocephalic artery', carotida_comun: 'Common carotid artery', subclavia: 'Subclavian artery',
+  carotida_interna: 'Internal carotid artery', carotida_externa: 'External carotid artery', temporal_superficial: 'Superficial temporal artery',
+  facial_a: 'Facial artery', vertebral: 'Vertebral artery', basilar: 'Basilar artery', poligono_willis: 'Circle of Willis',
+  cerebral_media: 'Middle cerebral artery', toracica_interna: 'Internal thoracic artery', axilar_a: 'Axillary artery', braquial_a: 'Brachial artery',
+  radial_a: 'Radial artery', cubital_a: 'Ulnar artery', coronaria_izquierda: 'Left coronary artery', coronaria_derecha: 'Right coronary artery',
+  tronco_pulmonar: 'Pulmonary artery', tronco_celiaco: 'Celiac artery', mesenterica_superior: 'Superior mesenteric artery',
+  mesenterica_inferior: 'Inferior mesenteric artery', renal_a: 'Renal artery', iliaca_comun: 'Common iliac artery',
+  iliaca_interna: 'Internal iliac artery', iliaca_externa: 'External iliac artery', femoral_a: 'Femoral artery', femoral_profunda: 'Deep femoral artery',
+  poplitea: 'Popliteal artery', tibial_anterior_a: 'Anterior tibial artery', pedia: 'Dorsalis pedis artery', tibial_posterior_a: 'Posterior tibial artery',
+  peronea_a: 'Fibular artery',
+  // ---- venas ----
+  cava_superior: 'Superior vena cava', cava_inferior: 'Inferior vena cava', braquiocefalica_v: 'Brachiocephalic vein',
+  yugular_interna: 'Internal jugular vein', yugular_externa: 'External jugular vein', subclavia_v: 'Subclavian vein', axilar_v: 'Axillary vein',
+  cefalica: 'Cephalic vein', basilica: 'Basilic vein', mediana_cubital: 'Median cubital vein', iliaca_comun_v: 'Common iliac vein',
+  iliaca_externa_v: 'External iliac vein', femoral_v: 'Femoral vein', poplitea_v: 'Popliteal vein', safena_mayor: 'Great saphenous vein',
+  safena_menor: 'Small saphenous vein', acigos: 'Azygos vein', porta: 'Portal vein', renal_v: 'Renal vein', venas_pulmonares: 'Pulmonary vein',
+  // ---- órganos ----
+  corazon: 'Heart', pulmon: 'Lung', traquea: 'Trachea', laringe: 'Larynx', tiroides: 'Thyroid', esofago: 'Esophagus', higado: 'Liver',
+  vesicula: 'Gallbladder', estomago: 'Stomach', duodeno: 'Duodenum', pancreas: 'Pancreas', bazo: 'Spleen', rinon: 'Kidney',
+  suprarrenal: 'Adrenal gland', ureter: 'Ureter', vejiga: 'Urinary bladder', intestino_delgado: 'Small intestine', colon: 'Large intestine',
+  apendice: 'Appendix (anatomy)', recto: 'Rectum', globo_ocular: 'Human eye',
+};
+
+/* Categoría de Wikimedia Commons de cada estructura (de Wikidata, P373): complemento de fotos */
+const WIKI_CAT = {
+  occipital: "Human occipital bones", esfenoides: "Sphenoid bones", temporal: "Temporal bone", frontal: "Human frontal bones",
+  parietal: "Human parietal bones", cigomatico: "Human zygomatic bones", maxilar: "Human maxilla", nasal: "Human nasal bones", orbita: "Orbit (anatomy)",
+  fosas_nasales: "Nasal cavity", mandibula: "Mandibles", dientes: "Human teeth", hioides: "Human hyoid bones", atlas: "Atlas (anatomy)",
+  axis: "Axis (anatomy)", vert_cerv: "Human cervical vertebrae", vert_tor: "Human thoracic vertebrae", vert_lum: "Human lumbar vertebrae",
+  disco: "Intervertebral discs", sacro: "Human sacrum", coccix: "Human coccyx", esternon: "Human sternum", costilla: "Ribs (skeleton)",
+  cartilago_costal: "Costal cartilages", clavicula: "Human clavicle", escapula: "Human scapula", humero: "Human humerus", cubito: "Human ulna",
+  radio: "Radius (bone)", escafoides: "Scaphoid bone", semilunar: "Lunate bone", piramidal: "Triquetral bone",
+  pisiforme: "Pisiform bone", trapecio: "Trapezium (bone)", trapezoide: "Trapezoid bone", grande: "Capitate bone",
+  ganchoso: "Hamate bone", metacarpianos: "Human metacarpus", falanges_mano: "Phalanges", coxal: "Human hip bone", femur: "Human femur",
+  rotula: "Human patella", tibia: "Human tibia", perone: "Fibula (bone)", astragalo: "Human talus", calcaneo: "Human calcaneus",
+  navicular: "Human navicular bone", cuboides: "Cuboid bone", cuneiformes: "Cuneiform bones", metatarsianos: "Human metatarsus",
+  falanges_pie: "Phalanges of the human foot", temporal_m: "Temporal muscles", masetero: "Masseter muscles", frontal_m: "Frontalis muscles",
+  orbicular_ojo: "Orbicularis oculi muscles", orbicular_boca: "Orbicularis oris muscles",
+  cigomatico_mayor: "Zygomaticus major muscles", ecm: "Sternocleidomastoid muscles", esplenio: "Splenius capitis muscles",
+  elevador_escapula: "Levator scapulae muscles", escalenos: "Scalenus medius muscles", infrahioideos: "Infrahyoid muscles",
+  trapecio_m: "Trapezius muscle", dorsal_ancho: "Latissimus dorsi muscles", romboide_menor: "Rhomboid minor muscles",
+  romboide_mayor: "Rhomboid major muscles", erector_columna: "Erector spinae muscles",
+  cuadrado_lumbar: "Quadratus lumborum muscles", deltoides: "Deltoid muscle", supraespinoso: "Supraspinatus muscles",
+  infraespinoso: "Infraspinatus muscles", redondo_menor: "Teres minor muscles", redondo_mayor: "Teres major muscles",
+  subescapular: "Subscapularis muscles", pectoral_mayor: "Pectoralis major muscle", pectoral_menor: "Pectoralis minor muscles",
+  serrato_anterior: "Serratus anterior muscles", diafragma: "Thoracic diaphragm", recto_abdominal: "Rectus abdominis muscle",
+  linea_alba: "Linea alba (abdomen)", oblicuo_externo: "External oblique muscles",
+  transverso_abdomen: "Transverse abdominal muscles", biceps: "Biceps brachii", braquial: "Brachialis muscles",
+  coracobraquial: "Coracobrachialis muscles", triceps: "Triceps brachii muscles", pronador_redondo: "Pronator teres muscles",
+  flexor_radial_carpo: "Flexor carpi radialis muscles", flexor_cubital_carpo: "Flexor carpi ulnaris muscles",
+  flexor_superficial_dedos: "Flexor digitorum superficialis muscles", flexor_profundo_dedos: "Flexor digitorum profundus muscles",
+  braquiorradial: "Brachioradialis muscles", extensor_radial_largo: "Extensor carpi radialis longus muscles",
+  extensor_radial_corto: "Extensor carpi radialis brevis muscles", extensor_dedos: "Extensor digitorum muscles",
+  extensor_cubital_carpo: "Extensor carpi ulnaris muscles", abductor_largo_pulgar: "Abductor pollicis longus muscles",
+  aductor_pulgar: "Adductor pollicis muscles", gluteo_mayor: "Gluteus maximus muscles", gluteo_medio: "Gluteus medius muscles",
+  piriforme: "Piriformis muscles", tensor_fascia_lata: "Tensor fasciae latae muscles", psoas: "Psoas major muscles",
+  iliaco: "Iliacus muscles", sartorio: "Sartorius muscles", recto_femoral: "Rectus femoris muscles",
+  vasto_lateral: "Vastus lateralis muscles", vasto_medial: "Vastus medialis muscles",
+  vasto_intermedio: "Vastus intermedius muscles", aductor_largo: "Adductor longus muscles",
+  aductor_mayor: "Adductor magnus muscles", pectineo: "Pectineus muscles", gracil: "Gracilis muscles",
+  biceps_femoral: "Biceps femoris muscles", semitendinoso: "Semitendinosus muscles", semimembranoso: "Semimembranosus muscles",
+  gastrocnemio: "Gastrocnemius muscles", tendon_calcaneo: "Achilles tendon", soleo: "Soleus muscles",
+  tibial_anterior: "Tibialis anterior muscles", extensor_largo_dedos: "Extensor digitorum longus muscles",
+  extensor_largo_hallux: "Extensor hallucis longus muscles", peroneo_largo: "Peroneus longus muscles",
+  peroneo_corto: "Peroneus brevis muscles", tibial_posterior: "Tibialis posterior muscles",
+  flexor_largo_dedos: "Flexor digitorum longus muscles", extensor_corto_dedos: "Extensor digitorum brevis muscles",
+  flexor_corto_dedos: "Flexor digitorum brevis muscles", abductor_hallux: "Abductor hallucis muscles", cerebro: "Human telencephalon",
+  cerebelo: "Human cerebellum", tronco_encefalico: "Human brainstem", medula_espinal: "Human spinal cord", cola_caballo: "Human cauda equina",
+  optico: "Nervus opticus", trigemino: "Nervus trigeminus", facial: "Nervus facialis", vago: "Nervus vagus",
+  laringeo_recurrente: "Recurrent laryngeal nerve", accesorio: "Nervus accessorius", hipogloso: "Nervus hypoglossus",
+  plexo_braquial: "Human brachial plexus", musculocutaneo: "Musculocutaneous nerve", radial: "Radial nerve", mediano: "Median nerve",
+  cubital: "Ulnar nerves", femoral_n: "Femoral nerve", ciatico: "Sciatic nerve", sural: "Sural nerve", pudendo: "Pudendal nerve",
+  arco_aortico: "Arcus aortae", carotida_comun: "Arteria carotis communis", subclavia: "Subclavian arteries",
+  carotida_interna: "Internal carotid artery", carotida_externa: "External carotid artery",
+  temporal_superficial: "Superficial temporal artery", facial_a: "Facial artery", vertebral: "Arteria vertebralis",
+  basilar: "Arteria basilaris", poligono_willis: "Circle of Willis", cerebral_media: "Arteria cerebri media",
+  axilar_a: "Axillary arteries", braquial_a: "Brachial arteries", tronco_pulmonar: "Pulmonary artery",
+  tronco_celiaco: "Human celiac artery", mesenterica_superior: "Superior mesenteric artery",
+  iliaca_interna: "Internal iliac artery", femoral_a: "Human femoral artery", pedia: "Dorsalis pedis artery",
+  cava_inferior: "Inferior vena cava", yugular_interna: "Internal jugular vein", subclavia_v: "Subclavian veins",
+  axilar_v: "Axillary vein", cefalica: "Cephalic vein", mediana_cubital: "Median cubital vein", femoral_v: "Femoral vein",
+  safena_mayor: "Great saphenous vein", safena_menor: "Small saphenous vein", porta: "Human portal vein", renal_v: "Renal veins",
+  corazon: "Heart (organ)", pulmon: "Human lungs", traquea: "Trachea (anatomy)", laringe: "Human larynx", tiroides: "Human thyroid",
+  esofago: "Human esophagus", higado: "Human livers", vesicula: "Gallbladder", estomago: "Stomachs", duodeno: "Human duodenum", pancreas: "Human pancreas",
+  bazo: "Human spleen", rinon: "Human kidneys", suprarrenal: "Adrenal glands", ureter: "Ureters", vejiga: "Human urinary bladder",
+  intestino_delgado: "Human small intestines", colon: "Human large intestines", apendice: "Vermiform appendix", recto: "Human rectum",
+  globo_ocular: "Human eyes",
+};
+
+/* ---- 27_imagenes.js ---- */
+/* =====================================================================
+   IMÁGENES REALES desde Wikipedia / Wikimedia Commons (por enlace).
+   - Se consulta la API pública de Wikipedia (CORS con origin=*).
+   - Las imágenes se muestran directamente desde upload.wikimedia.org.
+   - Se guarda en caché local solo la lista de enlaces y créditos.
+   ===================================================================== */
+const WIKI_API = 'https://en.wikipedia.org/w/api.php';
+const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
+const IMG_TTL = 14 * 24 * 3600 * 1000;
+const IMG_MAX = 12;
+const IMG_VER = 7;
+const IMG_KIND = ['Foto real', 'Imagen médica', 'Ilustración', 'Modelo 3D', 'Imagen'];
+const IMG_SKIP = /(^|[^a-z])(logo|icon|symbol|commons-|wiki(media|pedia|tionary|versity|books|data|news|source|quote|voyage)|question[_ ]book|edit-clear|padlock|ambox|flag[_ ]of|portal|disambig|stub|nuvola|crystal|folder|speaker|sound|audio|red[_ ]pog|pictogram|emblem|signature|locator|lock-|increase|decrease|steady|text-x|gnome|oojs|ui[_ ]icon|anatomy[_ ]posture[_ ]and[_ ]body[_ ]mechanics)/i;
+const RX_MED = /x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|endoscop|fluorosc|scintig|histolog|micrograph|laparoscop|colonoscop|arthroscop|radiopaedia|\bpet[_ ]scan/i;
+const RX_3D = /anatomography|bodyparts3d|cc by-sa 2\.1 jp|animation|\b3d\b|rotation/i;
+const RX_ILL = /gray'?s[_ ]anatomy|gray\d|sobotta|braus|illustration|drawing|diagram|blausen|openstax|connexions|anatomy[_ ]&[_ ]physiology|lithograph|schem|\.svg\b|scheme|cartoon|vector|engraving/i;
+const RX_PHOTO = /photograph|dissect|cadaver|specimen|prosect|surger|surgical|intraoperative|human[_ ]bones|bones[_ ]of|skeleton|museum|\bphoto|autopsy|necrops|anatomical[_ ]preparation|preparat/i;
+/* relevancia: la imagen debe ser de anatomía humana (o clínica) y no de animales, comida, etc. */
+const RX_REL = /anatom|dissect|cadaver|gray'?s|gray\d|sobotta|braus|histolog|micrograph|radiolog|x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|surg|patholog|\bhuman|skelet|specimen|prosect|blausen|openstax|connexions|bodyparts3d|anatomography|endoscop|laparoscop|autops|cc by-sa 2\.1 jp/i;
+/* complemento desde la categoría de Commons: solo disecciones, piezas e imagen médica */
+const RX_STRICT = /dissect|cadaver|prosect|anatomical[_ ]preparation|specimen|x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|endoscop|laparoscop|arthroscop|intraoperative|surgical/i;
+const RX_BAD = /\b(giraffes?|rattus|rodents?|reptiles?|lizards?|amphibians?|whales?|sharks?|turtles?|elephants?|deer|goats?|rabbits?|lambs?|calf|dogs?|cats?|horses?|birds?|aves|fish(es)?|mice|mouse|rats?|pigs?|swine|sheep|cows?|cattle|bovine|canine|feline|equine|fossils?|dinosaurs?|moa|insects?|frogs?|chickens?|monkeys?|apes|primates|veterinary|zoolog\w*|food|cuisine|dish(es)?|recipes?|casseroles?|cooking|meat|offal|festival|concert|singers?|tattoos?|ovine|mammalia|prolacerta|giraffe|pakicet\w*|cetaceans?|whales?)\b/i;
+
+const stripHTML = (s) => {
+  if (!s) return '';
+  const d = document.createElement('div');
+  d.innerHTML = String(s);
+  return (d.textContent || '').replace(/\s+/g, ' ').trim();
+};
+
+/* Convierte las dos respuestas de la API en una lista ordenada de imágenes */
+function wikiParse(lead, files, strip, strict) {
+  strip = strip || stripHTML;
+  const out = [];
+  const pages = (files && files.query && files.query.pages) ? Object.values(files.query.pages) : [];
+  for (const p of pages) {
+    const ii = p.imageinfo && p.imageinfo[0];
+    if (!ii || !ii.url) continue;
+    const name = p.title.replace(/^File:/, '');
+    const mime = ii.mime || '';
+    if (!/^image\/(jpeg|png|gif|svg\+xml|webp|tiff)/.test(mime)) continue;
+    if (IMG_SKIP.test(name)) continue;
+    if ((ii.width || 0) < 200 || (ii.height || 0) < 160) continue;
+    if (mime === 'image/gif' && (ii.size || 0) > 6e6) continue;
+    const md = ii.extmetadata || {};
+    const cats = (md.Categories && md.Categories.value) || '';
+    const desc = strip(md.ImageDescription && md.ImageDescription.value);
+    const lic = strip(md.LicenseShortName && md.LicenseShortName.value);
+    const hay = name + ' | ' + cats + ' | ' + desc + ' | ' + lic;
+    const isLead = name === lead;
+    if (RX_BAD.test(name + ' | ' + cats) || (!/human/i.test(name) && RX_BAD.test(desc))) continue;
+    if (!isLead && !RX_REL.test(hay)) continue;
+    if (strict && (!RX_STRICT.test(hay) || /painting|sculpture|portrait|statue|natural[_ ]history|wellcome|bundesarchiv|saw\b|instrument/i.test(hay))) continue;
+    let kind;
+    if (RX_3D.test(name + ' | ' + cats + ' | ' + lic)) kind = 3;
+    else if (RX_ILL.test(name + ' | ' + cats) || /illustration|drawing|diagram|dessin|dibujo|ilustraci|zeichnung|schema/i.test(desc) || mime === 'image/svg+xml') kind = 2;
+    else if (RX_MED.test(hay)) kind = 1;
+    else if (RX_PHOTO.test(hay)) kind = 0;
+    else kind = mime === 'image/jpeg' ? 0 : mime === 'image/gif' ? 2 : 4;
+    if (strict && kind > 1) continue;
+    const big = ii.width > 1280 && ii.thumburl ? ii.thumburl.replace(/\/\d+px-/, '/1280px-') : (mime === 'image/svg+xml' || mime === 'image/tiff') && ii.thumburl ? ii.thumburl.replace(/\/\d+px-/, '/960px-') : ii.url;
+    out.push({
+      n: name, k: kind, lead: isLead,
+      th: ii.thumburl || ii.url, big, w: ii.width, h: ii.height,
+      d: desc.slice(0, 320),
+      a: strip(md.Artist && md.Artist.value).slice(0, 120) || 'Autor no indicado',
+      l: lic || 'ver licencia',
+      u: ii.descriptionurl || ii.url,
+    });
+  }
+  return imgSort(out);
+}
+/* orden: fotos reales → imagen principal del artículo → imagen médica → ilustración → modelo 3D; sin duplicados */
+function imgSort(list) {
+  const rank = (x) => (x.k === 0 ? 0 : x.lead ? 1 : x.k + 1);
+  list.sort((x, y) => rank(x) - rank(y) || (x.c || 0) - (y.c || 0) || x.n.localeCompare(y.n));
+  const seen = new Set();
+  return list.filter((x) => {
+    const key = x.n.toLowerCase().replace(/\.web(?=\.)/, '').replace(/\.(jpe?g|png|gif|svg|webp|tiff?)$/, '');
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
+}
+
+const IMG_MEM = {};
+async function wikiImages(sid) {
+  const title = WIKI[sid];
+  if (!title) return null;
+  if (IMG_MEM[sid]) return IMG_MEM[sid];
+  const ck = 'img.' + sid;
+  const cached = store.get(ck, null);
+  if (cached && Date.now() - cached.t < IMG_TTL && cached.v === IMG_VER) return (IMG_MEM[sid] = cached.d);
+  const q = (o) => WIKI_API + '?' + Object.entries(Object.assign({ action: 'query', format: 'json', origin: '*', redirects: '1', maxage: '86400', smaxage: '86400', titles: title }, o)).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  const get = (u) => fetch(u).then((r) => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
+  try {
+    const [a, b] = await Promise.all([
+      get(q({ prop: 'pageimages|langlinks', piprop: 'name', lllang: 'es' })),
+      get(q({ generator: 'images', gimlimit: '60', prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'LicenseShortName|Artist|ImageDescription|Categories', iiextmetadatalanguage: 'es' })),
+    ]);
+    const pg = a.query && a.query.pages ? Object.values(a.query.pages)[0] : {};
+    const imgs = wikiParse(pg && pg.pageimage ? pg.pageimage.replace(/_/g, ' ') : '', b);
+    const base = {
+      title: (pg && pg.title) || title,
+      es: (pg && pg.langlinks && pg.langlinks[0] && pg.langlinks[0]['*']) || '',
+    };
+    const save = (list) => {
+      const d = Object.assign({}, base, { imgs: list.slice(0, IMG_MAX) });
+      store.set(ck, { t: Date.now(), v: IMG_VER, d });
+      return (IMG_MEM[sid] = d);
+    };
+    // pocas fotos reales en el artículo → complementar con la categoría de la estructura en Commons
+    // (se muestra ya lo del artículo y las fotos extra se añaden al llegar)
+    const cat = WIKI_CAT[sid];
+    if (cat && imgs.filter((x) => x.k === 0).length < 3) {
+      const d = Object.assign({}, base, { imgs: imgs.slice(0, IMG_MAX) });
+      d.more = commonsExtra(cat, get)
+        .then((extra) => save(imgSort(imgs.concat(extra))))
+        .catch(() => { save(imgs); return null; });
+      return (IMG_MEM[sid] = d);
+    }
+    return save(imgs);
+  } catch (e) {
+    if (cached) return (IMG_MEM[sid] = cached.d);
+    throw e;
+  }
+}
+
+/* Fotos de la categoría de Commons: 1) lista ligera (nombre + categorías), 2) metadatos solo de los candidatos */
+async function commonsExtra(cat, get) {
+  const url = (o) => COMMONS_API + '?' + Object.entries(Object.assign({ action: 'query', format: 'json', origin: '*', maxage: '86400', smaxage: '86400' }, o)).map(([k, v]) => k + '=' + encodeURIComponent(v)).join('&');
+  const r1 = await get(url({ generator: 'categorymembers', gcmtitle: 'Category:' + cat, gcmtype: 'file', gcmlimit: '50', prop: 'categories|imageinfo', iiprop: 'size|mime', cllimit: 'max' }));
+  const pages = r1.query && r1.query.pages ? Object.values(r1.query.pages) : [];
+  const cand = [];
+  for (const p of pages) {
+    const ii = p.imageinfo && p.imageinfo[0];
+    if (!ii || !/^image\/(jpeg|png|webp|tiff)/.test(ii.mime || '') || (ii.width || 0) < 200 || (ii.height || 0) < 160) continue;
+    const name = p.title.replace(/^File:/, '');
+    const hay = name + ' | ' + (p.categories || []).map((c) => c.title.replace(/^Category:/, '')).join('|');
+    if (IMG_SKIP.test(name) || RX_BAD.test(hay) || !RX_STRICT.test(hay) || /painting|sculpture|portrait|statue|natural[_ ]history|wellcome|bundesarchiv/i.test(hay)) continue;
+    cand.push(p.title);
+    if (cand.length >= 10) break;
+  }
+  if (!cand.length) return [];
+  const r2 = await get(url({ titles: cand.join('|'), prop: 'imageinfo', iiprop: 'url|size|mime|extmetadata', iiurlwidth: '330', iiextmetadatafilter: 'LicenseShortName|Artist|ImageDescription|Categories', iiextmetadatalanguage: 'es' }));
+  const extra = wikiParse('', r2, null, true).slice(0, 5);
+  extra.forEach((x) => (x.c = 1));
+  return extra;
+}
+
+/* ---------- Galería en la ficha ---------- */
+function galleryHTML(g) {
+  if (!WIKI[g.sid]) return '';
+  return '<div class="fld gal-f"><b>Imágenes reales <span class="gal-src">Wikimedia Commons</span></b>' +
+    '<div class="gal" id="gal" data-sid="' + g.sid + '"><div class="gal-msg">Las imágenes se cargan desde internet…</div></div>' +
+    '<div class="gal-links" id="galLinks"></div><div class="gal-note">Toca una imagen para ampliarla y ver autor y licencia. Las imágenes se cargan desde Wikimedia (requiere internet) y pueden no corresponder exactamente: contrasta siempre con tu atlas.</div></div>';
+}
+function mountGallery(g) {
+  const el = $('#gal');
+  if (!el) return;
+  const sh = $('#sheet');
+  let mo = null;
+  const start = () => {
+    if (mo) { mo.disconnect(); mo = null; }
+    loadGallery(g, el);
+  };
+  // carga diferida: solo al desplegar la ficha completa (ahorra datos móviles)
+  if (!sh || sh.classList.contains('full')) { start(); return; }
+  el.innerHTML = '<div class="gal-msg">Fotos de disección, imágenes médicas e ilustraciones desde Wikimedia Commons (requiere internet).</div>';
+  mo = new MutationObserver(() => {
+    if (!el.isConnected) { mo.disconnect(); mo = null; return; }
+    if (sh.classList.contains('full')) start();
+  });
+  mo.observe(sh, { attributes: true, attributeFilter: ['class'] });
+}
+async function loadGallery(g, el) {
+  const links = $('#galLinks');
+  const title = WIKI[g.sid];
+  const commons = 'https://commons.wikimedia.org/w/index.php?title=Special:MediaSearch&type=image&search=' + encodeURIComponent(title.replace(/ \(.*\)$/, '') + ' dissection');
+  const linkHTML = (d) => (WIKI_CAT[g.sid] ? '<a href="https://commons.wikimedia.org/wiki/Category:' + encodeURIComponent(WIKI_CAT[g.sid].replace(/ /g, '_')) + '" target="_blank" rel="noopener">Más fotos en Commons ↗</a>' : '') +
+    '<a href="' + commons + '" target="_blank" rel="noopener">Buscar disecciones ↗</a>' +
+    (d && d.es ? '<a href="https://es.wikipedia.org/wiki/' + encodeURIComponent(d.es.replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia (es) ↗</a>' : '') +
+    '<a href="https://en.wikipedia.org/wiki/' + encodeURIComponent(((d && d.title) || title).replace(/ /g, '_')) + '" target="_blank" rel="noopener">Wikipedia (en) ↗</a>';
+  if (navigator.onLine === false && !IMG_MEM[g.sid] && !store.get('img.' + g.sid, null)) {
+    el.innerHTML = '<div class="gal-msg">Sin conexión: las imágenes reales se cargan desde Wikimedia Commons cuando hay internet. El resto del atlas funciona sin conexión.</div>';
+    return;
+  }
+  el.innerHTML = '<div class="gal-msg"><span class="spin sm"></span> Cargando imágenes de Wikimedia…</div>';
+  setTimeout(() => { const m = el.querySelector('.gal-msg'); if (m && el.isConnected && m.textContent.includes('Cargando') && !m.querySelector('small')) m.insertAdjacentHTML('beforeend', '<br><small>La primera consulta de una estructura puede tardar unos segundos.</small>'); }, 3500);
+  const render = (d, pending) => {
+    if (!d.imgs.length && !pending) { el.innerHTML = '<div class="gal-msg">No hay imágenes adecuadas en el artículo. Usa los enlaces de abajo para buscar en Commons.</div>'; return; }
+    el.innerHTML = d.imgs.map((im, i) => '<button class="gal-i" data-i="' + i + '" aria-label="Ampliar imagen ' + (i + 1) + '"><img loading="lazy" decoding="async" referrerpolicy="no-referrer" src="' + esc(im.th) + '" alt="' + esc(im.d || im.n) + '"><span class="gal-k k' + im.k + '">' + IMG_KIND[im.k] + '</span></button>').join('') +
+      (pending ? '<div class="gal-more"><span class="spin sm"></span>Buscando más fotos…</div>' : '');
+    $$('.gal-i', el).forEach((b) => {
+      const img = b.querySelector('img');
+      img.onerror = () => {
+        b.remove();
+        if (el.isConnected && !el.querySelector('.gal-i, .gal-more')) el.innerHTML = '<div class="gal-msg">No se pudieron mostrar las imágenes (¿sin conexión?). Vuelve a abrir la ficha cuando tengas internet.</div>';
+      };
+      b.onclick = () => openLightbox(d, +b.dataset.i, gFull(g));
+    });
+  };
+  try {
+    const d = await wikiImages(g.sid);
+    if (!el.isConnected) return;
+    if (links) links.innerHTML = linkHTML(d);
+    if (!d) { el.innerHTML = '<div class="gal-msg">Sin imágenes para esta estructura.</div>'; return; }
+    render(d, !!d.more);
+    if (d.more) {
+      const d2 = await d.more;
+      if (el.isConnected) render(d2 || Object.assign({}, d, { more: null }), false);
+    }
+  } catch (e) {
+    if (!el.isConnected) return;
+    if (links) links.innerHTML = linkHTML(null);
+    el.innerHTML = '<div class="gal-msg">No se pudieron cargar las imágenes (' + esc(e.message || 'sin conexión') + '). <button class="lnk" id="galRetry">Reintentar</button></div>';
+    const r = $('#galRetry'); if (r) r.onclick = () => loadGallery(g, el);
+  }
+}
+
+/* ---------- Visor a pantalla completa (zoom con pellizco o doble toque) ---------- */
+const LB = { d: null, i: 0, s: 1, x: 0, y: 0, open: false };
+function openLightbox(d, i, name) {
+  LB.d = d; LB.i = i; LB.name = name;
+  let lb = $('#lb');
+  if (!lb) {
+    lb = document.createElement('div');
+    lb.id = 'lb';
+    lb.innerHTML = '<div class="lb-top"><span id="lbCount"></span><span id="lbName"></span><button id="lbX" aria-label="Cerrar">✕</button></div>' +
+      '<div class="lb-stage" id="lbStage"><img id="lbImg" alt="" referrerpolicy="no-referrer"><div class="lb-load" id="lbLoad"><span class="spin"></span></div></div>' +
+      '<button class="lb-nav prev" id="lbPrev" aria-label="Anterior">‹</button><button class="lb-nav next" id="lbNext" aria-label="Siguiente">›</button>' +
+      '<div class="lb-cap" id="lbCap"></div>';
+    document.body.appendChild(lb);
+    $('#lbX').onclick = () => closeLightbox(false);
+    $('#lbPrev').onclick = () => lbGo(-1);
+    $('#lbNext').onclick = () => lbGo(1);
+    setupLbGestures($('#lbStage'));
+    window.addEventListener('popstate', () => { if (LB.open) closeLightbox(true); });
+    document.addEventListener('keydown', (e) => {
+      if (!LB.open) return;
+      if (e.key === 'Escape') closeLightbox(false);
+      else if (e.key === 'ArrowLeft') lbGo(-1);
+      else if (e.key === 'ArrowRight') lbGo(1);
+    });
+  }
+  lb.classList.add('on');
+  if (!LB.open) { LB.open = true; try { history.pushState({ lb: 1 }, ''); } catch (e) { /* file:// */ } }
+  lbShow();
+}
+function closeLightbox(fromPop) {
+  const lb = $('#lb');
+  if (!lb || !LB.open) return;
+  LB.open = false;
+  lb.classList.remove('on');
+  $('#lbImg').removeAttribute('src');
+  if (!fromPop) { try { if (history.state && history.state.lb) history.back(); } catch (e) { /* */ } }
+}
+function lbGo(k) {
+  const n = LB.d.imgs.length;
+  LB.i = (LB.i + k + n) % n;
+  lbShow();
+}
+function lbApply() { $('#lbImg').style.transform = 'translate(' + LB.x + 'px,' + LB.y + 'px) scale(' + LB.s + ')'; }
+function lbShow() {
+  const im = LB.d.imgs[LB.i], img = $('#lbImg');
+  LB.s = 1; LB.x = 0; LB.y = 0; lbApply();
+  $('#lbLoad').style.display = 'flex';
+  img.onload = () => ($('#lbLoad').style.display = 'none');
+  img.onerror = () => { if (img.src !== im.th) img.src = im.th; else $('#lbLoad').style.display = 'none'; };
+  img.src = im.big;
+  img.alt = im.d || im.n;
+  $('#lbCount').textContent = (LB.i + 1) + ' / ' + LB.d.imgs.length;
+  $('#lbName').textContent = LB.name;
+  const multi = LB.d.imgs.length > 1;
+  $('#lbPrev').style.display = $('#lbNext').style.display = multi ? '' : 'none';
+  $('#lbCap').innerHTML = '<span class="gal-k k' + im.k + '">' + IMG_KIND[im.k] + '</span>' +
+    (im.d ? '<p>' + esc(im.d) + '</p>' : '') +
+    '<small>' + esc(im.a) + ' · ' + esc(im.l) + ' · <a href="' + esc(im.u) + '" target="_blank" rel="noopener">Ver en Wikimedia Commons ↗</a></small>' +
+    '<small class="lb-hint">Pellizca o toca dos veces para ampliar · desliza para cambiar</small>';
+}
+function setupLbGestures(st) {
+  const pts = new Map();
+  let start = null, lastTap = 0;
+  st.addEventListener('pointerdown', (e) => {
+    st.setPointerCapture(e.pointerId);
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = [...pts.values()];
+    start = { s: LB.s, x: LB.x, y: LB.y, p0: p.map((q) => ({ ...q })), t: performance.now() };
+  });
+  st.addEventListener('pointermove', (e) => {
+    if (!pts.has(e.pointerId) || !start) return;
+    pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    const p = [...pts.values()];
+    if (p.length >= 2 && start.p0.length >= 2) {
+      const d0 = Math.hypot(start.p0[0].x - start.p0[1].x, start.p0[0].y - start.p0[1].y) || 1;
+      const d1 = Math.hypot(p[0].x - p[1].x, p[0].y - p[1].y);
+      LB.s = clamp(start.s * (d1 / d0), 1, 6);
+    } else if (p.length === 1 && start.p0.length === 1) {
+      const dx = p[0].x - start.p0[0].x, dy = p[0].y - start.p0[0].y;
+      if (LB.s > 1.01) { LB.x = start.x + dx; LB.y = start.y + dy; } else { LB.x = dx * 0.6; LB.y = 0; }
+    }
+    lbApply();
+  });
+  const end = (e) => {
+    if (!pts.has(e.pointerId)) return;
+    const p0 = start && start.p0[0], pe = pts.get(e.pointerId);
+    pts.delete(e.pointerId);
+    if (pts.size > 0) { const p = [...pts.values()]; start = { s: LB.s, x: LB.x, y: LB.y, p0: p.map((q) => ({ ...q })), t: performance.now() }; return; }
+    if (!start) return;
+    const dx = p0 ? pe.x - p0.x : 0, dy = p0 ? pe.y - p0.y : 0, dt = performance.now() - start.t;
+    if (LB.s <= 1.01 && start.p0.length === 1) {
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) && LB.d.imgs.length > 1) { lbGo(dx < 0 ? 1 : -1); start = null; return; }
+      LB.x = 0; LB.y = 0;
+    }
+    if (Math.abs(dx) < 8 && Math.abs(dy) < 8 && dt < 300) {
+      const now = performance.now();
+      if (now - lastTap < 320) {
+        // doble toque: ampliar ×2,5 en el punto tocado o volver a 1
+        if (LB.s > 1.01) { LB.s = 1; LB.x = 0; LB.y = 0; }
+        else {
+          const r = st.getBoundingClientRect(), cx = pe.x - r.left - r.width / 2, cy = pe.y - r.top - r.height / 2;
+          LB.s = 2.5; LB.x = -cx * 1.5; LB.y = -cy * 1.5;
+        }
+        lastTap = 0;
+      } else lastTap = now;
+    }
+    if (LB.s <= 1.01) { LB.s = 1; LB.x = 0; LB.y = 0; }
+    lbApply();
+    start = null;
+  };
+  st.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    const s0 = LB.s;
+    LB.s = clamp(LB.s * Math.exp(-e.deltaY * 0.0015), 1, 6);
+    if (LB.s <= 1.01) { LB.s = 1; LB.x = 0; LB.y = 0; } else { LB.x *= LB.s / s0; LB.y *= LB.s / s0; }
+    lbApply();
+  }, { passive: false });
+  st.addEventListener('pointerup', end);
+  st.addEventListener('pointercancel', end);
+}
+
 /* ---- 30_tools_core.js ---- */
 /* =====================================================================
    HERRAMIENTAS · núcleo (registro, formularios, listas, motor de escalas)
@@ -5645,8 +6167,9 @@ function infoHTML(g, compact) {
   html += '</div>';
   if (!compact) html += '<button class="s-x" id="sClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   html += '</div>';
-  if (!compact) html += '<div class="s-act"><button class="pri" id="sFocus">Enfocar</button><button id="sIso">Aislar</button><button id="sHide">Ocultar</button><button id="sMore">Ver ficha</button></div>';
+  if (!compact) html += '<div class="s-act"><button class="pri" id="sFocus">Enfocar</button><button id="sIso">Aislar</button><button id="sHide">Ocultar</button><button id="sMore">Ficha y fotos</button></div>';
   html += '</div>';
+  if (!compact && typeof galleryHTML === 'function') html += galleryHTML(g);
   for (const k of FIELD_ORDER) {
     if (!I[k]) continue;
     html += '<div class="fld' + (k === 'c' ? ' cli' : '') + '"><b>' + FIELD_LBL[k] + '</b><p>' + esc(I[k]) + '</p></div>';
@@ -5662,6 +6185,7 @@ function showInfo(g) {
   sh.className = 'sheet peek';
   requestAnimationFrame(() => sh.style.setProperty('--peek', ($('.s-peek').offsetHeight + 26) + 'px'));
   $('#sClose').onclick = () => select(null);
+  if (typeof mountGallery === 'function') mountGallery(g);
   $('#sFocus').onclick = () => focusGroup(g);
   $('#sMore').onclick = () => sh.classList.toggle('full');
   $('#sIso').onclick = () => isolate(g);

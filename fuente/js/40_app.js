@@ -180,8 +180,9 @@ function infoHTML(g, compact) {
   html += '</div>';
   if (!compact) html += '<button class="s-x" id="sClose" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>';
   html += '</div>';
-  if (!compact) html += '<div class="s-act"><button class="pri" id="sFocus">Enfocar</button><button id="sIso">Aislar</button><button id="sHide">Ocultar</button><button id="sMore">Ver ficha</button></div>';
+  if (!compact) html += '<div class="s-act"><button class="pri" id="sFocus">Enfocar</button><button id="sIso">Aislar</button><button id="sHide">Ocultar</button><button id="sMore">Ficha y fotos</button></div>';
   html += '</div>';
+  if (!compact && typeof galleryHTML === 'function') html += galleryHTML(g);
   for (const k of FIELD_ORDER) {
     if (!I[k]) continue;
     html += '<div class="fld' + (k === 'c' ? ' cli' : '') + '"><b>' + FIELD_LBL[k] + '</b><p>' + esc(I[k]) + '</p></div>';
@@ -197,6 +198,7 @@ function showInfo(g) {
   sh.className = 'sheet peek';
   requestAnimationFrame(() => sh.style.setProperty('--peek', ($('.s-peek').offsetHeight + 26) + 'px'));
   $('#sClose').onclick = () => select(null);
+  if (typeof mountGallery === 'function') mountGallery(g);
   $('#sFocus').onclick = () => focusGroup(g);
   $('#sMore').onclick = () => sh.classList.toggle('full');
   $('#sIso').onclick = () => isolate(g);
