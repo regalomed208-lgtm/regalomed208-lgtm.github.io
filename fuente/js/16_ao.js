@@ -3,9 +3,10 @@
    precalculada por vértice (sombreado suave en pliegues y huecos).
    ===================================================================== */
 const MAT = { hueso: 0, musculo: 1, tendon: 2, nervio: 3, arteria: 4, vena: 5, organo: 6, cartilago: 7, diente: 8, encefalo: 9, pulmon: 10, corazon: 11, ojo: 12 };
-const MAT_SID = { cerebro: 'encefalo', cerebelo: 'encefalo', tronco_encefalico: 'encefalo', pulmon: 'pulmon', corazon: 'corazon', globo_ocular: 'ojo' };
+const MAT_SID = { cerebro: 'encefalo', cerebelo: 'encefalo', tronco_encefalico: 'encefalo', medula_espinal: 'encefalo', cuerpo_calloso: 'encefalo', talamo: 'encefalo', ganglios_basales: 'encefalo', hipocampo: 'encefalo', ventriculos: 'encefalo', pulmon: 'pulmon', corazon: 'corazon', globo_ocular: 'ojo' };
 
 function assignMaterial(m) {
+  if (m.tej) return (m.mat = MAT[TEJIDO[m.tej]]);
   if (MAT_SID[m.sid]) return (m.mat = MAT[MAT_SID[m.sid]]);
   const c = m.color;
   if (m.layer === 'hueso') m.mat = c === COL.cart || c === COL.disco ? MAT.cartilago : c === COL.diente ? MAT.diente : MAT.hueso;
@@ -23,7 +24,7 @@ const AO_K = [1.0, 1.3];
 function bakeAO(meshes) {
   const t0 = performance.now();
   const VS = 1.0, X0 = -42, Y0 = -4, Z0 = -26, NX = 84, NY = 192, NZ = 52, NXY = NX * NY;
-  const LG = { hueso: 0, musculo: 1, nervio: 2, arteria: 2, vena: 2, organo: 3 };
+  const LG = { hueso: 0, ligamento: 0, musculo: 1, nervio: 2, arteria: 2, vena: 2, organo: 3 };
   const occ = [0, 1, 2, 3].map(() => new Uint8Array(NX * NY * NZ));
   const mark = (o, x, y, z) => {
     const i = Math.floor((x - X0) / VS), j = Math.floor((y - Y0) / VS), k = Math.floor((z - Z0) / VS);

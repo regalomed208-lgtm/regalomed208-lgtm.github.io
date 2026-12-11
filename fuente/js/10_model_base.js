@@ -7,6 +7,7 @@
 const LAYERS = {
   hueso:   { n: 'Huesos',     c: [0.90, 0.86, 0.76], on: true,  op: 1, icon: '🦴' },
   musculo: { n: 'Músculos',   c: [0.66, 0.22, 0.20], on: true,  op: 1, icon: '💪' },
+  ligamento: { n: 'Ligamentos', c: [0.88, 0.86, 0.80], on: false, op: 1, icon: '🦴' },
   nervio:  { n: 'Nervios',    c: [0.98, 0.83, 0.22], on: true,  op: 1, icon: '⚡' },
   arteria: { n: 'Arterias',   c: [0.88, 0.09, 0.12], on: true,  op: 1, icon: '🔴' },
   vena:    { n: 'Venas',      c: [0.20, 0.36, 0.88], on: true,  op: 1, icon: '🔵' },

@@ -1,0 +1,275 @@
+# capa|sid|etiqueta|estructuras de origen (sin sistema ni lado; * = comodín)|opciones
+# opciones: medio (une ambos lados) · izq/der (fuerza lado) · espejo (solo hay izquierda) · c=r,g,b · e=error en cm
+#           eje=x,y,z (dirección de las fibras) · uv=radial|anillo|faja · k=cart|disco|tendon (tejido) · y<n / y>n (recorte)
+# Las vértebras, discos, costillas, dientes y falanges se generan en convertir.js
+hueso|occipital||occipital_bone
+hueso|esfenoides||sphenoid_bone
+hueso|temporal||temporal_bone
+hueso|frontal||frontal_bone
+hueso|parietal||parietal_bone
+hueso|cigomatico||zygomatic_bone
+hueso|maxilar||maxilla
+hueso|nasal||nasal_bone
+hueso|orbita|Hueso lagrimal|lacrimal_bone
+hueso|etmoides||ethmoid_bone
+hueso|vomer||vomer
+hueso|cornete_inferior||inferior_nasal_concha_bone
+hueso|palatino||palatine_bone
+hueso|fosas_nasales|Cartílagos de la nariz|nasal_septal_cartilage lateral_process_of_nasal_septal_cartilage major_alar_cartilage|medio,k=cart
+hueso|mandibula||mandible
+hueso|hioides||hyoid_bone
+hueso|huesecillos|Martillo|malleus
+hueso|huesecillos|Yunque|incus
+hueso|huesecillos|Estribo|stapes
+hueso|atlas|Vértebra C1 (atlas)|atlas_c1
+hueso|axis|Vértebra C2 (axis)|axis_c2
+hueso|sacro||sacrum
+hueso|coccix||coccyx
+hueso|esternon|Manubrio esternal|manubrium_of_sternum
+hueso|esternon|Cuerpo del esternón|body_of_sternum
+hueso|esternon|Apófisis xifoides|xiphoid_process
+hueso|cartilago_costal||costal_cartilage_of_*|k=cart
+hueso|clavicula||clavicle
+hueso|escapula||scapula
+hueso|humero||humerus
+hueso|cubito||ulna
+hueso|radio||radius
+hueso|escafoides||scaphoid_bone
+hueso|semilunar||lunate_bone
+hueso|piramidal||triquetrum_bone
+hueso|pisiforme||pisiform_bone
+hueso|trapecio||trapezium_bone
+hueso|trapezoide||trapezoid_bone
+hueso|grande||capitate_bone
+hueso|ganchoso||hamate_bone
+hueso|coxal||hip_bone
+hueso|femur||femur
+hueso|rotula||patella
+hueso|tibia||tibia
+hueso|perone||fibula
+hueso|astragalo||talus
+hueso|calcaneo||calcaneus
+hueso|navicular||navicular_bone
+hueso|cuboides||cuboid_bone
+hueso|cuneiformes|Cuneiforme medial|medial_cuneiform_bone
+hueso|cuneiformes|Cuneiforme intermedio|intermediate_cuneiform_bone
+hueso|cuneiformes|Cuneiforme lateral|lateral_cuneiform_bone
+hueso|falanges_pie|Sesamoideos del hallux|sesamoid_bones_of_foot
+ligamento|ligamento_inguinal||inguinal_ligament
+ligamento|ligamento_rotuliano||rectus_femoris_muscle|y<43.2,k=tendon
+ligamento|meniscos|Menisco medial|medial_meniscus|k=cart
+ligamento|meniscos|Menisco lateral|lateral_meniscus|k=cart
+ligamento|ligamentos_cruzados|Ligamento cruzado anterior|anterior_cruciate_ligament
+ligamento|ligamentos_cruzados|Ligamento cruzado posterior|posterior_cruciate_ligament
+ligamento|ligamentos_colaterales|Ligamento colateral tibial (medial)|superficial_part_of_tibial_collateral_ligament deep_part_of_tibial_collateral_ligament
+ligamento|ligamentos_colaterales|Ligamento colateral peroneo (lateral)|fibular_collateral_ligament
+ligamento|ligamentos_tobillo|Ligamento peroneoastragalino anterior|anterior_talofibular_ligament
+ligamento|ligamentos_tobillo|Ligamento peroneoastragalino posterior|posterior_talofibular_ligament
+ligamento|ligamentos_tobillo|Ligamento peroneocalcáneo|calcaneofibular_ligament
+ligamento|ligamentos_tobillo|Ligamento deltoideo|tibionavicular_ligament tibiocalcaneal_ligament posterior_tibiotalar_ligament
+ligamento|sindesmosis|Ligamentos tibioperoneos distales|anterior_tibiofibular_ligament posterior_tibiofibular_ligament transverse_tibiofibular_ligament
+ligamento|sindesmosis|Membrana interósea de la pierna|interosseous_membrane_of_leg
+ligamento|ligamentos_pie|Ligamento plantar largo|long_plantar_ligament
+ligamento|ligamentos_pie|Ligamento calcaneonavicular plantar (spring)|plantar_calcaneonavicular_ligament
+ligamento|ligamentos_cadera|Ligamento iliofemoral|descending_part_of_iliofemoral_ligament transverse_part_of_iliofemoral_ligament
+ligamento|ligamentos_cadera|Ligamento pubofemoral|pubofemoral_ligament
+ligamento|ligamentos_cadera|Ligamento isquiofemoral|ischiofemoral_ligament
+ligamento|ligamentos_cadera|Ligamento de la cabeza del fémur|ligament_of_head_of_femur
+ligamento|ligamentos_cadera|Rodete acetabular|acetabular_labrum transverse_acetabular_ligament|k=cart
+ligamento|ligamentos_pelvis|Ligamento sacroespinoso|sacrospinous_ligament
+ligamento|ligamentos_pelvis|Ligamento sacrotuberoso|sacrotuberous_ligament
+ligamento|ligamentos_pelvis|Ligamentos sacroilíacos|anterior_sacro_iliac_ligament interosseous_sacro_iliac_ligament posterior_sacro_iliac_ligament
+ligamento|ligamentos_pelvis|Ligamento iliolumbar|iliolumbar_ligament
+ligamento|ligamentos_pelvis|Membrana obturatriz|obturator_membrane
+ligamento|sinfisis_pubica||pubic_symphysis interpubic_disc inferior_pubic_ligament superior_pubic_ligament|k=cart
+ligamento|ligamentos_columna|Ligamento longitudinal anterior|anterior_longitudinal_ligament
+ligamento|ligamentos_columna|Ligamento longitudinal posterior|posterior_longitudinal_ligament
+ligamento|ligamentos_columna|Ligamentos amarillos|ligamenta_flava|c=.86,.76,.45
+ligamento|ligamentos_columna|Ligamentos supraespinoso e interespinosos|supraspinous_ligament interspinous_ligaments nuchal_ligament
+ligamento|aponeurosis_plantar||plantar_aponeurosis
+ligamento|retinaculo_flexor||flexor_retinaculum_of_wrist
+ligamento|retinaculos|Retináculo extensor de la muñeca|extensor_retinaculum_of_wrist
+ligamento|retinaculos|Retináculos extensores del tobillo|inferior_extensor_retinaculum_of_ankle superior_extensor_retinaculum_of_ankle
+ligamento|retinaculos|Retináculo flexor del tobillo|flexor_retinaculum_of_ankle
+ligamento|retinaculos|Retináculos peroneos|inferior_fibular_retinaculum superior_fibular_retinaculum
+musculo|temporal_m||temporalis_muscle|eje=0,1,.15
+musculo|masetero||superficial_part_of_masseter deep_part_of_masseter
+musculo|pterigoideos|Pterigoideo medial|medial_pterygoid_muscle
+musculo|pterigoideos|Pterigoideo lateral|superior_head_of_lateral_pterygoid_muscle inferior_head_of_lateral_pterygoid_muscle
+musculo|frontal_m||frontalis_muscle|eje=0,1,0
+musculo|frontal_m|Vientre occipital|occipitalis_muscle|eje=0,1,0
+musculo|aponeurosis_epicraneal||epicranial_aponeurosis|k=tendon
+musculo|orbicular_ojo||orbital_part_of_orbicularis_oculi palpebral_part_of_orbicularis_oculi|uv=anillo
+musculo|orbicular_boca||orbicularis_oris_muscle|eje=1,0,0,medio
+musculo|bucinador||bucinator
+musculo|cigomatico_mayor||zygomaticus_major_muscle
+musculo|mimica|Corrugador superciliar|corrugator_supercilii
+musculo|mimica|Prócer|procerus_muscle|medio
+musculo|mimica|Nasal y depresor del tabique|nasalis_muscle depressor_septi_nasi
+musculo|mimica|Elevador del labio superior y ala nasal|levator_nasolabialis
+musculo|mimica|Elevador del labio superior|levator_labii_superioris
+musculo|mimica|Elevador del ángulo de la boca|levator_anguli_oris
+musculo|mimica|Cigomático menor|zygomaticus_minor_muscle
+musculo|mimica|Risorio|risorius_muscle
+musculo|mimica|Depresor del ángulo de la boca|depressor_anguli_oris
+musculo|mimica|Depresor del labio inferior|depressor_labii_inferioris
+musculo|mimica|Mentoniano|mentalis_muscle
+musculo|extraoculares|Recto superior|superior_rectus_muscle
+musculo|extraoculares|Recto inferior|inferior_rectus_muscle
+musculo|extraoculares|Recto medial|medial_rectus_muscle
+musculo|extraoculares|Recto lateral|lateral_rectus_muscle
+musculo|extraoculares|Oblicuo superior|superior_oblique_muscle trochlea_of_superior_oblique_muscle
+musculo|extraoculares|Oblicuo inferior|inferior_oblique_muscle
+musculo|extraoculares|Elevador del párpado superior|levator_palpebrae_superioris
+musculo|platisma||platysma|eje=.3,1,0
+musculo|ecm||sternocleidomastoid_muscle
+musculo|suprahioideos|Digástrico|anterior_belly_of_digastric_muscle posterior_belly_of_digastric_muscle intermediate_tendon_of_digastric_muscle
+musculo|suprahioideos|Milohioideo|mylohyoid_muscle|eje=1,0,0
+musculo|suprahioideos|Genihioideo|geniohyoid_muscle
+musculo|suprahioideos|Estilohioideo|stylohyoid_muscle
+musculo|infrahioideos|Esternohioideo|sternohyoid_muscle
+musculo|infrahioideos|Omohioideo|omohyoid_muscle
+musculo|infrahioideos|Esternotiroideo|sternothyroid_muscle
+musculo|infrahioideos|Tirohioideo|thyrohyoid_muscle
+musculo|escalenos|Escaleno anterior|scalenus_anterior_muscle
+musculo|escalenos|Escaleno medio|scalenus_medius_muscle
+musculo|escalenos|Escaleno posterior|scalenus_posterior_muscle
+musculo|prevertebrales|Largo del cuello|longus_colli_muscle
+musculo|prevertebrales|Largo de la cabeza|longus_capitis_muscle
+musculo|prevertebrales|Rectos anterior y lateral de la cabeza|rectus_anterior_capitis_muscle rectus_lateralis_capitis_muscle
+musculo|suboccipitales|Recto posterior mayor de la cabeza|rectus_posterior_major_capitis_muscle
+musculo|suboccipitales|Recto posterior menor de la cabeza|rectus_posterior_minor_capitis_muscle
+musculo|suboccipitales|Oblicuo superior de la cabeza|obliquus_superior_capitis_muscle
+musculo|suboccipitales|Oblicuo inferior de la cabeza|obliquus_inferior_capitis_muscle
+musculo|faringe|Constrictor superior de la faringe|superior_pharyngeal_constrictor|eje=1,0,0
+musculo|faringe|Constrictor medio de la faringe|middle_pharyngeal_constrictor|eje=1,0,0
+musculo|faringe|Constrictor inferior de la faringe|inferior_pharyngeal_constrictor|eje=1,0,0
+musculo|lengua|Geniogloso|genioglossus_muscle
+musculo|lengua|Hiogloso|hyoglossus_muscle
+musculo|esplenio||splenius_capitis_muscle splenius_colli_muscle
+musculo|elevador_escapula||levator_scapulae
+musculo|trapecio_m||descending_part_of_trapezius_muscle|eje=.75,-.6,.2
+musculo|trapecio_m||transverse_part_of_trapezius_muscle|eje=1,0,0
+musculo|trapecio_m||ascending_part_of_trapezius_muscle|eje=.55,.83,0
+musculo|dorsal_ancho||latissimus_dorsi_muscle|eje=.75,.62,.2
+musculo|romboide_menor||rhomboid_minor_muscle|eje=.8,-.55,0
+musculo|romboide_mayor||rhomboid_major_muscle|eje=.75,-.6,0
+musculo|erector_columna|Iliocostal|iliocostalis_lumborum_muscle iliocostalis_thoracis_muscle
+musculo|erector_columna|Iliocostal|iliocostalis_colli_muscle|espejo
+musculo|erector_columna|Longísimo|longissimus_*
+musculo|erector_columna|Espinoso|spinalis_*
+musculo|transversoespinosos|Multífidos|multifidus_*
+musculo|transversoespinosos|Semiespinoso|semispinalis_*
+musculo|serratos_posteriores|Serrato posterior superior|serratus_posterior_superior_muscle|eje=.8,-.55,0
+musculo|serratos_posteriores|Serrato posterior inferior|serratus_posterior_inferior_muscle|eje=.85,.5,0
+musculo|cuadrado_lumbar||quadratus_lumborum_muscle
+musculo|deltoides||clavicular_part_of_deltoid_muscle acromial_part_of_deltoid_muscle scapular_spinal_part_of_deltoid_muscle|eje=.25,-1,0
+musculo|supraespinoso||supraspinatus_muscle|eje=1,0,.3
+musculo|infraespinoso||infraspinatus_muscle|eje=1,.5,.4
+musculo|redondo_menor||teres_minor_muscle
+musculo|redondo_mayor||teres_major_muscle
+musculo|subescapular||subscapularis_muscle|eje=1,.35,.4
+musculo|pectoral_mayor||clavicular_head_of_pectoralis_major_muscle|eje=.8,-.6,0
+musculo|pectoral_mayor||sternocostal_head_of_pectoralis_major_muscle|eje=1,.1,0
+musculo|pectoral_mayor||abdominal_part_of_pectoralis_major_muscle|eje=.7,.7,0
+musculo|pectoral_menor||pectoralis_minor_muscle|eje=.35,.9,0
+musculo|subclavio||subclavius_muscle
+musculo|serrato_anterior||serratus_anterior_muscle|eje=0,.25,-1
+musculo|diafragma||diaphragm|uv=radial,medio
+musculo|intercostales_m|Intercostales externos|external_intercostal_muscles|e=.09,eje=.5,-.8,.5
+musculo|intercostales_m|Intercostales internos|internal_intercostal_muscles|e=.09,eje=.5,.8,.5
+musculo|intercostales_m|Transverso del tórax|transversus_thoracis_muscle
+musculo|recto_abdominal||rectus_abdominis_muscle|eje=0,1,0
+musculo|recto_abdominal|Piramidal del abdomen|pyramidalis_muscle
+musculo|linea_alba||linea_alba|k=tendon
+musculo|oblicuo_externo||external_abdominal_oblique_muscle|eje=-.5,-.75,.4
+musculo|oblicuo_interno||internal_abdominal_oblique_muscle|eje=-.6,.7,.4
+musculo|transverso_abdomen||transversus_abdominis_muscle|uv=faja
+musculo|elevador_ano|Elevador del ano|iliococcygeus_muscle pubococcygeus_muscle pubo_analis_muscle
+musculo|elevador_ano|Coccígeo (isquiococcígeo)|coccygeus_muscle
+musculo|elevador_ano|Esfínter anal externo|external_anal_sphincter|medio
+musculo|biceps||long_head_of_biceps_brachii short_head_of_biceps_brachii
+musculo|braquial||brachialis_muscle
+musculo|coracobraquial||coracobrachialis_muscle
+musculo|triceps||lateral_head_of_triceps_brachii long_head_of_triceps_brachii medial_head_of_triceps_brachii
+musculo|anconeo||anconeus_muscle
+musculo|pronador_redondo||superficial_head_of_pronator_teres deep_head_of_pronator_teres
+musculo|flexor_radial_carpo||flexor_carpi_radialis
+musculo|palmar_largo||palmaris_longus_muscle
+musculo|flexor_cubital_carpo||humeral_head_of_flexor_carpi_ulnaris ulnar_head_of_flexor_carpi_ulnaris
+musculo|flexor_superficial_dedos||humero_ulnar_head_of_flexor_digitorum_superficialis radial_head_of_flexor_digitorum_superficialis
+musculo|flexor_profundo_dedos||flexor_digitorum_profundus
+musculo|flexor_largo_pulgar||flexor_pollicis_longus
+musculo|pronador_cuadrado||pronator_quadratus|eje=1,0,0
+musculo|braquiorradial||brachioradialis_muscle
+musculo|extensor_radial_largo||extensor_carpi_radialis_longus
+musculo|extensor_radial_corto||extensor_carpi_radialis_brevis
+musculo|extensor_dedos||extensor_digitorum
+musculo|extensor_menique||extensor_digiti_minimi
+musculo|extensor_cubital_carpo||humeral_head_of_extensor_carpi_ulnaris ulnar_head_of_extensor_carpi_ulnaris
+musculo|supinador||supinator
+musculo|abductor_largo_pulgar||abductor_pollicis_longus
+musculo|extensores_pulgar|Extensor largo del pulgar|extensor_pollicis_longus
+musculo|extensores_pulgar|Extensor corto del pulgar|extensor_pollicis_brevis
+musculo|extensor_indice||extensor_indicis
+musculo|tenar|Abductor corto del pulgar|abductor_pollicis_brevis
+musculo|tenar|Flexor corto del pulgar|superficial_head_of_flexor_pollicis_brevis deep_head_of_flexor_pollicis_brevis
+musculo|tenar|Oponente del pulgar|opponens_pollicis_muscle
+musculo|aductor_pulgar||oblique_head_of_adductor_pollicis transverse_head_of_adductor_pollicis
+musculo|hipotenar|Abductor del meñique|abductor_digiti_minimi_of_hand
+musculo|hipotenar|Flexor corto del meñique|flexor_digiti_minimi_of_hand
+musculo|hipotenar|Oponente del meñique|opponens_digiti_minimi_muscle_of_hand
+musculo|interoseos_mano|Interóseos dorsales de la mano|dorsal_interossei_muscles_of_hand
+musculo|interoseos_mano|Interóseos palmares|palmar_interossei_muscles
+musculo|interoseos_mano|Lumbricales de la mano|lumbrical_muscles_of_hand
+musculo|gluteo_mayor||gluteus_maximus_muscle|eje=.75,-.65,.1
+musculo|gluteo_medio||gluteus_medius_muscle|eje=.4,-.9,-.1
+musculo|gluteo_menor||gluteus_minimus_muscle|eje=.4,-.9,-.1
+musculo|piriforme||piriformis_muscle
+musculo|rotadores_cadera|Obturador interno|obturator_internus
+musculo|rotadores_cadera|Obturador externo|obturator_externus
+musculo|rotadores_cadera|Gemelos superior e inferior|superior_gemellus_muscle inferior_gemellus_muscle
+musculo|rotadores_cadera|Cuadrado femoral|quadratus_femoris_muscle|eje=1,0,0
+musculo|tensor_fascia_lata||tensor_fasciae_latae
+musculo|tracto_iliotibial||iliotibial_tract|k=tendon
+musculo|psoas||psoas_major
+musculo|iliaco||iliacus_muscle|eje=-.4,-.9,.2
+musculo|sartorio||sartorius_muscle
+musculo|recto_femoral||rectus_femoris_muscle|y>43.2
+musculo|vasto_lateral||vastus_lateralis_muscle|eje=-.2,-1,.1
+musculo|vasto_medial||vastus_medialis_muscle|eje=.2,-1,.1
+musculo|vasto_intermedio||vastus_intermedius_muscle|eje=0,1,0
+musculo|aductor_largo||adductor_longus
+musculo|aductor_corto||adductor_brevis
+musculo|aductor_mayor||adductor_magnus adductor_minimus|eje=.45,-.9,0
+musculo|pectineo||pectineus_muscle
+musculo|gracil||gracilis_muscle
+musculo|biceps_femoral||long_head_of_biceps_femoris short_head_of_biceps_femoris
+musculo|semitendinoso||semitendinosus_muscle
+musculo|semimembranoso||semimembranosus_muscle
+musculo|popliteo||popliteus_muscle
+musculo|gastrocnemio||lateral_head_of_gastrocnemius medial_head_of_gastrocnemius|eje=0,1,0
+musculo|plantar||plantaris_muscle
+musculo|tendon_calcaneo||calcaneal_tendon|k=tendon
+musculo|soleo||soleus_muscle
+musculo|tibial_anterior||tibialis_anterior_muscle
+musculo|extensor_largo_dedos||extensor_digitorum_longus
+musculo|extensor_largo_dedos||tendon_of_extensor_digitorum_longus|k=tendon
+musculo|tercer_peroneo||fibularis_tertius_muscle
+musculo|extensor_largo_hallux||extensor_hallucis_longus
+musculo|peroneo_largo||fibularis_longus_muscle
+musculo|peroneo_corto||fibularis_brevis_muscle
+musculo|tibial_posterior||tibialis_posterior_muscle
+musculo|flexor_largo_dedos||flexor_digitorum_longus
+musculo|flexor_largo_hallux||flexor_hallucis_longus
+musculo|extensor_corto_dedos||extensor_digitorum_brevis
+musculo|extensor_corto_dedos|Extensor corto del hallux|extensor_hallucis_brevis
+musculo|flexor_corto_dedos||flexor_digitorum_brevis
+musculo|abductor_hallux||abductor_hallucis
+musculo|musculos_planta|Abductor del meñique del pie|abductor_digiti_minimi_of_foot
+musculo|musculos_planta|Cuadrado plantar|quadratus_plantae_muscle
+musculo|musculos_planta|Lumbricales del pie|lumbrical_muscles_of_foot
+musculo|musculos_planta|Flexor corto del hallux|lateral_head_of_flexor_hallucis_brevis medial_head_of_flexor_hallucis_brevis
+musculo|musculos_planta|Aductor del hallux|oblique_head_of_adductor_hallucis transverse_head_of_adductor_hallucis
+musculo|musculos_planta|Flexor corto del meñique del pie|flexor_digiti_minimi_of_foot opponens_digiti_minimi_muscle_of_foot
+musculo|musculos_planta|Interóseos del pie|dorsal_interossei_muscles_of_foot plantar_interossei_muscles

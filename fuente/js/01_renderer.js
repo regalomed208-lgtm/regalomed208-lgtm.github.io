@@ -59,9 +59,9 @@ void main(){
   if(m<0.5){            /* hueso: poros, vetas y amarilleo en los recovecos */
     vec4 t=tri(vP,w,0.2); vec4 t2=tri(vP,w,0.06);
     float pore=1.0-smoothstep(0.0,0.2,t.g);
-    base*=0.84+0.26*t2.r-0.07*pore+0.06*(t.r-0.5);
+    base*=0.84+0.26*t2.r-0.018*pore+0.06*(t.r-0.5);
     base=mix(base,base*vec3(1.0,0.86,0.66),clamp(0.55*(1.0-ao)+0.35*t2.b,0.0,1.0));
-    h=-pore*0.012+t.r*0.02+t2.r*0.06;
+    h=-pore*0.0015+t.r*0.016+t2.r*0.05;
     rough=0.6; specK=0.28; wrapK=0.12;
   } else if(m<1.5){     /* músculo: fascículos a lo largo del vientre, aspecto húmedo */
     float f=texture2D(uTex,vec2(vT.y*uStripe*0.085,vT.x*0.55)).b;
@@ -70,12 +70,12 @@ void main(){
     base*=0.48+0.52*f+0.16*f2;
     base*=0.84+0.3*t2.r;
     base=mix(base,vec3(dot(base,vec3(0.3,0.59,0.11))),0.12);
-    h=f*0.06+f2*0.025;
-    rough=0.32; specK=0.7; wrapK=0.3; sssK=0.8;
+    h=f*0.04+f2*0.008;
+    rough=0.42; specK=0.42; wrapK=0.3; sssK=0.8;
   } else if(m<2.5){     /* tendón / ligamento: colágeno nacarado */
-    float f=texture2D(uTex,vec2(vT.y*1.6,vT.x*0.45)).b;
-    base*=0.8+0.3*f; base*=vec3(0.98,1.0,1.04);
-    h=f*0.025; rough=0.22; specK=0.95; wrapK=0.3;
+    float f=texture2D(uTex,vec2(vT.y*0.8,vT.x*0.4)).b;
+    base*=0.82+0.26*f; base*=vec3(0.98,1.0,1.04);
+    h=f*0.016; rough=0.3; specK=0.6; wrapK=0.3;
   } else if(m<3.5){     /* nervio: fascículos amarillentos */
     float f=texture2D(uTex,vec2(vT.y*0.35,vT.x*0.3)).b;
     base*=0.82+0.26*f; h=f*0.012; rough=0.32; specK=0.55; wrapK=0.4; sssK=0.5;
@@ -85,24 +85,22 @@ void main(){
   } else if(m<6.5){     /* víscera: superficie lobulillar húmeda */
     vec4 t=tri(vP,w,0.22); vec4 t2=tri(vP,w,0.06);
     base*=0.8+0.3*t2.r; base*=0.9+0.14*t.g;
-    h=t.g*0.02+t2.r*0.04; rough=0.2; specK=0.85; wrapK=0.45; sssK=0.8;
+    h=t.g*0.008+t2.r*0.03; rough=0.3; specK=0.5; wrapK=0.45; sssK=0.8;
   } else if(m<7.5){     /* cartílago / disco */
     vec4 t=tri(vP,w,0.25); base*=0.9+0.15*t.r; h=t.r*0.012; rough=0.2; specK=0.85; wrapK=0.45; sssK=0.4;
   } else if(m<8.5){     /* esmalte dental */
     vec4 t=tri(vP,w,0.5); base*=0.95+0.06*t.r; rough=0.1; specK=1.1; wrapK=0.25;
-  } else if(m<9.5){     /* encéfalo y médula: circunvoluciones finas */
-    vec4 t=tri(vP,w,0.085);
-    /* bandas del ruido = circunvoluciones sinuosas; sus bordes = surcos */
-    float g=sin(fract(t.r*6.0)*3.14159);
-    float gyr=sqrt(max(g,0.0));
-    base*=0.5+0.55*smoothstep(0.0,0.6,gyr); h=gyr*0.12;
-    rough=0.3; rough=0.3; specK=0.55; wrapK=0.5; sssK=0.8;
+  } else if(m<9.5){     /* encéfalo y médula: pía con vasos en los surcos */
+    vec4 t=tri(vP,w,0.16); vec4 t2=tri(vP,w,0.6);
+    base*=0.86+0.2*t.r+0.06*t2.r; h=t.r*0.02;
+    base=mix(base,base*vec3(0.86,0.5,0.46),clamp(1.15*(1.0-ao),0.0,0.75));
+    rough=0.3; specK=0.55; wrapK=0.4; sssK=0.8;
   } else if(m<10.5){    /* pulmón: alvéolos */
     vec4 t=tri(vP,w,0.55); vec4 t2=tri(vP,w,0.08);
     base*=0.74+0.34*t.g; base*=0.88+0.22*t2.r; h=t.g*0.035+t2.a*0.02; rough=0.48; specK=0.35; wrapK=0.6; sssK=1.0;
   } else if(m<11.5){    /* corazón: miocardio */
     vec4 t2=tri(vP,w,0.1); vec4 t3=tri(vP,w,0.3);
-    base*=0.76+0.3*t2.r+0.1*t3.b; h=t2.r*0.035+t3.b*0.012; rough=0.28; specK=0.65; wrapK=0.45; sssK=1.0;
+    base*=0.62+0.42*t2.r+0.08*t3.g; base=mix(base,vec3(dot(base,vec3(0.3,0.59,0.11))),0.18); h=t2.r*0.03; rough=0.3; specK=0.45; wrapK=0.4; sssK=0.7;
   } else {              /* globo ocular */
     rough=0.08; specK=1.3; wrapK=0.3;
   }
@@ -157,7 +155,7 @@ void main(){
   float r=length(vW);
   float disc=(1.0-smoothstep(10.0,52.0,r))*0.22;
   float ring=exp(-pow((r-40.0)/0.55,2.0))*0.30+exp(-pow((r-43.5)/0.3,2.0))*0.12;
-  vec2 f1=(vW-vec2(10.3,3.4))/vec2(4.8,9.5), f2=(vW-vec2(-10.3,3.4))/vec2(4.8,9.5);
+  vec2 f1=(vW-vec2(8.6,2.6))/vec2(4.6,11.0), f2=(vW-vec2(-8.6,2.6))/vec2(4.6,11.0);
   float sh=max(exp(-dot(f1,f1)*1.6),exp(-dot(f2,f2)*1.6));
   float body=exp(-pow(length(vW/vec2(26.0,16.0)),2.0)*1.4);
   vec3 c=vec3(0.16,0.30,0.52)*disc+vec3(0.25,0.65,1.0)*ring;
@@ -285,20 +283,39 @@ class Renderer {
     for (let i = 0; i < n; i++) { const info = gl.getActiveUniform(p, i); u[info.name] = gl.getUniformLocation(p, info.name); }
     return { p, u };
   }
+  /* Las mallas se acumulan en bloques de ≤65 535 vértices que comparten búferes; así las
+     contiguas del mismo material se dibujan con una sola llamada (clave en móviles). */
   addMesh(m) {
-    const gl = this.gl, g = m.geo;
-    m.vb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.bufferData(gl.ARRAY_BUFFER, g.pos, gl.STATIC_DRAW);
-    m.nb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.bufferData(gl.ARRAY_BUFFER, g.nor, gl.STATIC_DRAW);
-    m.tb = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.tb); gl.bufferData(gl.ARRAY_BUFFER, g.uv, gl.STATIC_DRAW);
-    const ao = g.ao || new Float32Array(g.pos.length / 3).fill(1);
-    m.ab = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, m.ab); gl.bufferData(gl.ARRAY_BUFFER, ao, gl.STATIC_DRAW);
-    m.ib = gl.createBuffer(); gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib); gl.bufferData(gl.ELEMENT_ARRAY_BUFFER, g.idx, gl.STATIC_DRAW);
-    m.count = g.idx.length; m.itype = g.idx instanceof Uint32Array ? gl.UNSIGNED_INT : gl.UNSIGNED_SHORT;
+    const g = m.geo, nv = g.pos.length / 3;
     const b = bounds(g); m.center = b.c; m.radius = b.r; m.bmin = b.min; m.bmax = b.max;
+    if (!this.pend || this.pend.nv + nv > 65535) { this.flush(); this.pend = { nv: 0, ni: 0, list: [] }; }
+    const p = this.pend;
+    m.first = p.ni; m.count = g.idx.length; m.chunk = p;
+    p.list.push({ g, v0: p.nv, i0: p.ni });
+    p.nv += nv; p.ni += g.idx.length;
     m.pickId = this.meshes.length + 1;
-    m.geo = null; // liberar memoria de CPU
+    m.geo = null;
     this.meshes.push(m);
     return m;
+  }
+  flush() {
+    const p = this.pend, gl = this.gl;
+    this.pend = null;
+    if (!p || !p.nv) return;
+    const pos = new Float32Array(p.nv * 3), nao = new Int16Array(p.nv * 4), uv = new Float32Array(p.nv * 2), idx = new Uint16Array(p.ni);
+    for (const { g, v0, i0 } of p.list) {
+      pos.set(g.pos, v0 * 3); uv.set(g.uv, v0 * 2);
+      const nv = g.pos.length / 3;
+      for (let v = 0; v < nv; v++) {
+        const o = (v0 + v) * 4;
+        nao[o] = g.nor[v * 3] * 32767; nao[o + 1] = g.nor[v * 3 + 1] * 32767; nao[o + 2] = g.nor[v * 3 + 2] * 32767;
+        nao[o + 3] = (g.ao ? g.ao[v] : 1) * 32767;
+      }
+      for (let i = 0; i < g.idx.length; i++) idx[i0 + i] = g.idx[i] + v0;
+    }
+    const mk = (t, d) => { const b = gl.createBuffer(); gl.bindBuffer(t, b); gl.bufferData(t, d, gl.STATIC_DRAW); return b; };
+    p.vb = mk(gl.ARRAY_BUFFER, pos); p.nb = mk(gl.ARRAY_BUFFER, nao); p.tb = mk(gl.ARRAY_BUFFER, uv); p.ib = mk(gl.ELEMENT_ARRAY_BUFFER, idx);
+    p.list = null;
   }
   resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, this.dprCap);
@@ -355,12 +372,27 @@ class Renderer {
     return out;
   }
   bindMesh(m) {
-    const gl = this.gl;
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.vb); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.nb); gl.vertexAttribPointer(1, 3, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.tb); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ARRAY_BUFFER, m.ab); gl.vertexAttribPointer(3, 1, gl.FLOAT, false, 0, 0);
-    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, m.ib);
+    const gl = this.gl, p = m.chunk;
+    if (this.bound === p) return;
+    this.bound = p;
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.vb); gl.vertexAttribPointer(0, 3, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.nb); gl.vertexAttribPointer(1, 3, gl.SHORT, true, 8, 0); gl.vertexAttribPointer(3, 1, gl.SHORT, true, 8, 6);
+    gl.bindBuffer(gl.ARRAY_BUFFER, p.tb); gl.vertexAttribPointer(2, 2, gl.FLOAT, false, 0, 0);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER, p.ib);
+  }
+  /* planos del campo de visión, para no dibujar lo que queda fuera de pantalla */
+  frustum(m) {
+    const pl = [];
+    for (const [r, s] of [[0, 1], [0, -1], [1, 1], [1, -1]]) {
+      const p = [m[3] + s * m[r], m[7] + s * m[4 + r], m[11] + s * m[8 + r], m[15] + s * m[12 + r]], l = Math.hypot(p[0], p[1], p[2]) || 1;
+      pl.push(p.map((v) => v / l));
+    }
+    return pl;
+  }
+  dentro(pl, m) {
+    const c = m.center;
+    for (const p of pl) if (p[0] * c[0] + p[1] * c[1] + p[2] * c[2] + p[3] < -m.radius) return false;
+    return true;
   }
   draw(now) {
     const gl = this.gl;
@@ -393,7 +425,9 @@ class Renderer {
     const pulse = this.pulseOn ? 0.5 + 0.5 * Math.sin(now * 0.006) : 0.55;
     gl.uniform1f(P.u.uPulse, pulse);
     gl.enableVertexAttribArray(0); gl.enableVertexAttribArray(1); gl.enableVertexAttribArray(2); gl.enableVertexAttribArray(3);
-    const vis = this.visibleMeshes(false);
+    this.bound = null;
+    const pl = this.frustum(vp);
+    const vis = this.visibleMeshes(false).filter((m) => this.dentro(pl, m));
     const opaque = [], trans = [], ghost = [];
     for (const m of vis) {
       const a = LAYERS[m.layer].op * (m.alpha || 1);
@@ -412,12 +446,30 @@ class Renderer {
       gl.uniform1f(P.u.uSel, sel ? 1 : 0);
       gl.uniform1f(P.u.uDim, hasSel && !sel && this.dimOthers ? 0.55 : 1);
       this.bindMesh(m);
-      gl.drawElements(gl.TRIANGLES, m.count, m.itype, 0);
+      gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, m.first * 2);
+    };
+    /* dibuja una lista uniendo en un solo lote las mallas contiguas con el mismo aspecto */
+    const drawList = (list) => {
+      let prev = null, run = 0, first = 0, sPrev = false;
+      const soltar = () => { if (run) gl.drawElements(gl.TRIANGLES, run, gl.UNSIGNED_SHORT, first * 2); run = 0; };
+      for (const m of list) {
+        const s = hasSel && selSet.has(m);
+        if (prev && prev.chunk === m.chunk && prev.first + prev.count === m.first && prev.look === m.look && s === sPrev) { run += m.count; prev = m; continue; }
+        soltar();
+        if (!prev || prev.look !== m.look || s !== sPrev) {
+          gl.uniform3fv(P.u.uC, m.color); gl.uniform1f(P.u.uA, 1); gl.uniform1f(P.u.uStripe, m.stripe || 14);
+          gl.uniform1f(P.u.uMat, m.mat === undefined ? 6 : m.mat);
+          gl.uniform1f(P.u.uSel, s ? 1 : 0); gl.uniform1f(P.u.uDim, hasSel && !s && this.dimOthers ? 0.55 : 1);
+        }
+        this.bindMesh(m);
+        first = m.first; run = m.count; prev = m; sPrev = s;
+      }
+      soltar();
     };
     gl.uniform1f(P.u.uGhost, 0);
     gl.disable(gl.BLEND); gl.depthMask(true);
-    for (const m of opaque) drawOne(m, 1);
-    if (this.floor && e[1] > 0.5) this.drawFloor(vp);
+    drawList(opaque);
+    if (this.floor && e[1] > 0.5) { this.drawFloor(vp); this.bound = null; }
     if (trans.length) {
       const f = V3.norm(V3.sub(this.cam.tgt, e));
       trans.sort((a, b) => V3.dot(V3.sub(b.center, e), f) - V3.dot(V3.sub(a.center, e), f));
@@ -486,11 +538,15 @@ class Renderer {
     const { m: vp } = this.vp();
     gl.uniformMatrix4fv(P.u.uVP, false, vp);
     gl.uniform4fv(P.u.uClip, this.clip); gl.uniform1f(P.u.uClipOn, this.clipOn ? 1 : 0);
+    this.bound = null;
+    for (let a = 0; a < 4; a++) gl.enableVertexAttribArray(a);
+    const pl = this.frustum(vp);
     for (const m of this.visibleMeshes(true)) {
+      if (!this.dentro(pl, m)) continue;
       const id = m.pickId;
       gl.uniform3f(P.u.uPick, (id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255);
       this.bindMesh(m);
-      gl.drawElements(gl.TRIANGLES, m.count, m.itype, 0);
+      gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, m.first * 2);
     }
     const N = R * 2 + 1, buf = new Uint8Array(N * N * 4);
     gl.readPixels(px - R, py - R, N, N, gl.RGBA, gl.UNSIGNED_BYTE, buf);

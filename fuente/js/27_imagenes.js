@@ -8,18 +8,18 @@ const WIKI_API = 'https://en.wikipedia.org/w/api.php';
 const COMMONS_API = 'https://commons.wikimedia.org/w/api.php';
 const IMG_TTL = 14 * 24 * 3600 * 1000;
 const IMG_MAX = 12;
-const IMG_VER = 7;
+const IMG_VER = 8;
 const IMG_KIND = ['Foto real', 'Imagen médica', 'Ilustración', 'Modelo 3D', 'Imagen'];
-const IMG_SKIP = /(^|[^a-z])(logo|icon|symbol|commons-|wiki(media|pedia|tionary|versity|books|data|news|source|quote|voyage)|question[_ ]book|edit-clear|padlock|ambox|flag[_ ]of|portal|disambig|stub|nuvola|crystal|folder|speaker|sound|audio|red[_ ]pog|pictogram|emblem|signature|locator|lock-|increase|decrease|steady|text-x|gnome|oojs|ui[_ ]icon|anatomy[_ ]posture[_ ]and[_ ]body[_ ]mechanics)/i;
+const IMG_SKIP = /(^|[^a-z])(logo|icon|symbol|commons-|wiki(media|pedia|tionary|versity|books|data|news|source|quote|voyage)|question[_ ]book|edit-clear|padlock|ambox|flag[_ ]of|portal|disambig|stub|nuvola|crystal|folder|speaker|sound|audio|red[_ ]pog|pictogram|emblem|signature|locator|lock-|increase|decrease|steady|text-x|gnome|oojs|ui[_ ]icon|anatomy[_ ]posture[_ ]and[_ ]body[_ ]mechanics|heart[_ ]normal\.svg)/i;
 const RX_MED = /x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|endoscop|fluorosc|scintig|histolog|micrograph|laparoscop|colonoscop|arthroscop|radiopaedia|\bpet[_ ]scan/i;
 const RX_3D = /anatomography|bodyparts3d|cc by-sa 2\.1 jp|animation|\b3d\b|rotation/i;
-const RX_ILL = /gray'?s[_ ]anatomy|gray\d|sobotta|braus|illustration|drawing|diagram|blausen|openstax|connexions|anatomy[_ ]&[_ ]physiology|lithograph|schem|\.svg\b|scheme|cartoon|vector|engraving/i;
+const RX_ILL = /gray'?s[_ ]anatomy|gray\d|sobotta|braus|illustration|drawing|diagram|blausen|openstax|connexions|anatomy[_ ]&[_ ]physiology|lithograph|schem|\.svg\b|scheme|cartoon|vector|engraving|\billu[ _\d]|sketch|croquis|smart[- ]servier/i;
 const RX_PHOTO = /photograph|dissect|cadaver|specimen|prosect|surger|surgical|intraoperative|human[_ ]bones|bones[_ ]of|skeleton|museum|\bphoto|autopsy|necrops|anatomical[_ ]preparation|preparat/i;
 /* relevancia: la imagen debe ser de anatomía humana (o clínica) y no de animales, comida, etc. */
 const RX_REL = /anatom|dissect|cadaver|gray'?s|gray\d|sobotta|braus|histolog|micrograph|radiolog|x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|surg|patholog|\bhuman|skelet|specimen|prosect|blausen|openstax|connexions|bodyparts3d|anatomography|endoscop|laparoscop|autops|cc by-sa 2\.1 jp/i;
 /* complemento desde la categoría de Commons: solo disecciones, piezas e imagen médica */
 const RX_STRICT = /dissect|cadaver|prosect|anatomical[_ ]preparation|specimen|x-?ray|radiograph|\bct\b|computed[_ ]tomograph|\bmri\b|magnetic[_ ]resonance|ultraso|sonograph|angiogra|endoscop|laparoscop|arthroscop|intraoperative|surgical/i;
-const RX_BAD = /\b(giraffes?|rattus|rodents?|reptiles?|lizards?|amphibians?|whales?|sharks?|turtles?|elephants?|deer|goats?|rabbits?|lambs?|calf|dogs?|cats?|horses?|birds?|aves|fish(es)?|mice|mouse|rats?|pigs?|swine|sheep|cows?|cattle|bovine|canine|feline|equine|fossils?|dinosaurs?|moa|insects?|frogs?|chickens?|monkeys?|apes|primates|veterinary|zoolog\w*|food|cuisine|dish(es)?|recipes?|casseroles?|cooking|meat|offal|festival|concert|singers?|tattoos?|ovine|mammalia|prolacerta|giraffe|pakicet\w*|cetaceans?|whales?)\b/i;
+const RX_BAD = /\b(giraffes?|rattus|rodents?|reptiles?|lizards?|amphibians?|whales?|sharks?|turtles?|elephants?|deer|goats?|rabbits?|lambs?|calf|dogs?|cats?|horses?|birds?|aves|fish(es)?|mice|mouse|rats?|pigs?|swine|sheep|cows?|cattle|bovine|canine|feline|equine|fossils?|dinosaurs?|moa|insects?|frogs?|chickens?|monkeys?|apes|primates|veterinary|zoolog\w*|food|cuisine|dish(es)?|recipes?|casseroles?|cooking|meat|offal|festival|concert|singers?|tattoos?|ovine|mammalia|prolacerta|giraffe|pakicet\w*|cetaceans?|milleretta|parareptil\w*|macroglossum|moths?|macaques?)\b/i;
 
 const stripHTML = (s) => {
   if (!s) return '';

@@ -1,0 +1,307 @@
+# ---------------- sistema nervioso ----------------
+nervio|cerebro|Giro precentral (corteza motora)|precentral_gyrus precentral_sulcus_inferior_part precentral_sulcus_superior_part|c=.90,.62,.60
+nervio|cerebro|Giro poscentral (corteza sensitiva)|postcentral_gyrus postcentral_sulcus central_sulcus|c=.72,.74,.86
+nervio|cerebro|Giro frontal superior|superior_frontal_gyrus superior_frontal_sulcus transverse_frontopolar_gyrus_and_sulcus|c=.94,.73,.69
+nervio|cerebro|Giro frontal medio|middle_frontal_gyrus inferior_frontal_sulcus|c=.92,.71,.67
+nervio|cerebro|Giro frontal inferior (Broca)|opercular_part_of_inferior_frontal_gyrus triangular_part_of_inferior_frontal_gyrus orbital_part_of_inferior_frontal_gyrus lat_fis_ant_horizont lat_fis_ant_vertical|c=.93,.66,.52
+nervio|cerebro|Giros orbitarios y recto|orbital_gyri orbital_gyri_frontomarginal_gyrus_and_sulcus orbital_sulci_h_shaped_orbital_sulci orbital_sulci_lateral_orbital_sulcus straight_gyrus_gyrus_rectus olfactory_sulcus|c=.91,.74,.66
+nervio|cerebro|Lobulillo paracentral|paracentral_gyrus_and_sulcus paracentral_sulcus|c=.90,.66,.62
+nervio|cerebro|Lobulillo parietal superior|superior_parietal_lobule intraparietal_sulcus|c=.78,.77,.84
+nervio|cerebro|Giro supramarginal|supramarginal_gyrus sulcus_interm_prim_jensen|c=.76,.74,.80
+nervio|cerebro|Giro angular|angular_gyrus|c=.80,.74,.78
+nervio|cerebro|Precuña|precuneus subparietal_sulcus|c=.77,.75,.83
+nervio|cerebro|Giro temporal superior (Wernicke)|superior_temporal_gyrus_lateral_part superior_temporal_sulcus temporal_plane temporal_pole lat_fis_post|c=.84,.76,.62
+nervio|cerebro|Giro temporal transverso (corteza auditiva)|transverse_temporal_gyri|c=.80,.70,.50
+nervio|cerebro|Giros temporales medio e inferior|middle_temporal_gyrus inferior_temporal_gyrus inferior_temporal_sulcus|c=.86,.79,.68
+nervio|cerebro|Giros occipitotemporales y parahipocampal|lateral_occipitotemporal_gyrus medial_occipitotemporal_gyrus_parahippocampal occipitotemporal_sulcus_lateral_part collateral_sulcus posterior_transverse_collateral_sulcus|c=.83,.77,.70
+nervio|cerebro|Lóbulo occipital (cara lateral)|inferior_occipital_gyrus_and_sulcus lateral_occipital_gyrus_middle_occipital_gyrus superior_occipital_gyri occipital_pole anterior_occipital_sulcus lunate_sulcus transverse_occipital_sulcus|c=.74,.80,.74
+nervio|cerebro|Cuña y giro lingual (corteza visual)|cuneus lingual_gyrus calcarine_sulcus parieto_occipital_sulcus|c=.68,.78,.72
+nervio|cerebro|Giro del cíngulo|cingulate_gyrus_posteroventral_part cingulate_gyrus_and_sulcus_* cingulate_sulcus_marginal_part|c=.88,.72,.78
+nervio|cerebro|Ínsula|insula_subcentral_gyrus_and_ant_and_post_sulci circular_sulcus_of_insula *insula_*|c=.86,.66,.70
+nervio|cerebro|Sustancia blanca|white_matter_of_telencephalon|c=.95,.92,.86,e=.09
+nervio|cuerpo_calloso||corpus_callosum anterior_commissure|c=.96,.93,.86
+nervio|talamo|Tálamo|thalamus lateral_geniculate_body medial_geniculate_body|c=.84,.62,.50
+nervio|talamo|Hipotálamo y cuerpos mamilares|hypothalamus mamillary_body|medio,c=.82,.56,.46
+nervio|ganglios_basales|Núcleo caudado|caudate_nucleus|c=.66,.56,.66
+nervio|ganglios_basales|Putamen|putamen|c=.62,.52,.66
+nervio|ganglios_basales|Globo pálido|globus_pallidus|c=.74,.66,.74
+nervio|hipocampo|Hipocampo|hippocampus|c=.62,.70,.56
+nervio|hipocampo|Amígdala cerebral|amygdaloid_body|c=.70,.62,.44
+nervio|hipocampo|Fórnix|fornix|medio,c=.94,.90,.78
+nervio|ventriculos|Ventrículo lateral|lateral_ventricle|c=.45,.66,.84
+nervio|ventriculos|Tercer ventrículo y acueducto|third_ventricle aqueduct_of_midbrain|c=.45,.66,.84
+nervio|ventriculos|Cuarto ventrículo|fourth_ventricle|c=.45,.66,.84
+nervio|cerebelo|Vermis del cerebelo|central_lobule culmen declive folium_of_vermis lingula_of_cerebellum nodule_of_vermis pyramis_of_vermis tuber_of_vermis uvula_of_vermis|medio,c=.84,.62,.58
+nervio|cerebelo|Hemisferio cerebeloso|anterior_quadrangular_lobule biventral_lobule flocculus gracile_lobule inferior_semilunar_lobule posterior_quadrangular_lobule superior_semilunar_lobule tonsil_of_cerebellum wing_of_central_lobule|c=.86,.66,.62
+nervio|tronco_encefalico|Bulbo raquídeo|medulla_oblongata olive pyramid_of_medulla_oblongata|medio,c=.95,.86,.76
+nervio|tronco_encefalico|Protuberancia (puente)|pons|medio,c=.93,.82,.72
+nervio|tronco_encefalico|Mesencéfalo|midbrain base_of_peduncle superior_colliculus inferior_colliculus superior_cerebellar_peduncle|medio,c=.91,.80,.70
+nervio|medula_espinal||white_matter_of_spinal_cord_2|c=.97,.90,.72
+nervio|raices_espinales|Raíz anterior (motora)|anterior_root_of_spinal_nerve
+nervio|raices_espinales|Raíz posterior (sensitiva)|posterior_root_of_spinal_nerve
+nervio|raices_espinales|Ganglios espinales|spinal_ganglion
+nervio|cola_caballo||cauda_equina
+nervio|intercostales||intercostal_nerves
+nervio|olfatorio||olfactory_nerve_i
+nervio|optico||optic_nerve_ii
+nervio|optico|Quiasma y tracto ópticos|optic_chiasm optic_tract
+nervio|oculomotores|Nervio oculomotor (III)|oculomotor_nerve_iii
+nervio|oculomotores|Nervio troclear (IV)|trochlear_nerve_iv
+nervio|oculomotores|Nervio abducens (VI)|abducens_nerve_vi
+nervio|trigemino||trigeminal_nerve_v motor_root_of_trigeminal_nerve sensory_root_of_trigeminal_nerve
+nervio|trigemino|Nervio oftálmico (V1)|ophthalmic_nerve
+nervio|trigemino|Nervio maxilar (V2)|maxillary_nerve meningeal_branch_of_maxillary_nerve
+nervio|trigemino|Nervio mandibular (V3)|anterior_division_of_mandibular_nerve buccal_nerve posterior_division_of_mandibular_nerve inferior_alveolar_nerve mental_nerve nerve_to_mylohyoid_muscle lingual_nerve
+nervio|facial||facial_nerve_vii chorda_tympani
+nervio|vestibulococlear||vestibulocochlear_nerve_viii vestibular_nerve cochlear_nerve
+nervio|glosofaringeo||glossopharyngeal_nerve_ix
+nervio|vago||vagus_nerve_x
+nervio|accesorio||accessory_nerve_xi
+nervio|hipogloso||hypoglossal_nerve_xii
+nervio|simpatico||sympathetic_trunk ganglia_of_sympathetic_trunk
+nervio|plexo_braquial||roots_of_brachial_plexus *_trunk_of_brachial_plexus anterior_division_of_*_brachial_plexus posterior_division_of_*_brachial_plexus *cord_of_brachial_plexus
+nervio|ramas_plexo_braquial|Nervio torácico largo|long_thoracic_nerve
+nervio|ramas_plexo_braquial|Nervio supraescapular|suprascapular_nerve
+nervio|ramas_plexo_braquial|Nervio dorsal de la escápula|dorsal_scapular_nerve
+nervio|ramas_plexo_braquial|Nervio toracodorsal|thoracodorsal_nerve
+nervio|ramas_plexo_braquial|Nervios subescapulares|superior_subscapular_nerve inferior_subscapular_nerve
+nervio|ramas_plexo_braquial|Nervios pectorales|lateral_pectoral_nerve medial_pectoral_nerve
+nervio|ramas_plexo_braquial|Nervios cutáneos mediales del brazo y antebrazo|medial_brachial_cutaneous_nerve medial_antebrachial_cutaneous_nerve *_branch_of_medial_antebrachial_cutaneous_nerve
+nervio|musculocutaneo||musculocutaneous_nerve
+nervio|musculocutaneo|Nervio cutáneo antebraquial lateral|lateral_antebrachial_cutaneous_nerve
+nervio|axilar||axillary_nerve muscular_branches_of_axillary_nerve superior_lateral_brachial_cutaneous_nerve
+nervio|radial||radial_nerve muscular_branches_of_radial_nerve inferior_lateral_brachial_cutaneous_nerve posterior_antebrachial_cutaneous_nerve
+nervio|radial|Nervio interóseo posterior (rama profunda)|deep_branch_of_radial_nerve posterior_interosseous_nerve_of_forearm
+nervio|radial|Rama superficial del radial|superficial_branch_of_radial_nerve dorsal_digital_branches_of_radial_nerve
+nervio|mediano||median_nerve muscular_branches_of_median_nerve palmar_branch_of_median_nerve communicating_branch_of_median_nerve_with_ulnar_nerve
+nervio|mediano|Nervio interóseo anterior|anterior_interosseous_nerve_of_forearm
+nervio|mediano|Ramos digitales del mediano|common_palmar_digital_branches_of_median_nerve proper_palmar_digital_branches_of_median_nerve
+nervio|cubital||ulnar_nerve muscular_branches_of_ulnar_nerve palmar_branch_of_ulnar_nerve
+nervio|cubital|Rama profunda del cubital|deep_branch_of_ulnar_nerve
+nervio|cubital|Ramos digitales del cubital|dorsal_branch_of_ulnar_nerve dorsal_digital_branches_of_ulnar_nerve superficial_branch_of_ulnar_nerve common_palmar_digital_branches_of_ulnar_nerve proper_palmar_digital_branches_of_ulnar_nerve
+nervio|plexo_lumbar|Nervio iliohipogástrico|iliohypogastric_nerve
+nervio|plexo_lumbar|Nervio ilioinguinal|ilio_inguinal_nerve
+nervio|plexo_lumbar|Nervio genitofemoral|genitofemoral_nerve femoral_branch_of_genitofemoral_nerve genital_branch_of_genitofemoral_nerve
+nervio|femoral_n||femoral_nerve anterior_cutaneous_branches_of_femoral_nerve
+nervio|safeno||saphenous_nerve infrapatellar_branch_of_saphenous_nerve medial_crural_cutaneous_branches_of_saphenous_nerve
+nervio|obturador||obturator_nerve anterior_branch_of_obturator_nerve posterior_branch_of_obturator_nerve
+nervio|cutaneo_femoral_lateral||lateral_femoral_cutaneous_nerve
+nervio|cutaneo_femoral_posterior||posterior_femoral_cutaneous_nerve anterior_root_of_posterior_femoral_cutaneous_nerve posterior_root_of_posterior_femoral_cutaneous_nerve
+nervio|pudendo||pudendal_nerve
+nervio|gluteo_superior||superior_gluteal_nerve
+nervio|ciatico||sciatic_nerve
+nervio|tibial_n||tibial_nerve
+nervio|tibial_n|Nervio plantar medial|medial_plantar_nerve *_of_medial_plantar_nerve
+nervio|tibial_n|Nervio plantar lateral|lateral_plantar_nerve *_of_lateral_plantar_nerve
+nervio|peroneo_comun||common_fibular_nerve
+nervio|peroneo_superficial||superficial_fibular_nerve dorsal_digital_branches_of_superficial_fibular_nerve intermediate_dorsal_cutaneous_nerve_of_foot medial_dorsal_cutaneous_nerve_of_foot
+nervio|peroneo_profundo||deep_fibular_nerve dorsal_digital_branches_of_deep_fibular_nerve muscular_branches_of_deep_fibular_nerve
+nervio|sural||sural_nerve medial_sural_cutaneous_nerve sural_communicating_branch_of_common_fibular_nerve
+# ---------------- arterias ----------------
+arteria|aorta_ascendente||ascending_aorta
+arteria|arco_aortico||aortic_arch
+arteria|aorta_toracica||thoracic_aorta
+arteria|aorta_abdominal||abdominal_aorta
+arteria|tronco_braquiocefalico||brachiocephalic_trunk
+arteria|carotida_comun||left_common_carotid_artery|izq
+arteria|carotida_comun||right_common_carotid_artery|der
+arteria|carotida_interna||internal_carotid_artery
+arteria|carotida_externa||external_carotid_artery
+arteria|facial_a||facial_artery angular_artery inferior_labial_artery submental_artery superior_labial_artery
+arteria|temporal_superficial||superficial_temporal_artery frontal_branch_of_superficial_temporal_artery transverse_facial_artery
+arteria|maxilar_a||maxillary_artery inferior_alveolar_artery mental_branch_of_inferior_alveolar_artery infra_orbital_artery anterior_deep_temporal_artery posterior_deep_temporal_artery buccal_artery
+arteria|meningea_media||middle_meningeal_artery accessory_branch_of_middle_meningeal_artery
+arteria|occipital_a||occipital_artery
+arteria|oftalmica_a||ophthalmic_artery supra_orbital_artery supratrochlear_artery lacrimal_artery
+arteria|subclavia||left_subclavian_artery|izq
+arteria|subclavia||right_subclavian_artery|der
+arteria|vertebral||vertebral_artery
+arteria|basilar||basilar_artery
+arteria|cerebelosas|Arteria cerebelosa posteroinferior (PICA)|posterior_inferior_cerebellar_artery
+arteria|cerebelosas|Arteria cerebelosa anteroinferior (AICA)|anterior_inferior_cerebellar_artery
+arteria|cerebelosas|Arteria cerebelosa superior|superior_cerebellar_artery
+arteria|poligono_willis||anterior_communicating_artery posterior_communicating_artery|medio
+arteria|cerebral_media||middle_cerebral_artery* insular_branches_of_middle* anterior_temporal_branch artery_of_precentral_sulcus artery_of_central_sulcus parietal_branches_of_middle_cerebral_artery postcentral_arterial_branch posterior_parietal_artery posterior_temporal_branch temporal_branches_of_middle_cerebral_artery temporo_occipital_branch branch_to_angular_gyrus prefrontal_artery lateral_frontobasal_artery
+arteria|cerebral_anterior||anterior_cerebral_artery* callosomarginal_artery frontal_branches_of_callosomarginal_artery orbitofrontal_branches_of_anterior_cerebral_artery pericallosal_artery
+arteria|cerebral_posterior||posterior_cerebral_artery* lateral_occipital_artery medial_occipital_artery parieto_occipital_artery
+arteria|toracica_interna||internal_thoracic_artery musculophrenic_artery superior_epigastric_artery
+arteria|tronco_tirocervical||thyrocervical_trunk inferior_thyroid_artery suprascapular_artery transverse_cervical_artery superficial_branch_of_transverse_cervical_artery deep_branch_of_transverse_cervical_artery
+arteria|axilar_a||axillary_artery
+arteria|ramas_axilar|Arteria toracoacromial|thoraco_acromial_artery pectoral_branches_of_thoraco_acromial_artery
+arteria|ramas_axilar|Arteria torácica lateral|lateral_thoracic_artery
+arteria|ramas_axilar|Arteria subescapular|subscapular_artery circumflex_scapular_artery thoracodorsal_artery
+arteria|ramas_axilar|Arterias circunflejas humerales|anterior_circumflex_humeral_artery posterior_circumflex_humeral_artery
+arteria|braquial_a||brachial_artery
+arteria|braquial_profunda||deep_brachial_artery middle_collateral_artery radial_collateral_artery
+arteria|radial_a||radial_artery
+arteria|cubital_a||ulnar_artery
+arteria|cubital_a|Arterias interóseas|common_interosseous_artery posterior_interosseous_artery recurrent_interosseous_artery anterior_interosseous_artery
+arteria|arcos_palmares|Arco palmar superficial y arterias digitales|superficial_palmar_arch common_palmar_digital_arteries proper_palmar_digital_arteries
+arteria|arcos_palmares|Arco palmar profundo|deep_palmar_arch palmar_metacarpal_arteries palmar_carpal_branch_of_radial_artery
+arteria|arcos_palmares|Red arterial dorsal de la mano|dorsal_carpal_anastomosis dorsal_metacarpal_arteries dorsal_digital_arteries_of_hand
+arteria|coronaria_izquierda||left_coronary_artery|medio
+arteria|coronaria_izquierda|Arteria descendente anterior|anterior_interventricular_artery septal_branches_of_anterior_interventricular_artery
+arteria|coronaria_izquierda|Arteria circunfleja|circumflex_artery_of_heart
+arteria|coronaria_derecha||right_coronary_artery right_inferolateral_branch_of_right_coronary_artery|medio
+arteria|tronco_pulmonar||pulmonary_trunk bifurcation_of_pulmonary_trunk|c=.35,.30,.80
+arteria|tronco_pulmonar|Arteria pulmonar izquierda|left_pulmonary_artery *_artery_of_left_lung|c=.35,.30,.80,medio
+arteria|tronco_pulmonar|Arteria pulmonar derecha|right_pulmonary_artery *_artery_of_right_lung|c=.35,.30,.80,medio
+arteria|intercostales_a||posterior_intercostal_arteries subcostal_artery first_posterior_intercostal_artery second_posterior_intercostal_artery supreme_intercostal_artery
+arteria|tronco_celiaco||coeliac_trunk
+arteria|tronco_celiaco|Arteria hepática común y gastroduodenal|common_hepatic_artery gastroduodenal_artery proper_hepatic_artery
+arteria|tronco_celiaco|Arteria gástrica izquierda|left_gastric_artery|medio
+arteria|tronco_celiaco|Arteria esplénica|splenic_artery
+arteria|mesenterica_superior||superior_mesenteric_artery ileocolic_artery appendicular_artery colic_branch_of_ileocolic_artery ileal_branch_of_ileocolic_artery inferior_pancreaticoduodenal_artery anterior_inferior_pancreaticoduodenal_artery marginal_artery middle_colic_artery right_colic_artery|medio
+arteria|mesenterica_inferior||inferior_mesenteric_artery left_colic_artery ascending_branch_of_left_colic_artery descending_branch_of_left_colic_artery sigmoid_arteries superior_anorectal_artery|medio
+arteria|renal_a||left_renal_artery intrarenal_arteries_of_left_kidney|izq,e=.04
+arteria|renal_a||right_renal_artery intrarenal_arteries_of_right_kidney|der,e=.04
+arteria|renal_a||anterior_branch_of_renal_artery posterior_branch_of_renal_artery inferior_suprarenal_artery
+arteria|gonadal_a||left_testicular_artery|izq
+arteria|gonadal_a||right_testicular_artery|der
+arteria|lumbares_a||lumbar_arteries
+arteria|iliaca_comun||common_iliac_artery
+arteria|iliaca_interna||internal_iliac_artery anterior_division_of_internal_iliac_artery posterior_division_of_internal_iliac_artery iliolumbar_artery
+arteria|iliaca_interna|Arterias glúteas|superior_gluteal_artery inferior_gluteal_artery
+arteria|iliaca_interna|Arteria pudenda interna|internal_pudendal_artery
+arteria|iliaca_interna|Arteria obturatriz|obturator_artery
+arteria|iliaca_externa||external_iliac_artery
+arteria|epigastrica_inferior||inferior_epigastric_artery
+arteria|femoral_a||femoral_artery
+arteria|femoral_profunda||deep_femoral_artery perforating_femoral_arteries
+arteria|femoral_profunda|Arterias circunflejas femorales|lateral_circumflex_femoral_artery medial_circumflex_femoral_artery descending_branch_of_lateral_circumflex_femoral_artery
+arteria|poplitea||popliteal_artery
+arteria|poplitea|Arterias de la rodilla (geniculares)|*_genicular_artery patellar_anastomosis
+arteria|tibial_anterior_a||anterior_tibial_artery
+arteria|pedia||dorsalis_pedis_artery
+arteria|pedia|Arco dorsal y arterias digitales del pie|arcuate_artery dorsal_metatarsal_arteries dorsal_digital_arteries_of_foot deep_plantar_artery lateral_tarsal_artery
+arteria|tibial_posterior_a||posterior_tibial_artery calcaneal_branches_of_posterior_tibial_artery
+arteria|tibial_posterior_a|Arterias plantares|lateral_plantar_artery plantar_arch plantar_metatarsal_arteries common_plantar_digital_arteries proper_plantar_digital_arteries medial_plantar_artery superficial_branch_of_medial_plantar_artery
+arteria|peronea_a||fibular_artery calcaneal_branches_of_fibular_artery
+# ---------------- venas ----------------
+vena|cava_superior||superior_vena_cava
+vena|cava_inferior||inferior_vena_cava_thoracic_part inferior_vena_cava_abdominal_part
+vena|cava_inferior|Venas hepáticas|hepatic_veins
+vena|braquiocefalica_v||left_brachiocephalic_vein|izq
+vena|braquiocefalica_v||right_brachiocephalic_vein|der
+vena|yugular_interna||internal_jugular_vein
+vena|facial_v||common_facial_vein facial_vein angular_vein inferior_labial_veins submental_vein superior_labial_vein
+vena|yugular_externa||external_jugular_vein posterior_auricular_vein posterior_division_of_retromandibular_vein retromandibular_vein anterior_division_of_retromandibular_vein
+vena|yugular_externa|Vena yugular anterior|anterior_jugular_vein
+vena|yugular_externa|Venas temporales superficiales|superficial_temporal_veins
+vena|senos_venosos|Seno sagital superior|superior_sagittal_sinus
+vena|senos_venosos|Seno transverso|transverse_sinus
+vena|senos_venosos|Seno sigmoide|sigmoid_sinus
+vena|senos_venosos|Seno cavernoso|cavernous_sinus anterior_intercavernous_sinus posterior_intercavernous_sinus
+vena|senos_venosos|Senos recto y sagital inferior|straight_sinus inferior_sagittal_sinus occipital_sinus
+vena|senos_venosos|Senos petrosos|inferior_petrosal_sinus superior_petrosal_sinus
+vena|subclavia_v||left_subclavian_vein|izq
+vena|subclavia_v||right_subclavian_vein|der
+vena|axilar_v||axillary_vein
+vena|cefalica||cephalic_vein
+vena|basilica||basilic_vein
+vena|mediana_cubital||median_cubital_vein
+vena|mediana_cubital|Vena mediana antebraquial|median_antebrachial_vein
+vena|venas_brazo|Venas braquiales|brachial_veins
+vena|venas_brazo|Venas radiales|radial_veins
+vena|venas_brazo|Venas cubitales|ulnar_veins
+vena|red_dorsal_mano||dorsal_venous_network_of_hand dorsal_digital_veins_of_hand
+vena|acigos||azygos_vein
+vena|acigos|Venas hemiácigos|hemi_azygos_vein accessory_hemi_azygos_vein
+vena|acigos|Venas lumbares ascendentes|left_ascending_lumbar_vein right_ascending_lumbar_vein|medio
+vena|acigos|Venas intercostales superiores|right_superior_intercostal_vein left_superior_intercostal_vein|medio
+vena|venas_cardiacas||coronary_sinus great_cardiac_vein inferior_vein_of_left_ventricle inferior_vein_of_left_ventricle_posterior middle_cardiac_vein
+vena|venas_pulmonares||left_inferior_pulmonary_vein left_superior_pulmonary_vein right_inferior_pulmonary_vein right_superior_pulmonary_vein *_vein_of_left_lung *_vein_of_right_lung|c=.75,.20,.35,medio
+vena|porta||hepatic_portal_vein_2
+vena|tributarias_porta|Vena esplénica|splenic_vein left_gastro_omental_vein|medio
+vena|tributarias_porta|Vena mesentérica superior|superior_mesenteric_vein middle_colic_vein right_colic_vein right_gastro_omental_vein|medio
+vena|tributarias_porta|Vena mesentérica inferior|inferior_mesenteric_vein sigmoid_veins
+vena|renal_v||left_renal_vein intrarenal_veins_of_left_kidney|izq,e=.04
+vena|renal_v||right_renal_vein intrarenal_veins_of_right_kidney|der,e=.04
+vena|gonadal_v||left_testicular_vein|izq
+vena|gonadal_v||right_testicular_vein|der
+vena|iliaca_comun_v||common_iliac_vein
+vena|iliaca_interna_v||internal_iliac_vein inferior_gluteal_veins internal_pudendal_vein superior_gluteal_veins
+vena|iliaca_externa_v||external_iliac_vein
+vena|iliaca_externa_v|Vena epigástrica inferior|inferior_epigastric_vein
+vena|femoral_v||femoral_vein
+vena|femoral_v|Vena femoral profunda|deep_femoral_vein perforating_veins lateral_circumflex_femoral_veins medial_circumflex_femoral_veins
+vena|poplitea_v||popliteal_vein
+vena|venas_pierna|Venas tibiales anteriores|anterior_tibial_veins
+vena|venas_pierna|Venas tibiales posteriores|posterior_tibial_veins
+vena|venas_pierna|Venas peroneas|fibular_veins
+vena|safena_mayor||great_saphenous_vein
+vena|safena_menor||small_saphenous_vein
+vena|arco_venoso_pie||dorsal_venous_arch_of_foot dorsal_metatarsal_veins dorsal_digital_veins_of_foot
+# ---------------- órganos ----------------
+organo|corazon|Ventrículo izquierdo|left_ventricle|medio,c=.62,.17,.15
+organo|corazon|Ventrículo derecho|right_ventricle|medio,c=.66,.21,.18
+organo|corazon|Aurícula izquierda|left_atrium|medio,c=.68,.26,.24
+organo|corazon|Aurícula derecha|right_atrium|medio,c=.60,.22,.24
+organo|corazon|Válvula mitral|*_leaflet_of_left_atrioventricular_valve|medio,c=.90,.80,.70
+organo|corazon|Válvula tricúspide|*_leaflet_of_right_atrioventricular_valve|medio,c=.90,.80,.70
+organo|corazon|Válvula aórtica|left_coronary_leaflet right_coronary_leaflet non_coronary_leaflet|medio,c=.92,.84,.74
+organo|corazon|Válvula pulmonar|*_semilunar_leaflet_of_pulmonary_valve|medio,c=.92,.84,.74
+organo|corazon|Músculos papilares|*_papillary_muscle_of_left_ventricle *_papillary_muscle_of_right_ventricle|medio,c=.66,.25,.22
+organo|pulmon|Lóbulo superior del pulmón izquierdo|superior_lobe_of_left_lung|izq,c=.86,.62,.60
+organo|pulmon|Lóbulo inferior del pulmón izquierdo|inferior_lobe_of_left_lung|izq,c=.78,.52,.52
+organo|pulmon|Lóbulo superior del pulmón derecho|superior_lobe_of_right_lung|der,c=.86,.62,.60
+organo|pulmon|Lóbulo medio del pulmón derecho|middle_lobe_of_right_lung|der,c=.82,.57,.56
+organo|pulmon|Lóbulo inferior del pulmón derecho|inferior_lobe_of_right_lung|der,c=.78,.52,.52
+organo|traquea||trachea|c=.80,.80,.76
+organo|bronquios|Bronquio principal izquierdo|left_main_bronchus left_inferior_lobar_bronchus left_superior_lobar_bronchus|izq,c=.80,.80,.76
+organo|bronquios|Bronquio principal derecho|right_main_bronchus right_inferior_lobar_bronchus right_superior_lobar_bronchus|der,c=.80,.80,.76
+organo|bronquios|Bronquios segmentarios izquierdos|*_bronchus_of_left_lung*|izq,c=.78,.76,.70
+organo|bronquios|Bronquios segmentarios derechos|*_bronchus_of_right_lung*|der,c=.78,.76,.70
+organo|laringe|Cartílago tiroides|thyroid_cartilage|k=cart
+organo|laringe|Cartílago cricoides|cricoid_cartilage|k=cart
+organo|laringe|Cartílagos aritenoides|arytenoid_cartilage corniculate_cartilage|k=cart,medio
+organo|laringe|Epiglotis|epiglottis|k=cart,c=.82,.76,.60
+organo|laringe|Membrana cricotiroidea|median_cricothyroid_ligament|c=.84,.80,.72
+organo|laringe|Membrana tirohioidea|median_thyrohyoid_ligament lateral_thyrohyoid_ligament|c=.84,.80,.72,medio
+organo|tiroides||thyroid_gland|c=.66,.26,.24
+organo|paratiroides||superior_parathyroid_gland inferior_parathyroid_gland|c=.84,.62,.34
+organo|timo||left_lobe_of_thymus right_lobe_of_thymus|medio,c=.84,.66,.60
+organo|faringe||laryngopharynx nasopharynx oropharynx|c=.80,.46,.44
+organo|lengua||tongue|c=.80,.42,.42
+organo|paladar_blando||soft_palate uvula_of_palate|c=.82,.48,.46
+organo|paladar_blando|Amígdala palatina|palatine_tonsil|c=.80,.44,.44
+organo|glandulas_salivales|Glándula parótida|parotid_gland accessory_parotid_gland parotid_duct|c=.84,.62,.44
+organo|glandulas_salivales|Glándula submandibular|submandibular_gland submandibular_duct|c=.82,.60,.42
+organo|glandulas_salivales|Glándula sublingual|sublingual_gland|c=.82,.60,.42
+organo|hipofisis||adenohypophysis neurohypophysis|c=.84,.56,.46
+organo|globo_ocular||sclera|c=.96,.95,.93
+organo|globo_ocular|Iris|iris|c=.36,.22,.12
+organo|globo_ocular|Cristalino|lens|c=.07,.08,.10
+organo|aparato_lagrimal||lacrimal_gland lacrimal_sac nasolacrimal_duct|c=.82,.66,.56
+organo|oido_interno|Cóclea|scala_tympani scala_vestibuli|c=.80,.74,.60
+organo|oido_interno|Conductos semicirculares y vestíbulo|anterior_semicircular_canal lateral_semicircular_canal posterior_semicircular_canal common_bony_limb vestibule|c=.76,.72,.62
+organo|oido_interno|Membrana timpánica|tympanic_membrane|c=.86,.80,.72
+organo|esofago||oesophagus|c=.74,.46,.42
+organo|estomago||stomach|c=.80,.50,.44
+organo|duodeno||duodenum|c=.80,.56,.42
+organo|intestino_delgado||jejunum|c=.84,.60,.52
+organo|colon|Colon ascendente y ciego|ascending_colon|c=.74,.50,.42
+organo|colon|Colon transverso|transverse_colon|c=.76,.52,.44
+organo|colon|Colon descendente|descending_colon|c=.74,.50,.42
+organo|colon|Colon sigmoide|sigmoid_colon|y>88.2,c=.74,.50,.42
+organo|recto||sigmoid_colon|y<88.2,c=.70,.44,.38
+organo|apendice||vermiform_appendix|c=.80,.48,.40
+organo|higado||liver|c=.50,.20,.15
+organo|vesicula||gallbladder|c=.42,.56,.28
+organo|vesicula|Conducto colédoco|bile_duct|c=.50,.60,.30
+organo|pancreas||pancreas|c=.86,.70,.48
+organo|bazo||spleen|c=.46,.16,.22
+organo|rinon||fibrous_capsule_of_kidney|c=.58,.22,.18
+organo|rinon|Pirámides renales|renal_pyramids|c=.50,.16,.14
+organo|rinon|Pelvis y cálices renales|renal_pelvis major_calices minor_calices|c=.88,.76,.58
+organo|suprarrenal||suprarenal_gland|c=.86,.66,.36
+organo|ureter||ureter|c=.90,.75,.60
+organo|vejiga||urinary_bladder|c=.82,.62,.50
+organo|prostata||prostate|c=.70,.42,.38
+organo|prostata|Vesícula seminal|seminal_gland|c=.80,.62,.50
+organo|testiculo||testis|c=.86,.74,.66
+organo|testiculo|Epidídimo|epididymis|c=.80,.60,.52
+organo|testiculo|Conducto deferente|ductus_deferens ejaculatory_duct|c=.86,.74,.64
+organo|pene||corpus_cavernosum_of_penis corpus_spongiosum_of_penis glans_penis|c=.80,.54,.50
+organo|pene|Uretra|urethra|c=.88,.68,.56
+piel|piel||@piel|medio

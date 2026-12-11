@@ -28,18 +28,27 @@ function gName(g) { const I = INFO[g.sid]; return g.label || (I ? I.n : g.sid); 
 function gFull(g) { return gName(g) + (g.side ? ' (' + SIDE_TXT[g.side].toLowerCase() + ')' : ''); }
 
 /* ---------------- Inicio del atlas ---------------- */
-function initAtlas() {
+async function initAtlas() {
   const cv = $('#gl');
   try { R = new Renderer(cv); }
   catch (e) { $('#loading').innerHTML = '<p style="padding:24px;text-align:center">No se pudo iniciar el visor 3D (WebGL).<br>' + esc(e.message) + '<br><br>Las calculadoras y guías siguen disponibles en las pestañas inferiores.</p>'; return; }
   const t0 = performance.now();
   const builders = [buildBones, typeof buildMuscles === 'function' && buildMuscles, typeof buildNerves === 'function' && buildNerves,
     typeof buildVessels === 'function' && buildVessels, typeof buildOrgans === 'function' && buildOrgans, typeof buildSkin === 'function' && buildSkin];
-  for (const b of builders) if (b) { try { b(); } catch (e) { console.error(e); } }
+  let real = false;
+  try {
+    const ms = await cargarModeloReal((f) => { const p = $('#loading p'); if (p) p.textContent = 'Cargando modelo anatómico… ' + Math.round(f * 100) + ' %'; });
+    real = true; console.log('Modelo real reconstruido en ' + ms + ' ms');
+  } catch (e) { console.error('Modelo real no disponible; se usa el procedural', e); MODEL.meshes.length = 0; }
+  if (!real) for (const b of builders) if (b) { try { b(); } catch (e) { console.error(e); } }
   const tb = performance.now();
   let aoMs = 0;
   for (const m of MODEL.meshes) assignMaterial(m);
-  try { aoMs = bakeAO(MODEL.meshes); } catch (e) { console.error(e); }
+  if (!real) try { aoMs = bakeAO(MODEL.meshes); } catch (e) { console.error(e); }
+  // ordenar por aspecto para dibujar por lotes
+  const looks = new Map(), LK = Object.keys(LAYERS);
+  for (const m of MODEL.meshes) { const k = m.layer + '|' + m.mat + '|' + m.color.join() + '|' + (m.stripe || 0); if (!looks.has(k)) looks.set(k, looks.size + 1); m.look = looks.get(k); }
+  MODEL.meshes.sort((a, b) => LK.indexOf(a.layer) - LK.indexOf(b.layer) || a.look - b.look);
   for (const m of MODEL.meshes) {
     R.addMesh(m);
     const k = groupKey(m);
@@ -47,6 +56,7 @@ function initAtlas() {
     if (!g) { g = { key: k, sid: m.sid, side: m.side, label: m.label, layer: m.layer, meshes: [] }; GROUPS.set(k, g); }
     g.meshes.push(m);
   }
+  R.flush();
   for (const g of GROUPS.values()) {
     let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
     for (const m of g.meshes) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], m.bmin[k]); mx[k] = Math.max(mx[k], m.bmax[k]); }
@@ -94,11 +104,13 @@ function fitDist(r) {
 }
 function resetView(instant) {
   const asp = R.cv.clientWidth / Math.max(1, R.cv.clientHeight), tv = Math.tan(R.cam.fov / 2);
-  const tgt = [0, 90, 0], d = clamp(Math.max(93 / tv, 38 / (tv * asp)) * 1.1, 8, 560);
+  // encuadre del cuerpo entero (171 cm) dejando libres el buscador (arriba) y el borde inferior
+  const H = Math.max(360, R.cv.clientHeight), alto = H - 142, cmpx = 178 / alto;
+  const tgt = [0, 86 + 36 * cmpx, 0], d = clamp(Math.max(cmpx * H / 2 / tv, 40 / (tv * asp)), 8, 560);
   if (instant) { R.cam.tgt = tgt; R.cam.dist = d; R.cam.yaw = 0; R.cam.pitch = 0.04; R.dirty = true; }
   else R.flyTo(tgt, d, 0, 0.04);
 }
-function focusGroup(g) { R.flyTo(g.center, fitDist(g.radius * 1.15)); }
+function focusGroup(g, min) { R.flyTo(g.center, fitDist(Math.max(g.radius * 1.15, min || 4.5))); }
 
 /* ---------------- Controles táctiles / ratón ---------------- */
 function setupControls(cv) {
@@ -209,7 +221,7 @@ function isolate(g) {
   // contexto: mantener los huesos cercanos como referencia si la estructura no es un hueso
   R.isolate = set;
   for (const L in LAYERS) if (L === g.layer) LAYERS[L].on = true;
-  R.dirty = true; focusGroup(g); updateBars(); $('#sheet').className = 'sheet peek';
+  R.dirty = true; focusGroup(g, 1.4); updateBars(); $('#sheet').className = 'sheet peek';
 }
 function updateBars() {
   $('#isoBar').classList.toggle('hidden', !R.isolate);
@@ -219,9 +231,10 @@ function updateBars() {
 
 /* ---------------- UI del atlas ---------------- */
 const PRESETS = {
-  'Todo': { hueso: 1, musculo: 1, nervio: 1, arteria: 1, vena: 1, organo: 0, piel: 0.5 },
+  'Todo': { hueso: 1, ligamento: 1, musculo: 1, nervio: 1, arteria: 1, vena: 1, organo: 1, piel: 0.5 },
   'Esqueleto': { hueso: 1, piel: 0.5 },
-  'Músculos': { hueso: 1, musculo: 1, piel: 0.45 },
+  'Articulaciones': { hueso: 1, ligamento: 1, piel: 0.45 },
+  'Músculos': { hueso: 1, ligamento: 1, musculo: 1, piel: 0.45 },
   'Nervios': { hueso: 1, nervio: 1, piel: 0.45 },
   'Vasos': { hueso: 1, arteria: 1, vena: 1, piel: 0.45 },
   'Neurovascular': { hueso: 1, nervio: 1, arteria: 1, vena: 1, piel: 0.45 },
@@ -241,9 +254,9 @@ function applyPreset(name) {
 
 const VIEWS = [['Anterior', 0, 0.04], ['Posterior', Math.PI, 0.04], ['Lateral izq.', Math.PI / 2, 0.04], ['Lateral der.', -Math.PI / 2, 0.04], ['Superior', 0, 1.45], ['Inferior', 0, -1.35]];
 const REGIONS = [
-  ['Cuerpo completo', [0, 88, 0], 90], ['Cabeza y cuello', [0, 157, 0], 15], ['Tórax', [0, 128, 0], 22], ['Abdomen', [0, 106, 2], 18],
-  ['Pelvis y cadera', [0, 91, 0], 17], ['Columna', [0, 122, -6], 38], ['Hombro', [16, 138, -2], 10], ['Brazo y codo', [20, 120, -2], 20],
-  ['Antebrazo y mano', [25, 90, -1], 22], ['Mano', [26, 73, -0.5], 9], ['Muslo y rodilla', [11, 68, 1], 24], ['Pierna y pie', [10.5, 25, 0], 26], ['Pie', [10.5, 4, 5], 11],
+  ['Cuerpo completo', [0, 86, 0], 86], ['Cabeza y cuello', [0, 157, 1], 15], ['Tórax', [0, 127, 1], 20], ['Abdomen', [0, 106, 2], 17],
+  ['Pelvis y cadera', [0, 90, 0], 16], ['Columna', [0, 122, -3], 36], ['Hombro', [14.5, 137, -2], 10], ['Brazo y codo', [20, 122, -2], 19],
+  ['Antebrazo y mano', [26, 91, 1], 21], ['Mano', [28, 76, 3.5], 10], ['Muslo y rodilla', [9, 65, 0], 25], ['Rodilla', [8, 43, 0], 9], ['Pierna y pie', [8, 24, 0], 25], ['Pie', [8, 4, 3], 12],
 ];
 
 function setupAtlasUI() {
@@ -290,7 +303,7 @@ function setupAtlasUI() {
 }
 
 const clipState = { mode: 'none', v: 0, inv: false };
-const CLIP_RANGES = { sagital: [-32, 32, 0], coronal: [-16, 16, 0], axial: [0, 176, 120] };
+const CLIP_RANGES = { sagital: [-34, 34, 0], coronal: [-14, 16, 0], axial: [0, 172, 120] };
 function applyClip() {
   const c = clipState, s = c.inv ? -1 : 1;
   if (c.mode === 'none') R.clipOn = false;
@@ -326,7 +339,8 @@ function renderLayersPanel() {
     h += '<input type="range" id="clipV" min="' + a + '" max="' + b + '" step="0.5" value="' + clipState.v + '" style="width:100%;margin-top:6px"><button class="btn" id="clipInv" style="width:100%">Invertir lado del corte</button>';
   }
   h += '<h4 style="margin-top:12px">Opciones</h4><div class="lrow"><label><span class="sw"><input type="checkbox" id="dimO"' + (R.dimOthers ? ' checked' : '') + '><span></span></span>Atenuar lo no seleccionado</label></div>';
-  h += '<div class="lrow"><label><span class="sw"><input type="checkbox" id="hqO"' + (GQ >= 1.3 ? ' checked' : '') + '><span></span></span>Gráficos de alta calidad</label></div><p class="note">Desactívalo si el atlas va lento en tu móvil (se recarga con mallas más ligeras).</p>';
+  h += '<div class="lrow"><label><span class="sw"><input type="checkbox" id="hqO"' + (GQ >= 1.3 ? ' checked' : '') + '><span></span></span>Gráficos de alta calidad</label></div><p class="note">Desactívalo si el atlas va lento en tu móvil (se recarga con menor resolución).</p>';
+  h += '<details class="cred"><summary>Créditos del modelo 3D</summary>' + CREDITOS_MODELO.map((c) => '<p><a href="' + c[2] + '" target="_blank" rel="noopener">' + esc(c[0]) + '</a><br>' + esc(c[1]) + '</p>').join('') + '<p>' + esc(CAMBIOS_MODELO) + '</p></details>';
   p.innerHTML = h;
   $$('input[data-l]', p).forEach((i) => (i.onchange = () => { LAYERS[i.dataset.l].on = i.checked; R.dirty = true; markCustom(); }));
   $$('input[data-o]', p).forEach((i) => (i.oninput = () => { const L = LAYERS[i.dataset.o]; L.op = +i.value; L.on = true; $('input[data-l="' + i.dataset.o + '"]', p).checked = true; R.dirty = true; markCustom(); }));
@@ -352,7 +366,7 @@ function renderQuizPanel() {
   const best = store.get('quizBest', 0);
   p.innerHTML = '<h4>Modo examen</h4><p class="note" style="margin-top:0">Pon a prueba tu anatomía usando el modelo 3D. Se usan solo las capas visibles.</p>' +
     '<div class="seg" id="qMode" style="margin:8px 0"><button data-m="find" class="' + (QUIZ.mode === 'find' ? 'on' : '') + '">Encuéntralo</button><button data-m="name" class="' + (QUIZ.mode === 'name' ? 'on' : '') + '">¿Qué es?</button></div>' +
-    '<div class="f"><label>Tema</label><div class="in"><select id="qLayer"><option value="all">Capas visibles</option>' + ['hueso', 'musculo', 'nervio', 'arteria', 'vena', 'organo'].map((k) => '<option value="' + k + '"' + (QUIZ.layer === k ? ' selected' : '') + '>' + LAYERS[k].n + '</option>').join('') + '</select></div></div>' +
+    '<div class="f"><label>Tema</label><div class="in"><select id="qLayer"><option value="all">Capas visibles</option>' + ['hueso', 'ligamento', 'musculo', 'nervio', 'arteria', 'vena', 'organo'].map((k) => '<option value="' + k + '"' + (QUIZ.layer === k ? ' selected' : '') + '>' + LAYERS[k].n + '</option>').join('') + '</select></div></div>' +
     '<button class="btn pri" id="qGo" style="width:100%">Comenzar</button><p class="note">Mejor racha: <b>' + best + '</b></p>';
   $$('#qMode button', p).forEach((b) => (b.onclick = () => { QUIZ.mode = b.dataset.m; renderQuizPanel(); }));
   $('#qLayer', p).onchange = (e) => (QUIZ.layer = e.target.value);
@@ -360,7 +374,7 @@ function renderQuizPanel() {
 }
 function quizPool() {
   return GLIST.filter((g) => {
-    if (['orbita', 'disco', 'cartilago_costal', 'dientes'].includes(g.sid)) return false;
+    if (['orbita', 'disco', 'cartilago_costal', 'dientes', 'raices_espinales', 'musculos_planta'].includes(g.sid)) return false;
     if (QUIZ.layer !== 'all') return g.layer === QUIZ.layer;
     const L = LAYERS[g.layer];
     return L.on && L.op >= 0.45 && !HIDDEN.has(g);
@@ -388,11 +402,12 @@ function quizNext() {
     R.selected = null; R.dirty = true;
     bar.innerHTML = '<div class="q">Toca en el modelo: <b>' + esc(gFull(t)) + '</b></div><div class="fb" id="qfb"></div><div class="row">' + sc + '<button class="btn" id="qskip">Saltar</button><button class="btn" id="qx">Salir</button></div>';
   } else {
-    const same = pool.filter((g) => g.layer === t.layer && gName(g) !== gName(t));
+    // distractores: estructuras vecinas de la misma capa
+    const same = pool.filter((g) => g.layer === t.layer && gName(g) !== gName(t)).sort((a, b) => V3.dist(a.center, t.center) - V3.dist(b.center, t.center)).slice(0, 24);
     const opts = [t];
     while (opts.length < 4 && same.length) { const o = same.splice((Math.random() * same.length) | 0, 1)[0]; if (!opts.some((x) => gName(x) === gName(o))) opts.push(o); }
     opts.sort(() => Math.random() - 0.5);
-    R.selected = new Set(t.meshes); R.selT = performance.now(); R.dirty = true; focusGroup(t);
+    R.selected = new Set(t.meshes); R.selT = performance.now(); R.dirty = true; focusGroup(t, 11);
     bar.innerHTML = '<div class="q">¿Qué estructura está resaltada?</div><div class="opts">' + opts.map((o, i) => '<button data-i="' + i + '">' + esc(gName(o)) + '</button>').join('') + '</div><div class="fb" id="qfb"></div><div class="row">' + sc + '<button class="btn" id="qskip">Saltar</button><button class="btn" id="qx">Salir</button></div>';
     $$('.opts button', bar).forEach((b) => (b.onclick = () => {
       if (QUIZ.answered) return;
@@ -412,7 +427,7 @@ function quizAnswerTap(g) {
   const okSid = g.sid === t.sid && (g.label || '') === (t.label || '');
   const ok = okSid && g.side === t.side;
   R.selected = new Set(t.meshes); R.selT = performance.now(); R.dirty = true;
-  if (!ok) focusGroup(t);
+  if (!ok) focusGroup(t, 9);
   quizResult(ok, ok ? '¡Correcto!' : okSid ? 'Estructura correcta, pero del lado ' + SIDE_TXT[g.side].toLowerCase() + '. Recuerda: en vista anterior el lado izquierdo del paciente está a tu derecha.' : 'Tocaste: ' + gFull(g) + '. Está resaltada la correcta.');
 }
 function quizResult(ok, msg) {
