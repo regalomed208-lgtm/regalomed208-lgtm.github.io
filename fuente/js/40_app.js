@@ -23,7 +23,7 @@ let GLIST = [];
 let SEL = null;
 const HIDDEN = new Set();
 
-function groupKey(m) { return m.sid + '|' + m.side + '|' + (m.label || ''); }
+function groupKey(m) { return m.sid + '|' + m.side + '|' + (m.label || '') + (m.esc ? '|' + m.esc : ''); }
 function gName(g) { const I = INFO[g.sid]; return g.label || (I ? I.n : g.sid); }
 function gFull(g) { return gName(g) + (g.side ? ' (' + SIDE_TXT[g.side].toLowerCase() + ')' : ''); }
 
@@ -53,7 +53,7 @@ async function initAtlas() {
     R.addMesh(m);
     const k = groupKey(m);
     let g = GROUPS.get(k);
-    if (!g) { g = { key: k, sid: m.sid, side: m.side, label: m.label, layer: m.layer, meshes: [] }; GROUPS.set(k, g); }
+    if (!g) { g = { key: k, sid: m.sid, side: m.side, label: m.label, layer: m.layer, esc: m.esc || '', meshes: [] }; GROUPS.set(k, g); }
     g.meshes.push(m);
   }
   R.flush();
@@ -81,6 +81,7 @@ function loop(now) {
   requestAnimationFrame(loop);
   if (!R || !$('#v-atlas').classList.contains('on')) return;
   const anim = R.step();
+  if (RUTA.on) rutaFrame(now);
   R.pulseOn = !!R.selected && now - R.selT < 2600;
   if (R.dirty || anim || R.pulseOn) {
     const dt = now - PERF.last;
@@ -100,7 +101,7 @@ function fitDist(r) {
   const asp = R.cv.clientWidth / Math.max(1, R.cv.clientHeight);
   const hf = 2 * Math.atan(Math.tan(R.cam.fov / 2) * asp);
   const f = Math.min(R.cam.fov, hf);
-  return clamp((r / Math.sin(f / 2)) * 1.05, 8, 560);
+  return clamp((r / Math.sin(f / 2)) * 1.05, 2.2, 560);
 }
 function resetView(instant) {
   const asp = R.cv.clientWidth / Math.max(1, R.cv.clientHeight), tv = Math.tan(R.cam.fov / 2);
@@ -165,6 +166,7 @@ function setupControls(cv) {
 }
 
 function onTapGroup(g) {
+  if (disecarTap(g)) return;
   if (QUIZ.on && QUIZ.mode === 'find') { quizAnswerTap(g); return; }
   if (QUIZ.on) return;
   select(g);
@@ -227,6 +229,7 @@ function updateBars() {
   $('#isoBar').classList.toggle('hidden', !R.isolate);
   $('#hiddenBar').classList.toggle('hidden', HIDDEN.size === 0);
   $('#hidCount').textContent = HIDDEN.size + ' oculta' + (HIDDEN.size === 1 ? '' : 's');
+  updateBarsExtra();
 }
 
 /* ---------------- UI del atlas ---------------- */
@@ -244,11 +247,12 @@ const PRESETS = {
 let curPreset = null;
 function applyPreset(name) {
   const p = PRESETS[name] || PRESETS['Músculos'];
+  focoSalir();
   curPreset = name;
   for (const k in LAYERS) { LAYERS[k].on = p[k] !== undefined; if (p[k] !== undefined) LAYERS[k].op = p[k]; }
   R.dirty = true;
   store.set('preset', name);
-  $$('#presets .chip').forEach((c) => c.classList.toggle('on', c.dataset.p === name));
+  renderChips();
   if (!$('#panel').classList.contains('hidden') && $('#panel').dataset.k === 'layers') renderLayersPanel();
 }
 
@@ -260,13 +264,12 @@ const REGIONS = [
 ];
 
 function setupAtlasUI() {
-  $('#presets').innerHTML = Object.keys(PRESETS).map((k) => '<button class="chip" data-p="' + k + '">' + k + '</button>').join('');
-  $$('#presets .chip').forEach((c) => (c.onclick = () => applyPreset(c.dataset.p)));
+  initCarreras();
   $('#bLayers').onclick = () => togglePanel('layers');
   $('#bViews').onclick = () => togglePanel('views');
   $('#bQuiz').onclick = () => togglePanel('quiz');
-  $('#bReset').onclick = () => { R.isolate = null; for (const g of HIDDEN) for (const m of g.meshes) m.hidden = false; HIDDEN.clear(); R.clipOn = false; clipState.mode = 'none'; select(null); updateBars(); resetView(); };
-  $('#bUnIso').onclick = () => { R.isolate = null; R.dirty = true; updateBars(); };
+  $('#bReset').onclick = () => { resetExtra(); disecarSalir(); if (R.escena) setEscena('', true); R.isolate = null; for (const g of HIDDEN) for (const m of g.meshes) m.hidden = false; HIDDEN.clear(); R.clipOn = false; clipState.mode = 'none'; select(null); updateBars(); resetView(); };
+  $('#bUnIso').onclick = () => { focoSalir(); R.isolate = null; R.dirty = true; updateBars(); };
   $('#bUnhide').onclick = () => { for (const g of HIDDEN) for (const m of g.meshes) m.hidden = false; HIDDEN.clear(); R.dirty = true; updateBars(); };
   // búsqueda
   const q = $('#q'), qr = $('#qres');
@@ -280,6 +283,7 @@ function setupAtlasUI() {
     qr.classList.add('on');
     $$('button[data-i]', qr).forEach((b) => (b.onclick = () => {
       const g = res[+b.dataset.i];
+      if ((g.esc || '') !== (R.escena || '')) { if (TOUR.on) tourStop(true); focoSalir(); setEscena(g.esc, true); }
       LAYERS[g.layer].on = true; if (LAYERS[g.layer].op < 0.45) LAYERS[g.layer].op = 1;
       for (const m of g.meshes) m.hidden = false; HIDDEN.delete(g);
       if (R.isolate && !R.isolate.has(g.meshes[0])) R.isolate = null;
@@ -320,7 +324,9 @@ function togglePanel(k) {
   if (!p.classList.contains('hidden') && p.dataset.k === k) { closePanel(); return; }
   p.dataset.k = k; p.classList.remove('hidden');
   $$('.a-side .fab').forEach((b) => b.classList.remove('on'));
-  ({ layers: '#bLayers', views: '#bViews', quiz: '#bQuiz' })[k] && $(({ layers: '#bLayers', views: '#bViews', quiz: '#bQuiz' })[k]).classList.add('on');
+  const FB = { layers: '#bLayers', views: '#bViews', quiz: '#bQuiz', aprende: '#bAprende', nutri: '#bAprende', carrera: '#bAprende' };
+  if (FB[k]) $(FB[k]).classList.add('on');
+  renderPanelExtra(k);
   if (k === 'layers') renderLayersPanel();
   if (k === 'views') renderViewsPanel();
   if (k === 'quiz') renderQuizPanel();
@@ -349,7 +355,7 @@ function renderLayersPanel() {
   $('#dimO', p).onchange = (e) => { R.dimOthers = e.target.checked; R.dirty = true; };
   $('#hqO', p).onchange = (e) => { store.set('gq', e.target.checked ? 1.5 : 1); location.reload(); };
 }
-function markCustom() { curPreset = null; $$('#presets .chip').forEach((c) => c.classList.remove('on')); }
+function markCustom() { const had = curPreset; curPreset = null; if (had) renderChips(); }
 function renderViewsPanel() {
   const p = $('#panel');
   p.innerHTML = '<h4>Orientación</h4><div class="grid2">' + VIEWS.map((v, i) => '<button class="btn" data-v="' + i + '">' + v[0] + '</button>').join('') + '</div>' +
@@ -366,7 +372,7 @@ function renderQuizPanel() {
   const best = store.get('quizBest', 0);
   p.innerHTML = '<h4>Modo examen</h4><p class="note" style="margin-top:0">Pon a prueba tu anatomía usando el modelo 3D. Se usan solo las capas visibles.</p>' +
     '<div class="seg" id="qMode" style="margin:8px 0"><button data-m="find" class="' + (QUIZ.mode === 'find' ? 'on' : '') + '">Encuéntralo</button><button data-m="name" class="' + (QUIZ.mode === 'name' ? 'on' : '') + '">¿Qué es?</button></div>' +
-    '<div class="f"><label>Tema</label><div class="in"><select id="qLayer"><option value="all">Capas visibles</option>' + ['hueso', 'ligamento', 'musculo', 'nervio', 'arteria', 'vena', 'organo'].map((k) => '<option value="' + k + '"' + (QUIZ.layer === k ? ' selected' : '') + '>' + LAYERS[k].n + '</option>').join('') + '</select></div></div>' +
+    '<div class="f"><label>Tema</label><div class="in"><select id="qLayer">' + opcionQuizCarrera() + '<option value="all"' + (QUIZ.layer === 'all' ? ' selected' : '') + '>Capas visibles</option>' + ['hueso', 'ligamento', 'musculo', 'nervio', 'arteria', 'vena', 'organo'].map((k) => '<option value="' + k + '"' + (QUIZ.layer === k ? ' selected' : '') + '>' + LAYERS[k].n + '</option>').join('') + '</select></div></div>' +
     '<button class="btn pri" id="qGo" style="width:100%">Comenzar</button><p class="note">Mejor racha: <b>' + best + '</b></p>';
   $$('#qMode button', p).forEach((b) => (b.onclick = () => { QUIZ.mode = b.dataset.m; renderQuizPanel(); }));
   $('#qLayer', p).onchange = (e) => (QUIZ.layer = e.target.value);
@@ -375,14 +381,17 @@ function renderQuizPanel() {
 function quizPool() {
   return GLIST.filter((g) => {
     if (['orbita', 'disco', 'cartilago_costal', 'dientes', 'raices_espinales', 'musculos_planta'].includes(g.sid)) return false;
+    if ((g.esc || '') !== (R.escena || '') || g.layer === 'insercion' || HIDDEN.has(g)) return false;
+    if (QUIZ.layer === 'car') return enPoolCarrera(g);
     if (QUIZ.layer !== 'all') return g.layer === QUIZ.layer;
     const L = LAYERS[g.layer];
     return L.on && L.op >= 0.45 && !HIDDEN.has(g);
   });
 }
 function quizStart() {
-  if (QUIZ.layer !== 'all') { LAYERS[QUIZ.layer].on = true; LAYERS[QUIZ.layer].op = 1; R.dirty = true; markCustom(); }
-  R.isolate = null; updateBars();
+  if (TOUR.on) tourStop(); focoSalir(); disecarSalir();
+  if (QUIZ.layer !== 'all' && QUIZ.layer !== 'car') { LAYERS[QUIZ.layer].on = true; LAYERS[QUIZ.layer].op = 1; R.dirty = true; markCustom(); }
+  R.isolate = null; if (QUIZ.layer === 'car') prepQuizCarrera(); updateBars();
   Object.assign(QUIZ, { on: true, score: 0, total: 0, streak: 0 });
   select(null);
   quizNext();

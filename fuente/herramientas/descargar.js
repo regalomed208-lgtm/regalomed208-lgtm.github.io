@@ -5,7 +5,7 @@ const DIR = process.argv[2];
 if (!DIR) { console.error('Falta la carpeta de destino'); process.exit(1); }
 fs.mkdirSync(DIR, { recursive: true });
 const B = 'https://raw.githubusercontent.com/authorOd/3d-anatomy-atlas/main/packages/data/releases/1.2.0/';
-const SALTAR = /^(insertions|joints\.(joints_of_skull|thoracic))/;
+const SALTAR = /^joints\.(joints_of_skull|thoracic)/;
 const bajar = async (u) => { const r = await fetch(u, { headers: { 'User-Agent': 'generic-client' } }); if (!r.ok) throw new Error('HTTP ' + r.status + ' ' + u); return Buffer.from(await r.arrayBuffer()); };
 (async () => {
   const man = path.join(DIR, 'manifest.json');

@@ -5,14 +5,15 @@
    Se modela el lado izquierdo y se refleja al derecho.
    ===================================================================== */
 const LAYERS = {
-  hueso:   { n: 'Huesos',     c: [0.90, 0.86, 0.76], on: true,  op: 1, icon: '🦴' },
-  musculo: { n: 'Músculos',   c: [0.66, 0.22, 0.20], on: true,  op: 1, icon: '💪' },
-  ligamento: { n: 'Ligamentos', c: [0.88, 0.86, 0.80], on: false, op: 1, icon: '🦴' },
-  nervio:  { n: 'Nervios',    c: [0.98, 0.83, 0.22], on: true,  op: 1, icon: '⚡' },
-  arteria: { n: 'Arterias',   c: [0.88, 0.09, 0.12], on: true,  op: 1, icon: '🔴' },
-  vena:    { n: 'Venas',      c: [0.20, 0.36, 0.88], on: true,  op: 1, icon: '🔵' },
-  organo:  { n: 'Órganos',    c: [0.78, 0.45, 0.42], on: false, op: 1, icon: '🫀' },
-  piel:    { n: 'Silueta',    c: [0.45, 0.70, 1.00], on: true,  op: 0.55, icon: '👤' },
+  hueso:   { n: 'Huesos',     c: [0.90, 0.86, 0.76], on: true,  op: 1, icon: '' },
+  musculo: { n: 'Músculos',   c: [0.66, 0.22, 0.20], on: true,  op: 1, icon: '' },
+  insercion: { n: 'Inserciones', c: [0.88, 0.30, 0.26], on: false, op: 1, icon: '' },
+  ligamento: { n: 'Ligamentos', c: [0.88, 0.86, 0.80], on: false, op: 1, icon: '' },
+  nervio:  { n: 'Nervios',    c: [0.98, 0.83, 0.22], on: true,  op: 1, icon: '' },
+  arteria: { n: 'Arterias',   c: [0.88, 0.09, 0.12], on: true,  op: 1, icon: '' },
+  vena:    { n: 'Venas',      c: [0.20, 0.36, 0.88], on: true,  op: 1, icon: '' },
+  organo:  { n: 'Órganos',    c: [0.78, 0.45, 0.42], on: false, op: 1, icon: '' },
+  piel:    { n: 'Silueta',    c: [0.45, 0.70, 1.00], on: true,  op: 0.55, icon: '' },
 };
 const COL = {
   cart: [0.70, 0.80, 0.84], tendon: [0.88, 0.86, 0.80], disco: [0.62, 0.74, 0.86], diente: [0.97, 0.96, 0.92],

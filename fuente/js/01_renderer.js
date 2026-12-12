@@ -12,7 +12,7 @@ void main(){ vP=aP; vN=aN; vT=aT; vAO=aAO; gl_Position=uVP*vec4(aP,1.0); }`;
    mapeo de tonos ACES. Materiales: ver MAT en 16_ao.js */
 const FS_BODY = `
 varying vec3 vP; varying vec3 vN; varying vec2 vT; varying float vAO;
-uniform vec3 uC; uniform float uA; uniform vec3 uEye; uniform float uSel; uniform float uPulse;
+uniform vec3 uC; uniform float uA; uniform vec3 uEye; uniform float uSel; uniform float uPulse; uniform vec3 uSelC;
 uniform float uStripe; uniform float uGhost; uniform vec4 uClip; uniform float uClipOn; uniform float uDim;
 uniform sampler2D uTex; uniform float uMat; uniform vec3 uL1; uniform vec3 uL2; uniform vec3 uL3;
 uniform float uAOk; uniform float uBump; uniform float uExp;
@@ -123,7 +123,7 @@ void main(){
   float rim=pow(1.0-ndv,2.5)*clamp(dot(N,uL3)*0.6+0.4,0.0,1.0);
   col+=vec3(0.30,0.48,0.80)*rim*0.55*ao + vec3(0.22,0.27,0.36)*fres*specK*0.6*ao;
   col=sqrt(aces(col*uExp));
-  if(uSel>0.0){ col=mix(col,vec3(0.10,0.95,1.0),0.30+0.28*uPulse); }
+  if(uSel>0.0){ col=mix(col,uSelC,0.30+0.28*uPulse); }
   col*=uDim;
   gl_FragColor=vec4(col,uA);
 }`;
@@ -134,14 +134,13 @@ attribute vec2 aQ; varying vec2 vQ;
 void main(){ vQ=aQ; gl_Position=vec4(aQ,0.999,1.0); }`;
 const FS_BG = `
 precision mediump float;
-varying vec2 vQ; uniform vec2 uAsp;
+varying vec2 vQ; uniform vec2 uAsp; uniform vec3 uTop; uniform vec3 uBot; uniform vec3 uGlow; uniform float uVig;
 void main(){
   vec2 q=vQ*uAsp;
   float r=length(q-vec2(0.0,0.12));
-  vec3 top=vec3(0.075,0.105,0.17), bot=vec3(0.028,0.036,0.06);
-  vec3 c=mix(bot,top,smoothstep(-1.1,1.0,vQ.y));
-  c+=vec3(0.05,0.075,0.12)*(1.0-smoothstep(0.0,1.25,r));
-  c*=1.0-0.35*smoothstep(0.7,1.7,r);
+  vec3 c=mix(uBot,uTop,smoothstep(-1.1,1.0,vQ.y));
+  c+=uGlow*(1.0-smoothstep(0.0,1.25,r));
+  c*=1.0-uVig*smoothstep(0.7,1.7,r);
   gl_FragColor=vec4(c,1.0);
 }`;
 /* Suelo: plataforma circular tenue con sombra de contacto bajo los pies */
@@ -150,7 +149,7 @@ attribute vec2 aQ; uniform mat4 uVP; varying vec2 vW;
 void main(){ vW=aQ*70.0; gl_Position=uVP*vec4(vW.x,-0.05,vW.y,1.0); }`;
 const FS_FLOOR = `
 precision mediump float;
-varying vec2 vW;
+varying vec2 vW; uniform vec3 uDiscC; uniform vec3 uRingC; uniform vec3 uShC;
 void main(){
   float r=length(vW);
   float disc=(1.0-smoothstep(10.0,52.0,r))*0.22;
@@ -158,10 +157,10 @@ void main(){
   vec2 f1=(vW-vec2(8.6,2.6))/vec2(4.6,11.0), f2=(vW-vec2(-8.6,2.6))/vec2(4.6,11.0);
   float sh=max(exp(-dot(f1,f1)*1.6),exp(-dot(f2,f2)*1.6));
   float body=exp(-pow(length(vW/vec2(26.0,16.0)),2.0)*1.4);
-  vec3 c=vec3(0.16,0.30,0.52)*disc+vec3(0.25,0.65,1.0)*ring;
+  vec3 c=uDiscC*disc+uRingC*ring;
   float a=clamp(disc+ring,0.0,1.0);
   float dark=clamp(sh*0.75+body*0.35,0.0,0.9);
-  c=mix(c,vec3(0.0),dark); a=max(a,dark*0.85);
+  c=mix(c,uShC,dark); a=max(a,dark*0.85);
   gl_FragColor=vec4(c,a);
 }`;
 
@@ -264,8 +263,10 @@ class Renderer {
     this.isolate = null; // Set de meshes visibles en modo aislar
     this.dirty = true;
     this.bg = [0.055, 0.075, 0.11];
+    this.tema = TEMAS_GL[temaActual()] || TEMAS_GL.claro; this.exposure = this.tema.exp;
     this.fbo = null;
   }
+  setTema(k) { this.tema = TEMAS_GL[k] || TEMAS_GL.claro; this.exposure = this.tema.exp; this.dirty = true; }
   mkProg(vs, fs) {
     const gl = this.gl;
     const sh = (type, src) => {
@@ -328,7 +329,7 @@ class Renderer {
   }
   vp() {
     const e = this.eye();
-    const proj = M4.persp(this.cam.fov, this.cv.width / this.cv.height, Math.max(0.5, this.cam.dist * 0.02), this.cam.dist * 6 + 600);
+    const proj = M4.persp(this.cam.fov, this.cv.width / this.cv.height, Math.max(0.06, this.cam.dist * 0.025), this.cam.dist * 6 + (this.cam.dist < 40 ? 260 : 600));
     return { m: M4.mul(proj, M4.lookAt(e, this.cam.tgt, [0, 1, 0])), e };
   }
   camBasis() {
@@ -337,7 +338,7 @@ class Renderer {
     return { f, r, u };
   }
   orbit(dx, dy) { this.cam.yaw -= dx; this.cam.pitch = clamp(this.cam.pitch + dy, -1.52, 1.52); this.goal = null; this.dirty = true; }
-  zoom(f) { this.cam.dist = clamp(this.cam.dist * f, 6, 600); this.goal = null; this.dirty = true; }
+  zoom(f) { this.cam.dist = clamp(this.cam.dist * f, 1.6, 600); this.goal = null; this.dirty = true; }
   pan(dx, dy) {
     const { r, u } = this.camBasis();
     const k = (2 * this.cam.dist * Math.tan(this.cam.fov / 2)) / this.cv.clientHeight;
@@ -364,9 +365,9 @@ class Renderer {
     const out = [];
     for (const m of this.meshes) {
       const L = LAYERS[m.layer];
-      if (!L.on || m.hidden) continue;
+      if (!L.on || m.hidden || (m.esc || '') !== (this.escena || '')) continue;
       if (this.isolate && !this.isolate.has(m)) continue;
-      if (forPick && (m.layer === 'piel' || L.op < 0.45)) continue;
+      if (forPick && (m.layer === 'piel' || L.op * (m.alpha || 1) < 0.45)) continue;
       out.push(m);
     }
     return out;
@@ -409,6 +410,7 @@ class Renderer {
     gl.useProgram(this.bgProg.p);
     const asp = this.cv.width / this.cv.height;
     gl.uniform2f(this.bgProg.u.uAsp, Math.max(1, asp), Math.max(1, 1 / asp));
+    const T = this.tema; gl.uniform3fv(this.bgProg.u.uTop, T.top); gl.uniform3fv(this.bgProg.u.uBot, T.bot); gl.uniform3fv(this.bgProg.u.uGlow, T.glow); gl.uniform1f(this.bgProg.u.uVig, T.vig);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.quad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.depthMask(true); gl.enable(gl.DEPTH_TEST);
@@ -420,7 +422,7 @@ class Renderer {
     const lv = (a, b, c) => V3.norm(V3.add(V3.add(V3.mul(cf, a), V3.mul(cr, b)), V3.mul(cu, c)));
     gl.uniform3fv(P.u.uL1, lv(-0.42, 0.62, 0.66)); gl.uniform3fv(P.u.uL2, lv(-0.55, -0.8, -0.05)); gl.uniform3fv(P.u.uL3, lv(0.85, 0.15, 0.45));
     gl.uniform1i(P.u.uTex, 0); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, this.tex);
-    gl.uniform1f(P.u.uAOk, this.aoK); gl.uniform1f(P.u.uBump, this.bumpK); gl.uniform1f(P.u.uExp, this.exposure);
+    gl.uniform1f(P.u.uAOk, this.aoK); gl.uniform1f(P.u.uBump, this.bumpK); gl.uniform1f(P.u.uExp, this.exposure); gl.uniform3fv(P.u.uSelC, this.tema.sel);
     gl.uniform4fv(P.u.uClip, this.clip); gl.uniform1f(P.u.uClipOn, this.clipOn ? 1 : 0);
     const pulse = this.pulseOn ? 0.5 + 0.5 * Math.sin(now * 0.006) : 0.55;
     gl.uniform1f(P.u.uPulse, pulse);
@@ -468,7 +470,10 @@ class Renderer {
     };
     gl.uniform1f(P.u.uGhost, 0);
     gl.disable(gl.BLEND); gl.depthMask(true);
-    drawList(opaque);
+    // las áreas de inserción van pegadas al hueso: se dibujan con desplazamiento de profundidad
+    drawList(opaque.filter((m) => m.layer !== 'insercion'));
+    const ins = opaque.filter((m) => m.layer === 'insercion');
+    if (ins.length) { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -6); this.bound = null; drawList(ins); gl.disable(gl.POLYGON_OFFSET_FILL); }
     if (this.floor && e[1] > 0.5) { this.drawFloor(vp); this.bound = null; }
     if (trans.length) {
       const f = V3.norm(V3.sub(this.cam.tgt, e));
@@ -496,6 +501,7 @@ class Renderer {
     const gl = this.gl, F = this.flProg;
     gl.useProgram(F.p);
     gl.uniformMatrix4fv(F.u.uVP, false, vp);
+    gl.uniform3fv(F.u.uDiscC, this.tema.disc); gl.uniform3fv(F.u.uRingC, this.tema.ring); gl.uniform3fv(F.u.uShC, this.tema.sh);
     for (let a = 1; a < 4; a++) gl.disableVertexAttribArray(a);
     gl.bindBuffer(gl.ARRAY_BUFFER, this.fquad); gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
     gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA); gl.depthMask(false);
@@ -543,11 +549,13 @@ class Renderer {
     const pl = this.frustum(vp);
     for (const m of this.visibleMeshes(true)) {
       if (!this.dentro(pl, m)) continue;
+      if (m.layer === 'insercion') { gl.enable(gl.POLYGON_OFFSET_FILL); gl.polygonOffset(-2, -6); } else gl.disable(gl.POLYGON_OFFSET_FILL);
       const id = m.pickId;
       gl.uniform3f(P.u.uPick, (id & 255) / 255, ((id >> 8) & 255) / 255, ((id >> 16) & 255) / 255);
       this.bindMesh(m);
       gl.drawElements(gl.TRIANGLES, m.count, gl.UNSIGNED_SHORT, m.first * 2);
     }
+    gl.disable(gl.POLYGON_OFFSET_FILL);
     const N = R * 2 + 1, buf = new Uint8Array(N * N * 4);
     gl.readPixels(px - R, py - R, N, N, gl.RGBA, gl.UNSIGNED_BYTE, buf);
     gl.disable(gl.SCISSOR_TEST);

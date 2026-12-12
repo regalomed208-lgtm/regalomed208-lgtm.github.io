@@ -7,7 +7,7 @@ const TOOL_VIEWS = {
   scores: { el: 'v-scores', t: 'Escalas', s: 'Puntuaciones y criterios clínicos', ph: 'Buscar escala…', ic: '<path d="M4 19V9M10 19V5M16 19v-7M21 19H3"/>' },
   ref: { el: 'v-ref', t: 'Guías', s: 'Urgencias, referencias y notas', ph: 'Buscar guía…', ic: '<path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M4 19a2 2 0 0 1 2-2h13"/>' },
 };
-const TOOL_DISC = '<div class="disc">⚠️ Herramienta de apoyo al estudio y la práctica supervisada. No sustituye el juicio clínico ni los protocolos de tu centro: verifica siempre dosis, unidades y resultados.</div>';
+const TOOL_DISC = '<div class="disc">Herramienta de apoyo al estudio y la práctica supervisada. No sustituye el juicio clínico ni los protocolos de tu centro: verifica siempre dosis, unidades y resultados.</div>';
 let TOOL_CUR = null;
 let TOOL_CLEAN = null;
 let TOOL_IGNORE_POP = false;
@@ -156,35 +156,64 @@ function scoreTool(o) {
 }
 function fmtPts(p) { return (p > 0 ? '+' : '') + String(p).replace('.', ','); }
 
-/* ---------- listas, apertura y favoritos ---------- */
+/* ---------- listas por carrera, apertura y favoritos ---------- */
+const HERR = { car: '' };
+const herrCar = () => HERR.car || store.get('carrera', '') || 'medicina';
+const deCarrera = (t, c) => c === 'todas' || !t.car || t.car.includes('*') || t.car.includes(c);
+function herrSeguirCarrera(id) {
+  if (!id || HERR.car === id) return;
+  HERR.car = id;
+  Object.keys(TOOL_VIEWS).forEach((k) => { const el = document.getElementById(TOOL_VIEWS[k].el), sl = el && el.querySelector('.carsel select'); if (sl) sl.value = id; fillToolList(k); });
+}
 function setupToolList(cat) {
   const V = TOOL_VIEWS[cat];
   const el = document.getElementById(V.el);
-  el.innerHTML = '<div class="ph"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + V.ic + '</svg></div><div><h1>' + V.t + '</h1><p>' + V.s + '</p></div></div>' +
+  const cars = typeof CARRERAS !== 'undefined' ? CARRERAS : [];
+  el.innerHTML = '<div class="ph"><div class="logo"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + V.ic + '</svg></div><div><h1>' + V.t + '</h1><p>' + V.s + '</p></div><button class="tema" type="button" aria-label="Cambiar tema"></button></div>' +
+    '<div class="carsel">' + ico('lente') + '<label for="cs-' + cat + '">Carrera</label><select id="cs-' + cat + '">' +
+    cars.map((c) => '<option value="' + c.id + '">' + esc(c.n) + '</option>').join('') + '<option value="todas">Todas las carreras</option></select><span class="n"></span></div>' +
     '<div class="lsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input type="search" placeholder="' + V.ph + '" autocomplete="off"></div>' +
     '<div class="tlist"></div>' + TOOL_DISC;
-  const inp = el.querySelector('input');
-  inp.oninput = () => fillToolList(cat);
+  const sl = el.querySelector('.carsel select');
+  sl.value = herrCar();
+  sl.onchange = () => { HERR.car = sl.value; Object.keys(TOOL_VIEWS).forEach((k) => { const o = document.getElementById(TOOL_VIEWS[k].el).querySelector('.carsel select'); if (o) o.value = sl.value; fillToolList(k); }); };
+  el.querySelector('.lsearch input').oninput = () => fillToolList(cat);
   fillToolList(cat);
+  if (typeof pintarBotonesTema === 'function') pintarBotonesTema();
 }
+function iconoHerr(t) { return ico(t.ico || 'libro'); }
 function fillToolList(cat) {
   const el = document.getElementById(TOOL_VIEWS[cat].el);
   const box = el.querySelector('.tlist'); if (!box) return;
-  const q = normTxt(el.querySelector('input').value.trim());
+  const q = normTxt(el.querySelector('.lsearch input').value.trim());
   const favs = store.get('favs', []);
-  const list = TOOLS.filter((t) => t.cat === cat);
+  const car = el.querySelector('.carsel select').value || herrCar();
+  const cars = typeof CARRERAS !== 'undefined' ? CARRERAS : [];
+  const cv = el.querySelector('.carsel>svg'), cc = cars.find((c) => c.id === car);
+  if (cv) cv.outerHTML = ico(cc ? cc.ico : 'lista');
+  const todas = TOOLS.filter((t) => t.cat === cat);
+  const list = todas.filter((t) => deCarrera(t, car));
+  el.querySelector('.carsel .n').innerHTML = '<b>' + list.length + '</b><span>' + (list.length === 1 ? ' herramienta' : ' herramientas') + '</span>';
   const card = (t) => '<button class="card" data-t="' + t.id + '">' + (favs.includes(t.id) ? '<span class="st">★</span>' : '') +
-    '<span class="ic">' + t.ic + '</span><b>' + t.n + '</b><small>' + t.d + '</small></button>';
+    '<span class="ic">' + iconoHerr(t) + '</span><b>' + t.n + '</b><small>' + t.d + '</small></button>';
   let h = '';
   if (q) {
-    const r = list.filter((t) => normTxt(t.n + ' ' + t.d + ' ' + t.sec + ' ' + (t.k || '')).includes(q));
+    // la búsqueda recorre todas las carreras
+    const r = todas.filter((t) => normTxt(t.n + ' ' + t.d + ' ' + t.sec + ' ' + (t.k || '')).includes(q));
     h = r.length ? '<div class="cards">' + r.map(card).join('') + '</div>' : '<p class="note">Sin resultados para esa búsqueda.</p>';
   } else {
-    const fl = list.filter((t) => favs.includes(t.id));
+    const fl = todas.filter((t) => favs.includes(t.id));
     if (fl.length) h += '<div class="cat">★ Favoritos</div><div class="cards">' + fl.map(card).join('') + '</div>';
-    [...new Set(list.map((t) => t.sec))].forEach((s) => {
-      h += '<div class="cat">' + s + '</div><div class="cards">' + list.filter((t) => t.sec === s).map(card).join('') + '</div>';
+    // primero las secciones propias de la carrera (donde aparece antes en la lista de la herramienta)
+    const rk = (t) => (car === 'todas' || !t.car || t.car.includes('*') ? 99 : Math.max(0, t.car.indexOf(car)));
+    const rs = {};
+    for (const t of list) rs[t.sec] = Math.min(rs[t.sec] == null ? 99 : rs[t.sec], rk(t));
+    const secs = [...new Set(list.map((t) => t.sec))].map((x, i) => [x, i]).sort((p, q) => rs[p[0]] - rs[q[0]] || p[1] - q[1]).map((x) => x[0]);
+    secs.forEach((sc) => {
+      const ts = list.filter((t) => t.sec === sc).map((t, i) => [t, i]).sort((p, q) => rk(p[0]) - rk(q[0]) || p[1] - q[1]).map((x) => x[0]);
+      h += '<div class="cat">' + sc + '</div><div class="cards">' + ts.map(card).join('') + '</div>';
     });
+    if (!list.length) h += '<p class="note">Esta carrera aún no tiene herramientas en esta sección. Elige «Todas las carreras» para verlas todas.</p>';
   }
   box.innerHTML = h;
   box.querySelectorAll('.card').forEach((b) => (b.onclick = () => openTool(b.dataset.t)));
@@ -232,5 +261,9 @@ function initTools() {
     store.set('favs', favs);
     updFav();
   };
-  window.addEventListener('popstate', () => { if (TOOL_IGNORE_POP) { TOOL_IGNORE_POP = false; return; } closeTool(true); });
+  window.addEventListener('popstate', () => {
+    if (TOOL_IGNORE_POP) { TOOL_IGNORE_POP = false; return; }
+    if (typeof LB !== 'undefined' && LB.open) return; // el «atrás» cierra primero el visor de fotos
+    closeTool(true);
+  });
 }

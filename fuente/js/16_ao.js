@@ -3,7 +3,7 @@
    precalculada por vértice (sombreado suave en pliegues y huecos).
    ===================================================================== */
 const MAT = { hueso: 0, musculo: 1, tendon: 2, nervio: 3, arteria: 4, vena: 5, organo: 6, cartilago: 7, diente: 8, encefalo: 9, pulmon: 10, corazon: 11, ojo: 12 };
-const MAT_SID = { cerebro: 'encefalo', cerebelo: 'encefalo', tronco_encefalico: 'encefalo', medula_espinal: 'encefalo', cuerpo_calloso: 'encefalo', talamo: 'encefalo', ganglios_basales: 'encefalo', hipocampo: 'encefalo', ventriculos: 'encefalo', pulmon: 'pulmon', corazon: 'corazon', globo_ocular: 'ojo' };
+const MAT_SID = { cerebro: 'encefalo', cerebelo: 'encefalo', tronco_encefalico: 'encefalo', medula_espinal: 'encefalo', cuerpo_calloso: 'encefalo', talamo: 'encefalo', ganglios_basales: 'encefalo', hipocampo: 'encefalo', ventriculos: 'encefalo', pulmon: 'pulmon', corazon: 'corazon', globo_ocular: 'ojo', esclera: 'ojo', cornea: 'ojo' };
 
 function assignMaterial(m) {
   if (m.tej) return (m.mat = MAT[TEJIDO[m.tej]]);

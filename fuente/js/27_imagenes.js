@@ -253,7 +253,8 @@ function closeLightbox(fromPop) {
   LB.open = false;
   lb.classList.remove('on');
   $('#lbImg').removeAttribute('src');
-  if (!fromPop) { try { if (history.state && history.state.lb) history.back(); } catch (e) { /* */ } }
+  // dentro de una herramienta, ese «atrás» no debe cerrar también la herramienta
+  if (!fromPop) { try { if (history.state && history.state.lb) { if (typeof TOOL_CUR !== "undefined" && TOOL_CUR) TOOL_IGNORE_POP = true; history.back(); } } catch (e) { /* */ } }
 }
 function lbGo(k) {
   const n = LB.d.imgs.length;

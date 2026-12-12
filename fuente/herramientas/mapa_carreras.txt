@@ -1,0 +1,68 @@
+# Estructuras añadidas para los módulos por carrera (fono, ORL, nutrición, obstetricia…)
+# Ojo detallado: Human Reference Atlas (HuBMAP), ojo izquierdo registrado sobre la esclera y reflejado
+organo|esclera||hra_sclera hra_corneo_scleral_junction|espejo,c=.95,.94,.91
+organo|cornea||hra_cornea|espejo,c=.80,.88,.96,a=.3
+organo|conjuntiva||hra_bulbar_conjunctiva|espejo,c=.96,.78,.76,a=.35
+organo|coroides||hra_optic_choroid|espejo,c=.42,.16,.14
+organo|retina||hra_retina hra_ora_serrata_of_retina|espejo,c=.88,.52,.42
+organo|retina|Mácula y fóvea|hra_macula_lutea hra_fovea|espejo,c=.90,.70,.22
+organo|retina|Papila (disco óptico)|hra_optic_disc|espejo,c=.98,.88,.70
+organo|vitreo||hra_vitreous_humor|espejo,c=.78,.86,.92,a=.22
+organo|cristalino||hra_lens|espejo,c=.88,.80,.52,a=.8
+organo|zonula||hra_suspensory_ligament_of_lens|espejo,c=.92,.90,.80
+organo|cuerpo_ciliar||hra_ciliary_body|espejo,c=.40,.22,.16
+organo|cuerpo_ciliar|Músculo ciliar|hra_ciliary_muscle|espejo,c=.64,.24,.20
+organo|cuerpo_ciliar|Procesos ciliares|hra_ciliary_processes|espejo,c=.52,.26,.20
+organo|iris||hra_iris|espejo,c=.36,.22,.12
+organo|iris|Pupila|hra_pupil|espejo,c=.03,.03,.04
+organo|humor_acuoso||hra_aqueous_humor|espejo,c=.70,.85,.96,a=.25
+organo|malla_trabecular||hra_trabecular_meshwork|espejo,c=.92,.82,.50
+organo|canal_schlemm||hra_schlemms_canal|espejo,c=.30,.42,.88
+# Oído medio y fosas nasales (Z-Anatomy)
+organo|membrana_timpanica||tympanic_membrane|c=.88,.82,.74
+organo|trompa_eustaquio||auditory_tube|c=.84,.66,.58
+organo|mucosa_nasal||mucosa_of_nasal_cavity|c=.84,.52,.50
+organo|estomago|Mucosa gástrica|mucosa_of_stomach|c=.88,.44,.44
+# Intestino delgado de Z-Anatomy rotulado con el modelo del HRA
+organo|yeyuno||zx_yeyuno|c=.86,.60,.52
+organo|ileon||zx_ileon|c=.82,.55,.50
+organo|ileon|Íleon terminal|zx_ileon_terminal|c=.76,.48,.44
+# Laringe y faringe (fonación y deglución)
+musculo|cricotiroideo||oblique_part_of_cricothyroid_muscle straight_part_of_cricothyroid_muscle
+musculo|cricoaritenoideo_posterior||posterior_crico_arytenoid_muscle
+musculo|cricoaritenoideo_lateral||lateral_crico_arytenoid_muscle
+musculo|aritenoideos|Aritenoideo transverso|transverse_arytenoid_muscle|medio
+musculo|aritenoideos|Aritenoideo oblicuo y ariepiglótico|ary_epiglottic_part_of_oblique_arytenoid_muscle
+musculo|tiroaritenoideo||external_part_of_thyro_arytenoid_muscle thyro_epiglottic_part_of_thyro_arytenoid_muscle
+musculo|palatofaringeo||palatopharyngeus_muscle
+musculo|estilofaringeo||stylopharyngeus_muscle
+# Pelvis femenina (HRA, escena aparte «pf»)
+hueso|coxal|Ilion|hra_ilium_compact_bone|esc=pf,e=.03
+hueso|coxal|Isquion|hra_ischium_compact_bone|esc=pf,e=.03
+hueso|coxal|Pubis|hra_pubis_compact_bone|esc=pf,e=.03
+hueso|sacro||hra_sacrum|esc=pf,medio,e=.03
+hueso|coccix||hra_coccyx|esc=pf,medio,e=.03
+organo|utero|Fondo uterino|hra_fundus_of_uterus|esc=pf,medio,c=.82,.46,.46
+organo|utero|Pared anterior del útero|hra_anterior_wall_of_uterus|esc=pf,medio,c=.80,.44,.44
+organo|utero|Pared posterior del útero|hra_posterior_wall_of_uterus|esc=pf,medio,c=.74,.40,.40
+organo|utero|Cuernos uterinos|hra_cornua|esc=pf,medio,c=.80,.46,.46
+organo|utero|Segmento uterino inferior|hra_lower_uterine_segment|esc=pf,medio,c=.84,.52,.50
+organo|utero|Cuello uterino (cérvix)|hra_cervix|esc=pf,medio,c=.88,.60,.58
+organo|utero|Orificio cervical interno|hra_internal_cervical_os|esc=pf,medio,c=.60,.25,.30
+organo|utero|Orificio cervical externo|hra_external_cervical_os|esc=pf,medio,c=.60,.25,.30
+organo|trompa_uterina|Istmo|hra_isthmus_of_fallopian_tube|esc=pf,c=.88,.62,.56
+organo|trompa_uterina|Ampolla|hra_ampulla_of_uterine_tube|esc=pf,c=.86,.58,.54
+organo|trompa_uterina|Infundíbulo y fimbrias|hra_uterine_tube_infundibulum hra_fibria_of_uterine_tube|esc=pf,c=.90,.64,.60
+organo|ovario||hra_ovary|esc=pf,c=.92,.82,.74
+organo|vejiga|Cúpula vesical|hra_fundus_of_urinary_bladder_dome|esc=pf,medio,c=.86,.68,.56
+organo|vejiga|Base vesical|hra_fundus_of_urinary_bladder_base|esc=pf,medio,c=.82,.62,.50
+organo|vejiga|Trígono vesical|hra_trigone_of_urinary_bladder hra_ureteral_orifice|esc=pf,medio,c=.90,.56,.42
+organo|vejiga|Cuello vesical|hra_urinary_bladder_neck_smooth_muscle|esc=pf,medio,c=.80,.50,.42
+# Placenta a término y cordón (HRA, escena aparte «pl»)
+organo|placenta|Cara materna (placa basal)|hra_basal_plate|esc=pl,medio,c=.56,.18,.20
+organo|placenta|Cara fetal (placa coriónica)|hra_chorionic_plate|esc=pl,medio,c=.74,.50,.60
+organo|placenta|Vasos coriónicos|hra_placenta_vessels|esc=pl,medio,c=.42,.26,.66
+organo|placenta|Amnios|hra_amnion|esc=pl,medio,c=.86,.86,.94,a=.3
+organo|cordon_umbilical||hra_umbilical_cord|esc=pl,medio,c=.86,.84,.76,a=.4
+organo|cordon_umbilical|Arterias umbilicales|hra_umbilical_artery_1 hra_umbilical_artery_2|esc=pl,medio,c=.24,.32,.82
+organo|cordon_umbilical|Vena umbilical|hra_umbilical_vein|esc=pl,medio,c=.82,.16,.16

@@ -2,7 +2,7 @@
 const SEC_A = 'Antropometría y riñón', SEC_M = 'Medio interno', SEC_C = 'Cardiorrespiratorio', SEC_F = 'Fluidos y fármacos', SEC_O = 'Obstetricia', SEC_U = 'Utilidades';
 
 addTool({
-  id: 'imc', cat: 'calc', sec: SEC_A, ic: '⚖️', n: 'IMC y peso corporal', d: 'IMC (OMS), peso ideal y ajustado, superficie corporal', k: 'bmi indice masa obesidad mosteller devine',
+  id: 'imc', cat: 'calc', sec: SEC_A, ic: '', n: 'IMC y peso corporal', d: 'IMC (OMS), peso ideal y ajustado, superficie corporal', k: 'bmi indice masa obesidad mosteller devine',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('peso', 'Peso', 'kg', { p: 'peso' }) + fIn('talla', 'Talla', 'cm', { p: 'talla' }) + '</div>' + SEXO() + '<div id="out"></div>' +
       '<div class="note">En menores de 18 años el IMC se interpreta con percentiles por edad y sexo (OMS/CDC), no con estos cortes. El peso ajustado se usa para dosificar algunos fármacos en obesidad (p. ej., aminoglucósidos).</div>';
@@ -26,7 +26,7 @@ addTool({
 });
 
 addTool({
-  id: 'tfg', cat: 'calc', sec: SEC_A, ic: '🫘', n: 'Función renal (TFG)', d: 'CKD-EPI 2021, Cockcroft-Gault, Schwartz y estadio KDIGO', k: 'filtrado glomerular creatinina aclaramiento erc renal',
+  id: 'tfg', cat: 'calc', sec: SEC_A, ic: '', n: 'Función renal (TFG)', d: 'CKD-EPI 2021, Cockcroft-Gault, Schwartz y estadio KDIGO', k: 'filtrado glomerular creatinina aclaramiento erc renal',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('cr', 'Creatinina sérica', '', { ph: '0,9' }) + fSeg('cru', 'Unidad', [['mg', 'mg/dL'], ['um', 'µmol/L']], 'mg') + '</div>' +
       '<div class="row2">' + fIn('edad', 'Edad', 'años', { p: 'edad' }) + fIn('peso', 'Peso', 'kg', { p: 'peso' }) + '</div>' + fIn('talla', 'Talla (para Schwartz pediátrico)', 'cm', { p: 'talla' }) + SEXO() + '<div id="out"></div>' +
@@ -88,7 +88,7 @@ function gasInterp(ph, pc, hc, cron) {
   return { prim, cls, L };
 }
 addTool({
-  id: 'gases', cat: 'calc', sec: SEC_M, ic: '🧪', n: 'Gasometría arterial', d: 'Trastorno primario, compensación, anion gap y delta/delta', k: 'acido base acidosis alcalosis winter brecha anionica gap',
+  id: 'gases', cat: 'calc', sec: SEC_M, ic: '', n: 'Gasometría arterial', d: 'Trastorno primario, compensación, anion gap y delta/delta', k: 'acido base acidosis alcalosis winter brecha anionica gap',
   render(b) {
     b.innerHTML = '<div class="row3">' + fIn('ph', 'pH', '', { ph: '7,40' }) + fIn('pc', 'pCO2', 'mmHg', { ph: '40' }) + fIn('hc', 'HCO3', 'mEq/L', { ph: '24' }) + '</div>' +
       '<div class="row3">' + fIn('na', 'Na', 'mEq/L') + fIn('cl', 'Cl', 'mEq/L') + fIn('alb', 'Albúmina', 'g/dL') + '</div>' +
@@ -120,7 +120,7 @@ addTool({
 });
 
 addTool({
-  id: 'sodio', cat: 'calc', sec: SEC_M, ic: '🧂', n: 'Sodio: hipo e hipernatremia', d: 'Na corregido por glucosa, agua corporal, Adrogué-Madias, déficit de agua', k: 'natremia hiponatremia hipernatremia salino hipertonico 3% agua libre',
+  id: 'sodio', cat: 'calc', sec: SEC_M, ic: '', n: 'Sodio: hipo e hipernatremia', d: 'Na corregido por glucosa, agua corporal, Adrogué-Madias, déficit de agua', k: 'natremia hiponatremia hipernatremia salino hipertonico 3% agua libre',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('na', 'Na sérico', 'mEq/L') + fIn('glu', 'Glucosa (opcional)', 'mg/dL') + '</div>' + fIn('peso', 'Peso', 'kg', { p: 'peso' }) +
       fSel('grp', 'Paciente (agua corporal total)', [['0.6', 'Niño / hombre <65 años (60%)'], ['0.5', 'Mujer <65 años (50%)'], ['0.5b', 'Hombre ≥65 años (50%)'], ['0.45', 'Mujer ≥65 años (45%)']], '0.6') +
@@ -158,7 +158,7 @@ addTool({
 });
 
 addTool({
-  id: 'calcio', cat: 'calc', sec: SEC_M, ic: '🦴', n: 'Calcio corregido', d: 'Corrección del calcio total por albúmina', k: 'hipocalcemia hipercalcemia albumina',
+  id: 'calcio', cat: 'calc', sec: SEC_M, ic: '', n: 'Calcio corregido', d: 'Corrección del calcio total por albúmina', k: 'hipocalcemia hipercalcemia albumina',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('ca', 'Calcio total', 'mg/dL') + fIn('alb', 'Albúmina', 'g/dL') + '</div><div id="out"></div><div class="note">Ca corregido = Ca + 0,8 × (4 − albúmina). Si hay alteraciones ácido-base, hipoalbuminemia grave o enfermedad crítica, mide el <b>calcio iónico</b> (normal 4,5–5,3 mg/dL; 1,12–1,32 mmol/L).</div>';
     bindLive(b, () => {
@@ -172,7 +172,7 @@ addTool({
 });
 
 addTool({
-  id: 'osm', cat: 'calc', sec: SEC_M, ic: '💧', n: 'Osmolaridad y gap osmolar', d: 'Osmolaridad calculada, efectiva y brecha osmolar', k: 'osmolalidad tonicidad metanol etilenglicol',
+  id: 'osm', cat: 'calc', sec: SEC_M, ic: '', n: 'Osmolaridad y gap osmolar', d: 'Osmolaridad calculada, efectiva y brecha osmolar', k: 'osmolalidad tonicidad metanol etilenglicol',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('na', 'Na', 'mEq/L') + fIn('glu', 'Glucosa', 'mg/dL') + '</div><div class="row2">' + fIn('u', 'Urea o BUN', 'mg/dL') + fSeg('uu', 'Dato', [['bun', 'BUN'], ['urea', 'Urea']], 'bun') + '</div>' +
       fIn('om', 'Osmolalidad medida (opcional)', 'mOsm/kg') + '<div id="out"></div><div class="note">Osm = 2·Na + glucosa/18 + BUN/2,8 (urea/6). Normal 275–295. Gap osmolar >10 sugiere alcoholes tóxicos (metanol, etilenglicol), etanol, manitol o cetonas.</div>';
@@ -192,7 +192,7 @@ addTool({
 });
 
 addTool({
-  id: 'pam', cat: 'calc', sec: SEC_C, ic: '🩸', n: 'PAM e índice de shock', d: 'Presión arterial media, presión de pulso e índice de shock', k: 'presion arterial media shock index hemorragia sepsis',
+  id: 'pam', cat: 'calc', sec: SEC_C, ic: '', n: 'PAM e índice de shock', d: 'Presión arterial media, presión de pulso e índice de shock', k: 'presion arterial media shock index hemorragia sepsis',
   render(b) {
     b.innerHTML = '<div class="row3">' + fIn('pas', 'PAS', 'mmHg') + fIn('pad', 'PAD', 'mmHg') + fIn('fc', 'FC', 'lpm') + '</div><div id="out"></div><div class="note">Objetivo habitual en el shock séptico: PAM ≥65 mmHg. Índice de shock = FC/PAS: normal 0,5–0,7; ≥0,9 alerta; ≥1 sugiere shock o hemorragia significativa.</div>';
     bindLive(b, () => {
@@ -213,7 +213,7 @@ addTool({
 });
 
 addTool({
-  id: 'qtc', cat: 'calc', sec: SEC_C, ic: '💓', n: 'QT corregido', d: 'Bazett, Fridericia, Framingham y Hodges', k: 'qtc electrocardiograma ecg torsades',
+  id: 'qtc', cat: 'calc', sec: SEC_C, ic: '', n: 'QT corregido', d: 'Bazett, Fridericia, Framingham y Hodges', k: 'qtc electrocardiograma ecg torsades',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('qt', 'QT medido', 'ms') + fIn('fc', 'Frecuencia cardíaca', 'lpm') + '</div>' + SEXO() + '<div id="out"></div><div class="note">Mide el QT en DII o V5 (método de la tangente). Bazett sobrecorrige con FC >90 lpm y subcorrige con FC <60: usa Fridericia o Framingham en esos casos. QTc ≥500 ms o aumento >60 ms = alto riesgo de torsade de pointes: revisar fármacos, K y Mg.</div>';
     bindLive(b, () => {
@@ -230,7 +230,7 @@ addTool({
 });
 
 addTool({
-  id: 'pafi', cat: 'calc', sec: SEC_C, ic: '🫁', n: 'PaFi y gradiente A-a', d: 'PaO2/FiO2 (Berlín), SaFi y gradiente alvéolo-arterial', k: 'pao2 fio2 sdra distres oxigenacion gradiente alveolo arterial safi',
+  id: 'pafi', cat: 'calc', sec: SEC_C, ic: '', n: 'PaFi y gradiente A-a', d: 'PaO2/FiO2 (Berlín), SaFi y gradiente alvéolo-arterial', k: 'pao2 fio2 sdra distres oxigenacion gradiente alveolo arterial safi',
   render(b) {
     b.innerHTML = '<div class="row2">' + fIn('pao2', 'PaO2', 'mmHg') + fIn('fio2', 'FiO2', '%', { v: 21 }) + '</div><div class="row2">' + fIn('paco2', 'PaCO2', 'mmHg', { v: 40 }) + fIn('edad', 'Edad', 'años', { p: 'edad' }) + '</div>' +
       '<div class="row2">' + fIn('patm', 'Presión barométrica', 'mmHg', { v: 760 }) + fIn('spo2', 'SpO2 (para SaFi)', '%') + '</div><div id="out"></div>' +
@@ -254,7 +254,7 @@ addTool({
 });
 
 addTool({
-  id: 'vent', cat: 'calc', sec: SEC_C, ic: '🌬️', n: 'Ventilación protectora', d: 'Peso predicho y volumen corriente 6–8 mL/kg', k: 'ventilacion mecanica volumen tidal corriente ardsnet peso predicho',
+  id: 'vent', cat: 'calc', sec: SEC_C, ic: '', n: 'Ventilación protectora', d: 'Peso predicho y volumen corriente 6–8 mL/kg', k: 'ventilacion mecanica volumen tidal corriente ardsnet peso predicho',
   render(b) {
     b.innerHTML = fIn('talla', 'Talla', 'cm', { p: 'talla' }) + SEXO() + '<div id="out"></div>' +
       boxH('Objetivos de ventilación protectora', ['Volumen corriente 6 mL/kg de peso predicho (4–8).', 'Presión meseta ≤30 cmH2O y driving pressure (meseta − PEEP) ≤15.', 'SpO2 88–95% / PaO2 55–80 mmHg; tolerar hipercapnia si pH ≥7,25.', 'PEEP según tabla PEEP/FiO2; prono ≥16 h/día si PaFi <150.']);
@@ -269,7 +269,7 @@ addTool({
 });
 
 addTool({
-  id: 'holliday', cat: 'calc', sec: SEC_F, ic: '🚰', n: 'Líquidos de mantenimiento', d: 'Holliday-Segar (regla 4-2-1)', k: 'holliday segar mantenimiento sueroterapia pediatria 4 2 1',
+  id: 'holliday', cat: 'calc', sec: SEC_F, ic: '', n: 'Líquidos de mantenimiento', d: 'Holliday-Segar (regla 4-2-1)', k: 'holliday segar mantenimiento sueroterapia pediatria 4 2 1',
   render(b) {
     b.innerHTML = fIn('peso', 'Peso', 'kg', { p: 'peso' }) + '<div id="out"></div><div class="note">En pediatría hospitalaria se recomiendan soluciones isotónicas con glucosa (p. ej., NaCl 0,9% + glucosa 5%) para evitar hiponatremia. En adultos, 25–30 mL/kg/día suele bastar; ajustar en insuficiencia cardíaca o renal, SIADH y pérdidas activas.</div>';
     bindLive(b, () => {
@@ -284,7 +284,7 @@ addTool({
 
 const BURN_REG = [['Cabeza y cuello', 9, 18], ['Brazo izquierdo', 9, 9], ['Brazo derecho', 9, 9], ['Tronco anterior', 18, 18], ['Tronco posterior', 18, 18], ['Pierna izquierda', 18, 13.5], ['Pierna derecha', 18, 13.5], ['Periné', 1, 1]];
 addTool({
-  id: 'parkland', cat: 'calc', sec: SEC_F, ic: '🔥', n: 'Quemados (Parkland)', d: 'Reposición en 24 h y superficie quemada (regla de los 9)', k: 'quemadura parkland regla de los nueve scq resucitacion',
+  id: 'parkland', cat: 'calc', sec: SEC_F, ic: '', n: 'Quemados (Parkland)', d: 'Reposición en 24 h y superficie quemada (regla de los 9)', k: 'quemadura parkland regla de los nueve scq resucitacion',
   render(b) {
     b.innerHTML = fIn('peso', 'Peso', 'kg', { p: 'peso' }) + fIn('scq', 'Superficie corporal quemada (2.º profundo y 3.er grado)', '%') + fIn('hrs', 'Horas desde la quemadura', 'h', { v: 0 }) +
       fSeg('pac', 'Paciente', [['a', 'Adulto'], ['n', 'Niño']], 'a') + '<div id="out"></div>' +
@@ -328,7 +328,7 @@ addTool({
 });
 
 addTool({
-  id: 'goteo', cat: 'calc', sec: SEC_F, ic: '💉', n: 'Goteo de sueros', d: 'mL/h y gotas por minuto (macro y microgotero)', k: 'goteo gotas minuto microgotas macrogotas suero velocidad infusion',
+  id: 'goteo', cat: 'calc', sec: SEC_F, ic: '', n: 'Goteo de sueros', d: 'mL/h y gotas por minuto (macro y microgotero)', k: 'goteo gotas minuto microgotas macrogotas suero velocidad infusion',
   render(b) {
     b.innerHTML = fIn('vol', 'Volumen a pasar', 'mL') + '<div class="row2">' + fIn('h', 'Horas', 'h') + fIn('min', 'Minutos', 'min', { v: 0 }) + '</div>' +
       fSel('fac', 'Equipo de infusión', [['20', 'Macrogotero · 20 gotas/mL'], ['15', 'Macrogotero · 15 gotas/mL'], ['10', 'Macrogotero · 10 gotas/mL'], ['60', 'Microgotero · 60 microgotas/mL']], '20') +
@@ -353,7 +353,7 @@ const DRUGS = [
   ['fent', 'Fentanilo', 'mcg/kg/h', 1, 100, '0,5–2 mcg/kg/h (cantidad en mg)'],
   ['prop', 'Propofol 1%', 'mcg/kg/min', 1000, 100, '5–50 mcg/kg/min (puro: 10 mg/mL)'],
   ['insu', 'Insulina regular', 'U/kg/h', 100, 100, '0,1 U/kg/h en cetoacidosis'],
-  ['hep', 'Heparina no fraccionada', 'U/kg/h', 25000, 250, '18 U/kg/h tras bolo de 80 U/kg (ajustar por TTPa)'],
+  ['hep', 'Heparina no fraccionada', 'U/kg/h', 25000, 250, '18 U/kg/h tras bolo de 80 U/kg (ajustar por TTPK/TTPA)'],
   ['amio', 'Amiodarona', 'mg/min', 900, 500, '1 mg/min 6 h, luego 0,5 mg/min 18 h'],
 ];
 const DUNITS = ['mcg/kg/min', 'mcg/kg/h', 'mcg/min', 'mg/kg/h', 'mg/h', 'mg/min', 'U/kg/h', 'U/h'];
@@ -370,7 +370,7 @@ function doseToPerH(d, u, w) { // devuelve mg/h o U/h
   }
 }
 addTool({
-  id: 'infus', cat: 'calc', sec: SEC_F, ic: '⏱️', n: 'Infusiones continuas', d: 'Dosis ↔ mL/h para vasoactivos, sedación, insulina, heparina', k: 'bomba infusion noradrenalina dopamina dobutamina mcg kg min ml h vasoactivos',
+  id: 'infus', cat: 'calc', sec: SEC_F, ic: '', n: 'Infusiones continuas', d: 'Dosis ↔ mL/h para vasoactivos, sedación, insulina, heparina', k: 'bomba infusion noradrenalina dopamina dobutamina mcg kg min ml h vasoactivos',
   render(b) {
     b.innerHTML = fSel('drug', 'Fármaco (dilución de ejemplo, ajústala a la tuya)', DRUGS.map((d) => [d[0], d[1]]), '') +
       '<div class="row2">' + fIn('amt', 'Cantidad de fármaco', '<span id="au">mg</span>') + fIn('vol', 'Volumen total', 'mL') + '</div>' +
@@ -420,7 +420,7 @@ const PEDS = [
   ['onda', 'Ondansetrón', 0.15, 4, 'dosis única (vómitos en gastroenteritis)', 0.8, 'Solución 4 mg/5 mL = 0,8 mg/mL · ampolla 2 mg/mL'],
 ];
 addTool({
-  id: 'pedi', cat: 'calc', sec: SEC_F, ic: '🧒', n: 'Dosis pediátrica por peso', d: 'mg/kg → mg y mL según presentación, con dosis máxima', k: 'pediatria dosis paracetamol ibuprofeno amoxicilina jarabe suspension mg kg',
+  id: 'pedi', cat: 'calc', sec: SEC_F, ic: '', n: 'Dosis pediátrica por peso', d: 'mg/kg → mg y mL según presentación, con dosis máxima', k: 'pediatria dosis paracetamol ibuprofeno amoxicilina jarabe suspension mg kg',
   render(b) {
     b.innerHTML = fSel('drug', 'Fármaco', PEDS.map((d) => [d[0], d[1]]), '') + fIn('peso', 'Peso del niño', 'kg', { p: 'peso' }) +
       '<div class="row2">' + fIn('mgkg', 'Dosis', 'mg/kg/dosis') + fIn('max', 'Dosis máxima', 'mg/dosis') + '</div>' + fIn('conc', 'Concentración de la presentación', 'mg/mL') +
@@ -443,7 +443,7 @@ addTool({
 });
 
 addTool({
-  id: 'cortico', cat: 'calc', sec: SEC_F, ic: '💊', n: 'Equivalencias de corticoides', d: 'Dosis equivalentes entre glucocorticoides', k: 'corticoides prednisona dexametasona hidrocortisona metilprednisolona equivalencia',
+  id: 'cortico', cat: 'calc', sec: SEC_F, ic: '', n: 'Equivalencias de corticoides', d: 'Dosis equivalentes entre glucocorticoides', k: 'corticoides prednisona dexametasona hidrocortisona metilprednisolona equivalencia',
   render(b) {
     const C = [['hc', 'Hidrocortisona', 20, '1', '1', 'Corta (8–12 h)'], ['pdn', 'Prednisona', 5, '4', '0,8', 'Intermedia (12–36 h)'], ['pdl', 'Prednisolona', 5, '4', '0,8', 'Intermedia (12–36 h)'], ['mp', 'Metilprednisolona', 4, '5', '0,5', 'Intermedia (12–36 h)'], ['dfz', 'Deflazacort', 6, '≈4', '—', 'Intermedia'], ['dx', 'Dexametasona', 0.75, '25–30', '0', 'Larga (36–72 h)'], ['bm', 'Betametasona', 0.6, '25–30', '0', 'Larga (36–72 h)']];
     b.innerHTML = fSel('cd', 'Corticoide de partida', C.map((c) => [c[0], c[1]]), 'pdn') + fIn('dose', 'Dosis', 'mg') + '<div id="out"></div>' +
@@ -462,7 +462,7 @@ function parseD(s) { if (!s) return null; const [y, m, d] = s.split('-').map(Num
 const DAY = 864e5;
 const fmtD = (d) => d.toLocaleDateString('es', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' });
 addTool({
-  id: 'eg', cat: 'calc', sec: SEC_O, ic: '🤰', n: 'Edad gestacional y FPP', d: 'Por FUR (Naegele) o por ecografía', k: 'embarazo fur fpp fecha probable de parto semanas gestacion naegele ecografia',
+  id: 'eg', cat: 'calc', sec: SEC_O, ic: '', n: 'Edad gestacional y FPP', d: 'Por FUR (Naegele) o por ecografía', k: 'embarazo fur fpp fecha probable de parto semanas gestacion naegele ecografia',
   render(b) {
     b.innerHTML = fSeg('m', 'Método', [['fur', 'Por FUR'], ['eco', 'Por ecografía']], 'fur') + fDate('fur', 'Fecha de última regla (FUR)') +
       '<div id="ecoF" class="hidden">' + fDate('feco', 'Fecha de la ecografía') + '<div class="row2">' + fIn('esem', 'EG en la ecografía', 'sem') + fIn('edia', '+ días', 'd', { v: 0 }) + '</div></div>' +
@@ -511,7 +511,7 @@ const CONV = [
   ['Presión', 'cmH2O', 'mmHg', (x) => x / 1.3595, (y) => y * 1.3595],
 ];
 addTool({
-  id: 'conv', cat: 'calc', sec: SEC_U, ic: '🔁', n: 'Conversor de unidades', d: 'mg/dL ↔ mmol/L, °C ↔ °F, kg ↔ lb y más', k: 'unidades conversion mmol mg dl glucosa creatinina temperatura',
+  id: 'conv', cat: 'calc', sec: SEC_U, ic: '', n: 'Conversor de unidades', d: 'mg/dL ↔ mmol/L, °C ↔ °F, kg ↔ lb y más', k: 'unidades conversion mmol mg dl glucosa creatinina temperatura',
   render(b) {
     b.innerHTML = fSel('cv', 'Magnitud', CONV.map((c, i) => [i, c[0] + ' (' + c[1] + ' ↔ ' + c[2] + ')']), 0) +
       '<div class="row2"><div class="f"><label id="la"></label><div class="in"><input id="ca" type="number" inputmode="decimal" step="any"></div></div><div class="f"><label id="lb"></label><div class="in"><input id="cb" type="number" inputmode="decimal" step="any"></div></div></div>' +

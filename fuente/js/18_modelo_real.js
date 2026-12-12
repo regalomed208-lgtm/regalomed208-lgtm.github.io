@@ -224,7 +224,8 @@ async function cargarModeloReal(avance) {
       if (u.c.length > 1) s = subMalla(g, cls, ci);
       if (!s) return;
       s.idx = s.pos.length / 3 < 65536 ? Uint16Array.from(s.idx) : s.idx;
-      const m = { layer: c[0], sid: c[1], label: c[2] || null, color: c[4] || (c[3] === 'tendon' ? COL.tendon : c[3] === 'cart' ? COL.cart : c[3] === 'disco' ? COL.disco : c[3] === 'diente' ? COL.diente : LAYERS[c[0]].c), stripe: c[0] === 'musculo' && !c[3] ? 14 : 0, alpha: 1, side: u.s, tej: c[3] || (c[0] === 'ligamento' ? 'tendon' : 0), geo: s };
+      const lb = c[0] === 'insercion' && c[2] ? (c[2][0] === 'O' ? 'Origen: ' : 'Inserción: ') + (c[2].slice(2) || (INFO[c[1]] ? INFO[c[1]].n : c[1])) : c[2] || null;
+      const m = { layer: c[0], sid: c[1], label: lb, esc: c[6] || '', color: c[4] || (c[3] === 'tendon' ? COL.tendon : c[3] === 'cart' ? COL.cart : c[3] === 'disco' ? COL.disco : c[3] === 'diente' ? COL.diente : LAYERS[c[0]].c), stripe: c[0] === 'musculo' && !c[3] ? 14 : 0, alpha: c[5] || 1, side: u.s, tej: c[3] || (c[0] === 'ligamento' ? 'tendon' : 0), geo: s };
       lista.push(m);
       if (u.m) {
         const p2 = s.pos.slice(), n2 = s.nor.slice(), i2 = s.idx.slice();
@@ -249,7 +250,16 @@ function subMalla(g, cls, ci) {
 }
 /* Nervios que el modelo de origen no incluye: trazados a mano sobre sus referencias */
 function extrasModelo() {
-  const T = (sid, side, pts, r) => MODEL.meshes.push({ layer: 'nervio', sid, label: null, color: LAYERS.nervio.c, stripe: 0, alpha: 1, side, geo: tube(pts.map((p) => [p[0], p[1], p[2] + MODELO_DZ]), { r, rad: 6 }) });
+  const T = (sid, side, pts, r, o) => MODEL.meshes.push(Object.assign({ layer: 'nervio', sid, label: null, color: LAYERS.nervio.c, stripe: 0, alpha: 1, side, geo: tube(pts.map((p) => [p[0], p[1], p[2] + MODELO_DZ]), { r, rad: o && o.rad || 6, n: o && o.n }) }, o && o.m || {}));
+  const ESP = (pts) => pts.map((p) => [-p[0], p[1], p[2]]);
+  // conducto auditivo externo: de la concha a la membrana timpánica (≈2,5 cm, en «S» suave)
+  const CAE = [[7.15, 157.42, 4.80], [6.55, 157.56, 4.98], [5.95, 157.72, 5.04], [5.40, 157.80, 4.98], [4.95, 157.86, 4.92]];
+  const oCAE = { rad: 10, n: 18, m: { layer: 'organo', color: [0.90, 0.68, 0.60] } };
+  T('conducto_auditivo_externo', 'L', CAE, [0.38, 0.34, 0.31, 0.30, 0.32], oCAE); T('conducto_auditivo_externo', 'R', ESP(CAE), [0.38, 0.34, 0.31, 0.30, 0.32], oCAE);
+  // pliegues vocales (cuerdas vocales verdaderas): de la comisura anterior a la apófisis vocal del aritenoides, en abducción respiratoria
+  const PV = [[0.07, 147.56, 7.90], [0.15, 147.52, 7.25], [0.24, 147.48, 6.70], [0.31, 147.46, 6.40]];
+  const oPV = { rad: 8, n: 14, m: { layer: 'organo', color: [0.95, 0.90, 0.86] } };
+  T('pliegues_vocales', 'L', PV, [0.06, 0.11, 0.11, 0.07], oPV); T('pliegues_vocales', 'R', ESP(PV), [0.06, 0.11, 0.11, 0.07], oPV);
   T('frenico', 'L', [[2.6, 149.5, 3.4], [4.0, 146.5, 6.1], [3.8, 143.4, 6.8], [3.5, 140.6, 6.5], [3.7, 137, 7.0], [5.0, 133.6, 8.3], [7.1, 130.8, 8.7], [8.4, 127.6, 8.3], [7.8, 124.6, 8.0]], .1);
   T('frenico', 'R', [[-2.6, 149.5, 3.4], [-4.0, 146.5, 6.1], [-3.8, 143.4, 6.8], [-3.3, 140.6, 6.9], [-3.2, 137, 7.6], [-4.1, 133, 8.3], [-4.6, 129, 8.5], [-4.6, 125.8, 8.2]], .1);
   T('laringeo_recurrente', 'L', [[1.9, 139, 4.8], [2.3, 136.2, 4.8], [1.9, 134.9, 4.0], [1.2, 135.6, 3.1], [1.1, 138.5, 3.6], [1.3, 142.5, 4.3], [1.4, 145.6, 5.2], [1.3, 147.3, 5.6]], .08);
@@ -264,6 +274,7 @@ const CREDITOS_MODELO = [
   ['Cranial Nerves and Foramina', 'Universidad de Dundee, CAHID · CC BY 4.0. Posible material en los pares craneales.', 'https://github.com/Z-Anatomy/Models-of-human-anatomy'],
   ['Brain for Blender', 'Anderson M. Winkler, brainder.org · CC BY-SA 3.0. Corteza cerebral (parcelación de Destrieux et al., 2010).', 'https://brainder.org/research/brain-for-blender/'],
   ['Human Reference Atlas – 3D Reference Organ for Kidney, Male v1.3', 'K. Browne, H. Schlehlein · doi:10.48539/HBM759.JKKF.434 y 10.48539/HBM364.QTSC.334 · CC BY 4.0. Riñones.', 'https://humanatlas.io/3d-reference-library'],
+  ['Human Reference Atlas – 3D Reference Object Library v1.2 (HuBMAP/NIH)', 'K. Browne y colaboradores · CC BY 4.0. Globo ocular (VH_M_Eye), útero, trompas, ovarios, vejiga y pelvis ósea femeninos (VH_F_*), placenta y cordón (VH_F_Placenta); el intestino delgado (VH_M_Small_Intestine) se usó como referencia para separar yeyuno e íleon.', 'https://humanatlas.io/3d-reference-library'],
   ['OpenEar, hueso temporal «Delta»', 'D. Sieber, S. Andersen, M. Sørensen, P. Mikkelsen · doi:10.5281/zenodo.4362584 · CC BY 4.0. Huesecillos y oído interno.', 'https://doi.org/10.5281/zenodo.4362584'],
 ];
-const CAMBIOS_MODELO = 'Cambios respecto al original: mallas simplificadas y comprimidas, estructuras agrupadas y renombradas en español, colores, texturas y sombreado propios; los nervios frénico y laríngeo recurrente se añadieron a mano. El modelo 3D incluido en esta página se distribuye bajo la misma licencia CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).';
+const CAMBIOS_MODELO = 'Cambios respecto al original: mallas simplificadas y comprimidas, estructuras agrupadas y renombradas en español, colores, texturas y sombreado propios; los nervios frénico y laríngeo recurrente, el conducto auditivo externo y los pliegues vocales se añadieron a mano; el ojo del HRA se ajustó a la órbita de Z-Anatomy y la pelvis femenina y la placenta se muestran como escenas aparte. El modelo 3D incluido en esta página se distribuye bajo la misma licencia CC BY-SA 4.0 (creativecommons.org/licenses/by-sa/4.0).';

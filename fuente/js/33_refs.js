@@ -4,13 +4,13 @@ const RF_E = 'Emergencias', RF_R = 'Referencias rápidas', RF_N = 'Exploración 
 /* ---------- Asistente de RCP ---------- */
 const mmss = (s) => { s = Math.max(0, Math.floor(s)); return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0'); };
 addTool({
-  id: 'rcp', cat: 'ref', sec: RF_E, ic: '⏱️', n: 'Asistente de RCP', d: 'Cronómetro, metrónomo 110/min, ciclos de 2 min y registro', k: 'rcp reanimacion paro cardiaco metronomo cronometro acls',
+  id: 'rcp', cat: 'ref', sec: RF_E, ic: '', n: 'Asistente de RCP', d: 'Cronómetro, metrónomo 110/min, ciclos de 2 min y registro', k: 'rcp reanimacion paro cardiaco metronomo cronometro acls',
   render(b) {
     b.innerHTML = '<div class="timer" id="tT">00:00</div><div class="beat" id="tB"></div>' +
       '<div class="res" style="text-align:center"><div class="kv" style="grid-template-columns:1fr 1fr"><span>Ciclo actual</span><span id="tC">2:00</span><span>Desde última adrenalina</span><span id="tA">—</span><span>Descargas</span><span id="tS">0</span></div></div>' +
-      '<div class="btns"><button class="btn pri" id="bStart">▶ Iniciar RCP</button><button class="btn on" id="bMet">🔊 Metrónomo</button></div>' +
-      '<div class="btns"><button class="btn" data-ev="⚡ Descarga">⚡ Descarga</button><button class="btn" data-ev="💉 Adrenalina 1 mg">💉 Adrenalina</button><button class="btn" data-ev="💊 Amiodarona">💊 Amiodarona</button>' +
-      '<button class="btn" data-ev="📈 Análisis de ritmo">📈 Ritmo</button><button class="btn" data-ev="🫁 Vía aérea avanzada">🫁 Vía aérea</button><button class="btn" data-ev="✅ Recuperación de circulación (RCE)">✅ RCE</button></div>' +
+      '<div class="btns"><button class="btn pri" id="bStart">▶ Iniciar RCP</button><button class="btn on" id="bMet">Metrónomo</button></div>' +
+      '<div class="btns"><button class="btn" data-ev="Descarga">Descarga</button><button class="btn" data-ev="Adrenalina 1 mg">Adrenalina</button><button class="btn" data-ev="Amiodarona">Amiodarona</button>' +
+      '<button class="btn" data-ev="Análisis de ritmo">Ritmo</button><button class="btn" data-ev="Vía aérea avanzada">Vía aérea</button><button class="btn" data-ev="Recuperación de circulación (RCE)">RCE</button></div>' +
       '<div class="box"><h4>Registro</h4><div class="log" id="tL"></div></div>' +
       '<div class="btns"><button class="btn" id="bCopy">Copiar registro</button><button class="btn" id="bReset">Reiniciar</button></div>' +
       '<div class="note">Compresiones 100–120/min, 5–6 cm, reexpansión completa, cambiar de compresor cada 2 min, pausas &lt;10 s. Adrenalina cada 3–5 min. Mantén la pantalla encendida durante su uso.</div>';
@@ -36,7 +36,7 @@ addTool({
       const c = s - cyc0;
       if (run && c >= 120) {
         cyc0 += 120; cycN++;
-        addLog('⏰ Fin de ciclo ' + (cycN - 1) + ': analizar ritmo y cambiar compresor');
+        addLog('Fin de ciclo ' + (cycN - 1) + ': analizar ritmo y cambiar compresor');
         beep(660, 0.25); setTimeout(() => beep(990, 0.35), 300);
         try { navigator.vibrate && navigator.vibrate([300, 150, 300]); } catch (e) { /* */ }
       }
@@ -92,7 +92,7 @@ addTool({
 });
 
 addTool({
-  id: 'acls', cat: 'ref', sec: RF_E, ic: '🫀', n: 'RCP avanzada (ACLS/PALS)', d: 'Algoritmos de paro, bradicardia y taquicardia con dosis', k: 'acls pals paro cardiaco fibrilacion ventricular asistolia aesp adrenalina amiodarona bradicardia taquicardia cardioversion',
+  id: 'acls', cat: 'ref', sec: RF_E, ic: '', n: 'RCP avanzada (ACLS/PALS)', d: 'Algoritmos de paro, bradicardia y taquicardia con dosis', k: 'acls pals paro cardiaco fibrilacion ventricular asistolia aesp adrenalina amiodarona bradicardia taquicardia cardioversion',
   render(b) {
     b.innerHTML =
       boxH('RCP de calidad', ['Compresiones 100–120/min, 5–6 cm de profundidad (adulto), reexpansión completa, mínimas interrupciones (&lt;10 s).', 'Sin vía aérea avanzada: 30:2. Con tubo o dispositivo supraglótico: compresiones continuas y 1 ventilación cada 6 s (10/min).', 'Capnografía: EtCO2 &lt;10 mmHg indica RCP ineficaz; un aumento brusco (&gt;40) sugiere RCE.']) +
@@ -107,7 +107,7 @@ addTool({
 });
 
 addTool({
-  id: 'urg', cat: 'ref', sec: RF_E, ic: '🚑', n: 'Urgencias: dosis clave', d: 'Anafilaxia, hiperpotasemia, convulsiones, SCA, ictus, sepsis…', k: 'urgencias anafilaxia hiperkalemia estatus epileptico hipoglucemia cetoacidosis asma edema pulmonar sca ictus sepsis dosis adulto',
+  id: 'urg', cat: 'ref', sec: RF_E, ic: '', n: 'Urgencias: dosis clave', d: 'Anafilaxia, hiperpotasemia, convulsiones, SCA, ictus, sepsis…', k: 'urgencias anafilaxia hiperkalemia estatus epileptico hipoglucemia cetoacidosis asma edema pulmonar sca ictus sepsis dosis adulto',
   render(b) {
     b.innerHTML = '<div class="note" style="margin-top:0">Dosis orientativas para adultos salvo que se indique. Confirma siempre con el protocolo de tu servicio.</div>' +
       boxH('Anafilaxia', ['<b>Adrenalina IM 0,01 mg/kg</b> (1 mg/mL) en cara anterolateral del muslo: máx. 0,5 mg adulto, 0,3 mg niño. Repetir cada 5–15 min si es necesario.', 'Decúbito con piernas elevadas, O2 alto flujo, SF 0,9% 1–2 L (20 mL/kg en niños).', 'Broncoespasmo: salbutamol nebulizado. Refractaria: adrenalina en infusión.', 'Antihistamínicos y corticoides son de 2.ª línea (no sustituyen a la adrenalina).']) +
@@ -118,15 +118,15 @@ addTool({
       boxH('Cetoacidosis diabética', ['SF 0,9% 1–1,5 L la primera hora.', 'K &lt;3,3: reponer ANTES de la insulina. K 3,3–5,2: añadir 20–30 mEq/L.', '<b>Insulina regular 0,1 U/kg/h</b> IV (o bolo 0,1 U/kg + 0,1 U/kg/h).', 'Añadir glucosa cuando la glucemia sea &lt;250 mg/dL. Resolución: pH &gt;7,3, HCO3 ≥15–18, AG normal.']) +
       boxH('Crisis asmática / EPOC', ['<b>Salbutamol</b> 2,5–5 mg nebulizado cada 20 min ×3 (o 4–8 puffs con cámara) + <b>bromuro de ipratropio</b> 0,5 mg.', '<b>Prednisona 40–50 mg VO</b> (o metilprednisolona/hidrocortisona IV).', 'Grave: <b>sulfato de magnesio 2 g IV</b> en 20 min. Objetivo SpO2 93–95% (88–92% en EPOC).']) +
       boxH('Edema agudo de pulmón cardiogénico', ['Sentado, O2 / ventilación no invasiva (CPAP).', '<b>Furosemida 40 mg IV</b> (o 1–2,5 veces la dosis oral habitual).', '<b>Nitroglicerina</b> SL o IV si PAS &gt;110 mmHg.']) +
-      boxH('Síndrome coronario agudo', ['ECG en &lt;10 min; troponina ultrasensible seriada.', '<b>AAS 150–300 mg</b> masticada (salvo alergia).', 'Nitroglicerina SL 0,4 mg si dolor y PAS &gt;90 (no en IAM de VD ni con inhibidores de PDE5).', 'O2 solo si SpO2 &lt;90%.', 'IAMCEST: ICP primaria (&lt;120 min desde el diagnóstico) o fibrinólisis en &lt;10–30 min si no es posible.']) +
-      boxH('Ictus agudo', ['Hora de inicio (última vez visto bien), glucemia capilar, NIHSS, TC/angio-TC urgentes.', 'Trombólisis IV en &lt;4,5 h: <b>alteplasa 0,9 mg/kg</b> (máx. 90 mg; 10% en bolo, resto en 1 h) o <b>tenecteplasa 0,25 mg/kg</b> (máx. 25 mg).', 'PA &lt;185/110 antes y &lt;180/105 en las 24 h siguientes.', 'Oclusión de gran vaso: trombectomía (hasta 24 h en casos seleccionados).']) +
+      boxH('Síndrome coronario agudo (Guía GES IAM, MINSAL)', ['ECG en &lt;10 min; troponina ultrasensible seriada.', '<b>AAS 162–500 mg</b> masticada sin cubierta entérica (salvo alergia); mantenimiento posterior 100 mg/día.', 'Nitroglicerina SL 0,4 mg si dolor y PAS &gt;90 (no en IAM de VD ni con inhibidores de PDE5).', 'O2 solo si SpO2 &lt;90%.', 'IAMCEST: angioplastía primaria (&lt;120 min desde el primer contacto médico) o fibrinólisis dentro de <b>≤30 min</b> desde la confirmación en ECG (garantía GES).']) +
+      boxH('ACV isquémico agudo / Ictus (Guía GES ACV ≥15 años, MINSAL)', ['Hora de inicio (última vez visto bien), glucemia capilar, NIHSS, TC/angio-TC urgentes para descartar hemorragia.', 'Trombólisis IV en &lt;4,5 h: estándar protocolizado MINSAL/GES <b>alteplasa 0,9 mg/kg</b> (máx. 90 mg; 10% en bolo en 1 min, 90% en 60 min); tenecteplasa 0,25 mg/kg (máx. 25 mg) según guías internacionales recientes.', 'PA &lt;185/110 antes y &lt;180/105 en las 24 h siguientes; no administrar antiagregantes ni anticoagulantes dentro de las primeras 24 h post-trombólisis.', 'Oclusión de gran vaso: trombectomía mecánica (hasta 24 h en casos seleccionados).']) +
       boxH('Sepsis y shock séptico', ['Lactato, hemocultivos ×2 y <b>antibiótico en la 1.ª hora</b>.', 'Hipotensión o lactato ≥4: <b>cristaloides 30 mL/kg</b> en las primeras 3 h, reevaluando la respuesta.', 'PAM &lt;65 pese a fluidos: <b>noradrenalina</b>. Considerar hidrocortisona 200 mg/día si requiere dosis crecientes.']) +
       boxH('Emergencia hipertensiva', ['Reducir la PAM ≤25% en la 1.ª hora y luego a 160/100 en 2–6 h.', 'Excepciones: disección aórtica (PAS &lt;120 en 20 min), preeclampsia grave/eclampsia (sulfato de magnesio + labetalol/hidralazina), ictus (umbrales propios).']);
   },
 });
 
 addTool({
-  id: 'tox', cat: 'ref', sec: RF_E, ic: '☠️', n: 'Antídotos y toxíndromes', d: 'Antídotos específicos y reconocimiento de síndromes tóxicos', k: 'intoxicacion antidoto toxindrome naloxona flumazenilo acetilcisteina paracetamol organofosforados',
+  id: 'tox', cat: 'ref', sec: RF_E, ic: '', n: 'Antídotos y toxíndromes', d: 'Antídotos específicos y reconocimiento de síndromes tóxicos', k: 'intoxicacion antidoto toxindrome naloxona flumazenilo acetilcisteina paracetamol organofosforados',
   render(b) {
     b.innerHTML = '<div class="cat">Toxíndromes</div>' + tbl(['Síndrome', 'Signos', 'Ejemplos'], [
       ['Simpaticomimético', 'Taquicardia, HTA, hipertermia, midriasis, <b>diaforesis</b>, agitación', 'Cocaína, anfetaminas'],
@@ -157,7 +157,7 @@ addTool({
       ['Metahemoglobinemia', 'Azul de metileno', '1–2 mg/kg IV'],
       ['Sulfonilureas', 'Octreotida + glucosa', '50 mcg SC cada 6–8 h'],
       ['Anticolinérgicos', 'Fisostigmina', 'Con monitorización; contraindicada si QRS ancho'],
-    ]) + '<div class="note">Centros de información toxicológica: consulta el teléfono de tu país y tenlo guardado en «Mis notas».</div>';
+    ]) + '<div class="note"><b>Chile · CITUC</b> (Centro de Información Toxicológica de la Pontificia Universidad Católica de Chile, atención 24/7): Emergencias toxicológicas <b>+56 2 2635 3800</b> · Emergencias químicas <b>+56 2 2247 3600</b>.</div>';
   },
 });
 
@@ -166,11 +166,11 @@ const LAB = [
   ['Hemograma', 'Hemoglobina', 'H 13,5–17,5 · M 12–16 g/dL'], ['Hemograma', 'Hematocrito', 'H 41–53% · M 36–46%'], ['Hemograma', 'VCM', '80–100 fL'], ['Hemograma', 'HCM / CHCM', '27–33 pg · 32–36 g/dL'], ['Hemograma', 'ADE (RDW)', '11,5–14,5%'],
   ['Hemograma', 'Leucocitos', '4.500–11.000/µL'], ['Hemograma', 'Neutrófilos', '1.800–7.700/µL (40–70%)'], ['Hemograma', 'Linfocitos', '1.000–4.800/µL (20–40%)'], ['Hemograma', 'Eosinófilos', '&lt;500/µL'], ['Hemograma', 'Plaquetas', '150.000–450.000/µL'],
   ['Hemograma', 'Reticulocitos', '0,5–2,5%'], ['Hemograma', 'VHS', 'H &lt;15–20 · M &lt;20–30 mm/h (aumenta con la edad)'],
-  ['Coagulación', 'Tiempo de protrombina', '11–13,5 s'], ['Coagulación', 'INR', '0,8–1,2 (anticoagulado: 2–3)'], ['Coagulación', 'TTPa', '25–35 s'], ['Coagulación', 'Fibrinógeno', '200–400 mg/dL'], ['Coagulación', 'Dímero D', '&lt;500 ng/mL FEU (&gt;50 años: edad × 10)'],
+  ['Coagulación', 'Tiempo de protrombina', '11–13,5 s'], ['Coagulación', 'INR', '0,8–1,2 (anticoagulado: 2–3)'], ['Coagulación', 'TTPK (TTPA)', '25–35 s'], ['Coagulación', 'Fibrinógeno', '200–400 mg/dL'], ['Coagulación', 'Dímero D', '&lt;500 ng/mL FEU (&gt;50 años: edad × 10)'],
   ['Electrolitos y renal', 'Sodio', '135–145 mEq/L'], ['Electrolitos y renal', 'Potasio', '3,5–5,0 mEq/L'], ['Electrolitos y renal', 'Cloro', '98–106 mEq/L'], ['Electrolitos y renal', 'Bicarbonato', '22–26 mEq/L'],
   ['Electrolitos y renal', 'Calcio total', '8,5–10,5 mg/dL'], ['Electrolitos y renal', 'Calcio iónico', '4,5–5,3 mg/dL (1,12–1,32 mmol/L)'], ['Electrolitos y renal', 'Magnesio', '1,7–2,4 mg/dL'], ['Electrolitos y renal', 'Fósforo', '2,5–4,5 mg/dL'],
   ['Electrolitos y renal', 'Creatinina', 'H 0,7–1,3 · M 0,6–1,1 mg/dL'], ['Electrolitos y renal', 'BUN', '7–20 mg/dL'], ['Electrolitos y renal', 'Urea', '15–45 mg/dL'], ['Electrolitos y renal', 'Ácido úrico', 'H 3,4–7,0 · M 2,4–6,0 mg/dL'], ['Electrolitos y renal', 'Osmolalidad plasmática', '275–295 mOsm/kg'],
-  ['Glucosa', 'Glucemia en ayunas', '70–99 mg/dL (prediabetes 100–125; diabetes ≥126)'], ['Glucosa', 'HbA1c', '&lt;5,7% (prediabetes 5,7–6,4; diabetes ≥6,5)'], ['Glucosa', 'Glucosa 2 h tras SOG 75 g', '&lt;140 mg/dL (diabetes ≥200)'],
+  ['Glucosa', 'Glucemia en ayunas', '70–99 mg/dL (prediabetes 100–125; diabetes ≥126)'], ['Glucosa', 'HbA1c', 'Seguimiento DM2 MINSAL/ISP: meta habitual &lt;7% (criterio diagnóstico ADA ≥6,5%; en Chile el ISP/MINSAL diagnostica por glicemia en ayunas o PTGO)'], ['Glucosa', 'Glucosa 2 h tras SOG/PTGO 75 g', '&lt;140 mg/dL (diabetes ≥200)'],
   ['Hígado y páncreas', 'AST (GOT)', '10–40 U/L'], ['Hígado y páncreas', 'ALT (GPT)', '7–40 U/L'], ['Hígado y páncreas', 'Fosfatasa alcalina', '40–130 U/L'], ['Hígado y páncreas', 'GGT', 'H &lt;60 · M &lt;40 U/L'],
   ['Hígado y páncreas', 'Bilirrubina total', '0,3–1,2 mg/dL'], ['Hígado y páncreas', 'Bilirrubina directa', '&lt;0,3 mg/dL'], ['Hígado y páncreas', 'Albúmina', '3,5–5,0 g/dL'], ['Hígado y páncreas', 'Proteínas totales', '6,0–8,3 g/dL'],
   ['Hígado y páncreas', 'Amilasa', '30–110 U/L'], ['Hígado y páncreas', 'Lipasa', '&lt;60 U/L (varía según la técnica)'], ['Hígado y páncreas', 'LDH', '140–280 U/L'],
@@ -182,12 +182,12 @@ const LAB = [
   ['Hierro y vitaminas', 'Ferritina', 'H 30–400 · M 15–150 ng/mL'], ['Hierro y vitaminas', 'Hierro sérico', '60–170 µg/dL'], ['Hierro y vitaminas', 'Saturación de transferrina', '20–50%'], ['Hierro y vitaminas', 'Vitamina B12', '200–900 pg/mL'], ['Hierro y vitaminas', 'Ácido fólico', '&gt;4 ng/mL'], ['Hierro y vitaminas', 'Vitamina D (25-OH)', '30–100 ng/mL (deficiencia &lt;20)'],
   ['Orina', 'Densidad', '1,005–1,030'], ['Orina', 'pH urinario', '4,5–8'], ['Orina', 'Cociente albúmina/creatinina', '&lt;30 mg/g'], ['Orina', 'Sedimento', 'Hematíes &lt;3/campo · leucocitos &lt;5/campo'], ['Orina', 'Diuresis', '0,5–1 mL/kg/h (oliguria &lt;0,5 mL/kg/h)'],
   ['LCR', 'Presión de apertura', '10–20 cmH2O'], ['LCR', 'Células', '&lt;5/µL (mononucleares)'], ['LCR', 'Proteínas', '15–45 mg/dL'], ['LCR', 'Glucosa', '45–80 mg/dL (&gt;60% de la glucemia)'],
-  ['Signos vitales (adulto)', 'Frecuencia cardíaca', '60–100 lpm'], ['Signos vitales (adulto)', 'Frecuencia respiratoria', '12–20 rpm'], ['Signos vitales (adulto)', 'Presión arterial', 'Óptima &lt;120/80 · HTA ≥140/90 (consulta) o ≥130/80 según guía'], ['Signos vitales (adulto)', 'Temperatura', '36,1–37,2 °C (fiebre ≥38,0)'], ['Signos vitales (adulto)', 'SpO2', '≥94% (EPOC: 88–92%)'],
+  ['Signos vitales (adulto)', 'Frecuencia cardíaca', '60–100 lpm'], ['Signos vitales (adulto)', 'Frecuencia respiratoria', '12–20 rpm'], ['Signos vitales (adulto)', 'Presión arterial', 'Óptima &lt;120/80 · HTA MINSAL/GES ≥140/90 mmHg (meta &lt;130/80 en DM2 según guías MINSAL, o umbral AHA/ACC)'], ['Signos vitales (adulto)', 'Temperatura', '36,1–37,2 °C (fiebre ≥38,0)'], ['Signos vitales (adulto)', 'SpO2', '≥94% (EPOC: 88–92%)'],
 ];
 addTool({
-  id: 'lab', cat: 'ref', sec: RF_R, ic: '🧫', n: 'Valores de laboratorio', d: 'Rangos de referencia del adulto con buscador', k: 'laboratorio valores normales referencia rangos hemograma bioquimica',
+  id: 'lab', cat: 'ref', sec: RF_R, ic: '', n: 'Valores de laboratorio', d: 'Rangos de referencia del adulto con buscador', k: 'laboratorio valores normales referencia rangos hemograma bioquimica',
   render(b) {
-    b.innerHTML = '<div class="lsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="lq" type="search" placeholder="Buscar parámetro…" autocomplete="off"></div><div id="lt"></div><div class="note">Rangos orientativos de adulto: cada laboratorio publica los suyos según su técnica.</div>';
+    b.innerHTML = '<div class="lsearch"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="lq" type="search" placeholder="Buscar parámetro…" autocomplete="off"></div><div id="lt"></div><div class="note">Rangos orientativos de adulto: cada laboratorio (incluido el Laboratorio Clínico HRT) publica sus valores de referencia según su metodología. Criterios metabólicos y cardiovasculares contrastados con guías clínicas MINSAL e ISP de Chile.</div>';
     const draw = () => {
       const q = normTxt(b.querySelector('#lq').value.trim());
       const rows = LAB.filter((r) => !q || normTxt(r[0] + ' ' + r[1]).includes(q));
@@ -201,7 +201,7 @@ addTool({
 });
 
 addTool({
-  id: 'vitped', cat: 'ref', sec: RF_R, ic: '🧸', n: 'Signos vitales pediátricos', d: 'FC, FR y PAS normales por edad; fórmulas rápidas', k: 'pediatria signos vitales frecuencia cardiaca respiratoria presion edad nino peso estimado',
+  id: 'vitped', cat: 'ref', sec: RF_R, ic: '', n: 'Signos vitales pediátricos', d: 'FC, FR y PAS normales por edad; fórmulas rápidas', k: 'pediatria signos vitales frecuencia cardiaca respiratoria presion edad nino peso estimado',
   render(b) {
     b.innerHTML = tbl(['Edad', 'FC (lpm)', 'FR (rpm)', 'PAS (mmHg)'], [
       ['Recién nacido (&lt;1 mes)', '100–205', '30–60', '60–84'], ['Lactante (1–12 m)', '100–180', '30–53', '72–104'], ['1–2 años', '98–140', '22–37', '86–106'],
@@ -211,7 +211,7 @@ addTool({
 });
 
 addTool({
-  id: 'o2', cat: 'ref', sec: RF_R, ic: '🫧', n: 'Oxigenoterapia', d: 'Dispositivos, flujos, FiO2 aproximada y objetivos de SpO2', k: 'oxigeno fio2 canula nasal venturi mascarilla reservorio alto flujo',
+  id: 'o2', cat: 'ref', sec: RF_R, ic: '', n: 'Oxigenoterapia', d: 'Dispositivos, flujos, FiO2 aproximada y objetivos de SpO2', k: 'oxigeno fio2 canula nasal venturi mascarilla reservorio alto flujo',
   render(b) {
     b.innerHTML = tbl(['Dispositivo', 'Flujo', 'FiO2 aprox.'], [
       ['Cánula nasal', '1–6 L/min', '24–44% (≈ +4% por litro)'], ['Mascarilla simple', '5–10 L/min', '35–55%'], ['Mascarilla Venturi', 'Según la válvula', '24–60% (fija y precisa)'],
@@ -222,7 +222,7 @@ addTool({
 });
 
 addTool({
-  id: 'ecg', cat: 'ref', sec: RF_R, ic: '📈', n: 'Lectura sistemática del ECG', d: 'Ritmo, frecuencia, eje, intervalos, isquemia e hipertrofia', k: 'ecg electrocardiograma lectura eje intervalos pr qrs qt hipertrofia isquemia',
+  id: 'ecg', cat: 'ref', sec: RF_R, ic: '', n: 'Lectura sistemática del ECG', d: 'Ritmo, frecuencia, eje, intervalos, isquemia e hipertrofia', k: 'ecg electrocardiograma lectura eje intervalos pr qrs qt hipertrofia isquemia',
   render(b) {
     b.innerHTML = boxH('1. Calibración y ritmo', ['Velocidad 25 mm/s; 10 mm = 1 mV.', 'Sinusal: P positiva en I, II y aVF, negativa en aVR, cada P seguida de QRS, PR constante.']) +
       boxH('2. Frecuencia', ['Ritmo regular: <b>300 ÷ cuadros grandes</b> entre R y R (o 1.500 ÷ cuadros pequeños).', 'Irregular: n.º de QRS en 10 s (tira completa) × 6.']) +
@@ -236,7 +236,7 @@ addTool({
 
 /* ---------- Exploración neurológica ---------- */
 addTool({
-  id: 'pares', cat: 'ref', sec: RF_N, ic: '👁️', n: 'Pares craneales', d: 'Función, exploración y signos de lesión de los 12 pares', k: 'pares craneales nervios craneales exploracion neurologica',
+  id: 'pares', cat: 'ref', sec: RF_N, ic: '', n: 'Pares craneales', d: 'Función, exploración y signos de lesión de los 12 pares', k: 'pares craneales nervios craneales exploracion neurologica',
   render(b) {
     b.innerHTML = tbl(['Par', 'Función', 'Exploración · lesión'], [
       ['I Olfatorio', 'Olfato', 'Olores no irritantes por cada fosa · anosmia (TCE, Parkinson, infecciones virales)'],
@@ -256,7 +256,7 @@ addTool({
 });
 
 addTool({
-  id: 'derma', cat: 'ref', sec: RF_N, ic: '🦵', n: 'Raíces: dermatomas, miotomas y reflejos', d: 'Exploración radicular + escala MRC y graduación de reflejos', k: 'dermatomas miotomas reflejos osteotendinosos radiculopatia mrc fuerza',
+  id: 'derma', cat: 'ref', sec: RF_N, ic: '', n: 'Raíces: dermatomas, miotomas y reflejos', d: 'Exploración radicular + escala MRC y graduación de reflejos', k: 'dermatomas miotomas reflejos osteotendinosos radiculopatia mrc fuerza',
   render(b) {
     b.innerHTML = tbl(['Raíz', 'Motor', 'Sensibilidad', 'Reflejo'], [
       ['C5', 'Abducción del hombro (deltoides), flexión del codo', 'Cara lateral del hombro y brazo', 'Bicipital (C5–C6)'],
@@ -280,7 +280,7 @@ addTool({
 });
 
 addTool({
-  id: 'rass', cat: 'ref', sec: RF_N, ic: '😴', n: 'Escala RASS', d: 'Agitación y sedación (Richmond)', k: 'rass sedacion agitacion richmond uci delirium cam-icu',
+  id: 'rass', cat: 'ref', sec: RF_N, ic: '', n: 'Escala RASS', d: 'Agitación y sedación (Richmond)', k: 'rass sedacion agitacion richmond uci delirium cam-icu',
   render(b) {
     b.innerHTML = tbl(['Puntos', 'Estado', 'Descripción'], [
       ['+4', 'Combativo', 'Violento, peligro inmediato para el personal'], ['+3', 'Muy agitado', 'Se arranca tubos o catéteres; agresivo'], ['+2', 'Agitado', 'Movimientos frecuentes sin propósito; lucha con el ventilador'], ['+1', 'Inquieto', 'Ansioso, movimientos no agresivos'],
@@ -292,7 +292,7 @@ addTool({
 
 /* ---------- Personal ---------- */
 addTool({
-  id: 'notas', cat: 'ref', sec: RF_P, ic: '📝', n: 'Mis notas', d: 'Bloc de notas guardado solo en este dispositivo', k: 'notas apuntes pendientes turno',
+  id: 'notas', cat: 'ref', sec: RF_P, ic: '', n: 'Mis notas', d: 'Bloc de notas guardado solo en este dispositivo', k: 'notas apuntes pendientes turno',
   noDisc: true,
   render(b) {
     b.innerHTML = '<div class="btns"><button class="btn" id="nSoap">+ Plantilla SOAP</button><button class="btn" id="nDate">+ Fecha y hora</button><button class="btn" id="nDel">Borrar todo</button></div>' +

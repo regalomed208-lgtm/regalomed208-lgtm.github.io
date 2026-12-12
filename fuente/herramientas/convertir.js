@@ -3,7 +3,7 @@
 // Salida: ../js/17_modelo_datos.js   (malla simplificada, con oclusión ambiental precalculada)
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const cargar = require('./cargar.js'), simplificar = require('./simplificar.js');
-const Z = process.argv[2];
+const Z = process.argv[2], HRA = process.argv[3];
 if (!Z) { console.log('uso: node convertir.js <carpeta de datos>'); process.exit(1); }
 const t0 = Date.now();
 const { meshes } = cargar(Z);
@@ -12,10 +12,11 @@ for (const m of meshes) {
   m.key = m.id.replace(/^[a-z]+\./, '').replace(/_[lr](_\d+)?$/, '$1');
   m.lado = m.side === 'left' ? 'L' : m.side === 'right' ? 'R' : '';
 }
+if (HRA) require('./hra_integrar.js')(meshes, HRA);
 console.log('cargado', meshes.length, 'mallas', Date.now() - t0, 'ms');
 
 /* ---------- tabla de correspondencias ---------- */
-const lines = (fs.readFileSync(path.join(__dirname, 'mapa_atlas.txt'), 'utf8') + '\n' + fs.readFileSync(path.join(__dirname, 'mapa_atlas2.txt'), 'utf8')).split(/\r?\n/).filter((l) => l && l[0] !== '#');
+const lines = fs.readdirSync(__dirname).filter((f) => /^mapa_.*\.txt$/.test(f)).sort().map((f) => fs.readFileSync(path.join(__dirname, f), 'utf8')).join('\n').split(/\r?\n/).filter((l) => l && l[0] !== '#');
 const gen = [];
 const G = (...a) => gen.push(a.join('|'));
 for (let i = 3; i <= 7; i++) G('hueso', 'vert_cerv', 'Vértebra C' + i + (i === 7 ? ' (prominente)' : ''), 'vertebra_c' + i);
@@ -49,8 +50,8 @@ const ENT = lines.concat(gen).map((l) => {
   }
   return { layer, sid, label: label || null, src: src.split(/\s+/), o };
 });
-const ERR = { hueso: .014, ligamento: .02, musculo: .03, nervio: .018, arteria: .016, vena: .018, organo: .022, piel: .05 };
-const ESID = { oido_interno: .004, hipofisis: .008, aparato_lagrimal: .008, cerebro: .05, cerebelo: .045, tronco_encefalico: .03, dientes: .008, huesecillos: .004, falanges_mano: .012, metacarpianos: .014, falanges_pie: .012, escafoides: .012, semilunar: .012, piramidal: .012, pisiforme: .012, trapecio: .012, trapezoide: .012, grande: .012, ganchoso: .012, extraoculares: .012, globo_ocular: .01, oido_interno: .012, mimica: .025, orbicular_ojo: .025, orbicular_boca: .025, etmoides: .03, intercostales: .022 };
+const ERR = { insercion: .02, hueso: .014, ligamento: .02, musculo: .03, nervio: .018, arteria: .016, vena: .018, organo: .022, piel: .05 };
+const ESID = { esclera: .004, cornea: .003, conjuntiva: .004, coroides: .004, retina: .003, vitreo: .004, cristalino: .003, zonula: .003, cuerpo_ciliar: .004, iris: .003, humor_acuoso: .003, malla_trabecular: .003, canal_schlemm: .003, utero: .01, trompa_uterina: .008, ovario: .008, placenta: .04, cordon_umbilical: .02, membrana_timpanica: .004, trompa_eustaquio: .008, cricotiroideo: .006, cricoaritenoideo_posterior: .006, cricoaritenoideo_lateral: .006, aritenoideos: .006, tiroaritenoideo: .006, oido_interno: .004, hipofisis: .008, aparato_lagrimal: .008, cerebro: .05, cerebelo: .045, tronco_encefalico: .03, dientes: .008, huesecillos: .004, falanges_mano: .012, metacarpianos: .014, falanges_pie: .012, escafoides: .012, semilunar: .012, piramidal: .012, pisiforme: .012, trapecio: .012, trapezoide: .012, grande: .012, ganchoso: .012, extraoculares: .012, globo_ocular: .01, oido_interno: .012, mimica: .025, orbicular_ojo: .025, orbicular_boca: .025, etmoides: .03, intercostales: .022 };
 // piezas que se simplifican juntas para que no se abran grietas entre vecinas
 const CONJ = (e) => (e.sid === 'cerebro' && e.label !== 'Sustancia blanca') || e.sid === 'cerebelo' || e.sid === 'piel' ? e.sid : '';
 const ESQ = (p) => new RegExp('^' + p.replace(/\*/g, '.*') + '$');
@@ -84,6 +85,36 @@ for (const e of ENT) {
   }
 }
 console.log('SIN FUENTE (' + sinFuente.length + '):', sinFuente.join(' · '));
+/* ---------- inserciones musculares (origen / inserción) sobre el hueso ---------- */
+const normM = (k) => k.split('_').filter((t) => t && !/^(muscles?|of|the|m)$/.test(t)).join('_');
+const porMusculo = new Map();
+for (const u of unidades.values()) for (const p of u.parts) { const e = u.ent[p.ei]; if (e.layer === 'musculo' && !porMusculo.has(normM(p.m.key))) porMusculo.set(normM(p.m.key), e); }
+const sinMusculo = new Set(); let nIns = 0;
+// nombres de inserción que no coinciden con el de la malla del músculo: [sid, rótulo opcional]
+const ALIAS = { biceps_brachii_muscle: ['biceps'], biceps_femoris_muscle: ['biceps_femoral'], deltoid_muscle: ['deltoides'], pectoralis_major_muscle: ['pectoral_mayor'],
+  triceps_brachii_muscle: ['triceps'], masseter: ['masetero'], pronator_teres: ['pronador_redondo'], flexor_carpi_ulnaris: ['flexor_cubital_carpo'],
+  extensor_carpi_ulnaris: ['extensor_cubital_carpo'], flexor_digitorum_superficialis: ['flexor_superficial_dedos'], adductor_pollicis: ['aductor_pulgar'],
+  lateral_pterygoid_muscle: ['pterigoideos', 'Pterigoideo lateral'], iliopsoas_muscle: ['psoas', 'Iliopsoas'], quadriceps_femoris_muscle: ['recto_femoral', 'Cuádriceps (tendón común)'],
+  triceps_surae_muscle: ['gastrocnemio', 'Tríceps sural (tendón calcáneo)'], patellar_ligament: ['recto_femoral', 'Ligamento rotuliano'],
+  common_extensor_tendon: ['extensor_dedos', 'Tendón extensor común (epicóndilo lateral)'], common_flexor_tendon: ['flexor_radial_carpo', 'Tendón flexor común (epicóndilo medial)'],
+  erector_spinae: ['erector_columna', 'Erector de la columna'], levator_ani: ['elevador_ano', 'Elevador del ano'], trochanteric_insertion: ['gluteo_medio', 'Glúteos medio y menor (trocánter mayor)'] };
+const porSid = new Map(); for (const e of ENT) if (e.layer === 'musculo' && !porSid.has(e.sid)) porSid.set(e.sid, e);
+for (const m of meshes) {
+  if (m.sys !== 'insertions') continue;
+  const r = /^(.*?)_(origin|insertion)(_\d+)?$/.exec(m.key); if (!r) { sinMusculo.add(m.key); continue; }
+  const b = normM(r[1]);
+  let e = porMusculo.get(b) || porMusculo.get(b + '_tendon') || porMusculo.get(b.replace(/_(manus|hand)$/, '')) || porMusculo.get(b.replace(/_(pedis|foot)$/, ''));
+  if (!e) for (const [k, v] of porMusculo) if (k.length > 8 && (k.startsWith(b + '_') || b.startsWith(k + '_'))) { e = v; break; }
+  let rot = null;
+  if (!e && ALIAS[r[1]] && porSid.has(ALIAS[r[1]][0])) { e = porSid.get(ALIAS[r[1]][0]); rot = ALIAS[r[1]][1] || null; }
+  if (!e) { sinMusculo.add(r[1]); continue; }
+  const tipo = r[2] === 'origin' ? 'O' : 'I', lbl = tipo + '|' + (rot || e.label || '');
+  const ent = { layer: 'insercion', sid: e.sid, label: lbl, src: [], o: { c: tipo === 'O' ? '.88,.30,.26' : '.22,.50,.95' } };
+  const k = ['insercion', e.sid, lbl, m.lado, m.key, ''].join('|');
+  let u = unidades.get(k); if (!u) { u = { k, ent: [ent], parts: [], side: m.lado, conj: '' }; unidades.set(k, u); }
+  u.parts.push({ m, ei: 0 }); nIns++;
+}
+console.log('inserciones asignadas', nIns, '· sin músculo (' + sinMusculo.size + '):', [...sinMusculo].join(' '));
 
 /* ---------- construir mallas ---------- */
 function tejido(e, mk) {
@@ -225,8 +256,8 @@ for (const u of U) {
 /* ---------- oclusión ambiental: rayos sobre rejilla de vóxeles + cavidad por curvatura ---------- */
 const VX = .5, X0 = -38, Y0 = -3, Z0 = -16, NX = 152, NY = 360, NZ = 84, NXY = NX * NY;
 const GR = { hueso: 0, ligamento: 0, musculo: 1, nervio: 2, arteria: 2, vena: 2, organo: 3 };
-const INTERNO = /^(cuerpo_calloso|talamo|ganglios_basales|hipocampo|ventriculos|senos_venosos|bronquios|oido_interno|huesecillos|venas_cardiacas|hipofisis|optico|oculomotores|trigemino|olfatorio|cerebral_.*|poligono_willis|basilar|cerebelosas|coronaria_.*|tronco_encefalico)$/;
-const interno = (e) => INTERNO.test(e.sid) || /Sustancia blanca|Válvula|papilares|Pirámides|Pelvis y|Iris|Cristalino|Uretra/.test(e.label || '');
+const INTERNO = /^(esclera|cornea|conjuntiva|coroides|retina|vitreo|cristalino|zonula|cuerpo_ciliar|iris|humor_acuoso|malla_trabecular|canal_schlemm|membrana_timpanica|trompa_eustaquio|cuerpo_calloso|talamo|ganglios_basales|hipocampo|ventriculos|senos_venosos|bronquios|oido_interno|huesecillos|venas_cardiacas|hipofisis|optico|oculomotores|trigemino|olfatorio|cerebral_.*|poligono_willis|basilar|cerebelosas|coronaria_.*|tronco_encefalico)$/;
+const interno = (e) => !!e.o.esc || INTERNO.test(e.sid) || /Sustancia blanca|Válvula|papilares|Pirámides|Pelvis y|Iris|Cristalino|Uretra/.test(e.label || '');
 const occ = [0, 1, 2, 3].map(() => new Uint8Array(NX * NY * NZ));
 for (const u of U) {
   const e = u.ent[0], g = GR[e.layer]; if (g === undefined || interno(e)) continue;
@@ -284,7 +315,7 @@ console.log('oclusión lista', Math.round((Date.now() - t0) / 1000) + ' s');
 
 /* ---------- codificación: recorrido de la malla + predicción por paralelogramo ---------- */
 // agrupar por capa/tejido para poder dibujar en lotes
-const OL = ['hueso', 'ligamento', 'musculo', 'nervio', 'arteria', 'vena', 'organo', 'piel'];
+const OL = ['hueso', 'insercion', 'ligamento', 'musculo', 'nervio', 'arteria', 'vena', 'organo', 'piel'];
 U.sort((a, b) => OL.indexOf(a.ent[0].layer) - OL.indexOf(b.ent[0].layer));
 const OPS = [], REF = [], POS = [], AOS = [], CLS = [], CAB = [];
 const vi = (A, n) => { while (n > 127) { A.push((n & 127) | 128); n >>>= 7; } A.push(n); };
@@ -320,7 +351,7 @@ for (const u of U) {
   }
   if (cnt !== nt) throw new Error('recorrido incompleto');
   CAB.push({ s: u.side, m: u.espejo ? 1 : 0, v: ord.length, t: nt, e: u.ent[0].o.eje ? u.ent[0].o.eje.split(',').map(Number) : 0, u: u.ent[0].o.uv || 0,
-    c: u.clases.map((c) => [c.e.layer, c.e.sid, c.e.label || 0, c.k || 0, c.e.o.c ? c.e.o.c.split(',').map(Number) : 0]) });
+    c: u.clases.map((c) => [c.e.layer, c.e.sid, c.e.label || 0, c.k || 0, c.e.o.c ? c.e.o.c.split(',').map(Number) : 0, c.e.o.a ? +c.e.o.a : 0, c.e.o.esc || 0]) });
 }
 // compactar símbolos: cuatro operaciones por byte
 const op4 = new Uint8Array(Math.ceil(OPS.length / 4)); OPS.forEach((o, i) => (op4[i >> 2] |= o << ((i & 3) * 2)));

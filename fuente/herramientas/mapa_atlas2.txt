@@ -269,17 +269,12 @@ organo|glandulas_salivales|Glándula parótida|parotid_gland accessory_parotid_g
 organo|glandulas_salivales|Glándula submandibular|submandibular_gland submandibular_duct|c=.82,.60,.42
 organo|glandulas_salivales|Glándula sublingual|sublingual_gland|c=.82,.60,.42
 organo|hipofisis||adenohypophysis neurohypophysis|c=.84,.56,.46
-organo|globo_ocular||sclera|c=.96,.95,.93
-organo|globo_ocular|Iris|iris|c=.36,.22,.12
-organo|globo_ocular|Cristalino|lens|c=.07,.08,.10
 organo|aparato_lagrimal||lacrimal_gland lacrimal_sac nasolacrimal_duct|c=.82,.66,.56
 organo|oido_interno|Cóclea|scala_tympani scala_vestibuli|c=.80,.74,.60
 organo|oido_interno|Conductos semicirculares y vestíbulo|anterior_semicircular_canal lateral_semicircular_canal posterior_semicircular_canal common_bony_limb vestibule|c=.76,.72,.62
-organo|oido_interno|Membrana timpánica|tympanic_membrane|c=.86,.80,.72
 organo|esofago||oesophagus|c=.74,.46,.42
 organo|estomago||stomach|c=.80,.50,.44
 organo|duodeno||duodenum|c=.80,.56,.42
-organo|intestino_delgado||jejunum|c=.84,.60,.52
 organo|colon|Colon ascendente y ciego|ascending_colon|c=.74,.50,.42
 organo|colon|Colon transverso|transverse_colon|c=.76,.52,.44
 organo|colon|Colon descendente|descending_colon|c=.74,.50,.42
