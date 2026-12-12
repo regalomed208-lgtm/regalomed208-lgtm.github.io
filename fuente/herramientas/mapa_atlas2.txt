@@ -290,7 +290,8 @@ organo|rinon||fibrous_capsule_of_kidney|c=.58,.22,.18
 organo|rinon|Pirámides renales|renal_pyramids|c=.50,.16,.14
 organo|rinon|Pelvis y cálices renales|renal_pelvis major_calices minor_calices|c=.88,.76,.58
 organo|suprarrenal||suprarenal_gland|c=.86,.66,.36
-organo|ureter||ureter|c=.90,.75,.60
+organo|ureter||ureter|y>88.8,c=.90,.75,.60
+organo|ureter||ureter|y<88.8,c=.90,.75,.60,sx=m
 organo|vejiga||urinary_bladder|c=.82,.62,.50
 organo|prostata||prostate|c=.70,.42,.38
 organo|prostata|Vesícula seminal|seminal_gland|c=.80,.62,.50

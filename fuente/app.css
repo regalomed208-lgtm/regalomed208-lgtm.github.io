@@ -73,6 +73,8 @@ svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke
 .chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
 .chip.car{background:var(--acc);border-color:var(--acc);color:var(--acc-tx)}
 .chip.vis{border-color:var(--acc-line);color:var(--acc);background:var(--acc-bg)}
+.chip.sx{color:var(--acc);border-color:var(--acc-line)}
+.chip.sx::after{content:'\21C4';font-weight:700;opacity:.65}
 .chip.vis .x{margin-left:2px;width:18px;height:18px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--glass)}
 .chip.vis .x svg{width:11px;height:11px;stroke-width:2.6}
 .a-side{position:absolute;right:10px;top:calc(112px + var(--sat));display:flex;flex-direction:column;gap:8px;z-index:5}

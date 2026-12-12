@@ -25,6 +25,8 @@ const HIDDEN = new Set();
 
 function groupKey(m) { return m.sid + '|' + m.side + '|' + (m.label || '') + (m.esc ? '|' + m.esc : ''); }
 function gName(g) { const I = INFO[g.sid]; return g.label || (I ? I.n : g.sid); }
+/* sexo del modelo: 'm' o 'f'; un grupo sin sexo existe en ambos */
+const sexoOk = (g) => !g.sexo || g.sexo === (R.sexo || 'm');
 function gFull(g) { return gName(g) + (g.side ? ' (' + SIDE_TXT[g.side].toLowerCase() + ')' : ''); }
 
 /* ---------------- Inicio del atlas ---------------- */
@@ -61,11 +63,15 @@ async function initAtlas() {
     let mn = [1e9, 1e9, 1e9], mx = [-1e9, -1e9, -1e9];
     for (const m of g.meshes) for (let k = 0; k < 3; k++) { mn[k] = Math.min(mn[k], m.bmin[k]); mx[k] = Math.max(mx[k], m.bmax[k]); }
     g.center = V3.lerp(mn, mx, 0.5); g.radius = Math.max(1.2, V3.dist(mn, mx) / 2);
+    const sx = g.meshes[0].sexo || '';
+    g.sexo = g.meshes.every((m) => (m.sexo || '') === sx) ? sx : '';
     g.search = normTxt(gName(g) + ' ' + ((INFO[g.sid] && ((INFO[g.sid].syn || '') + ' ' + (INFO[g.sid].n || '') + ' ' + (INFO[g.sid].g || ''))) || ''));
   }
   GLIST = Array.from(GROUPS.values()).filter((g) => g.layer !== 'piel');
   console.log('Modelo: ' + MODEL.meshes.length + ' mallas, ' + GLIST.length + ' estructuras, geometría ' + Math.round(tb - t0) + ' ms, oclusión ' + aoMs + ' ms, total ' + Math.round(performance.now() - t0) + ' ms (calidad ' + GQ + ')');
   MODEL.meshes.length = 0;
+  R.sexo = store.get('sexo', 'm') === 'f' ? 'f' : 'm';
+  if (typeof renderChips === 'function') renderChips();
   setupControls(cv);
   setupAtlasUI();
   resetView(true);
@@ -278,12 +284,13 @@ function setupAtlasUI() {
     if (s.length < 2) { qr.classList.remove('on'); return; }
     const words = s.split(/\s+/);
     const res = GLIST.filter((g) => words.every((w) => g.search.includes(w)))
-      .sort((a, b) => (a.search.startsWith(s) ? 0 : 1) - (b.search.startsWith(s) ? 0 : 1) || gName(a).length - gName(b).length).slice(0, 40);
-    qr.innerHTML = res.length ? res.map((g, i) => '<button data-i="' + i + '"><i class="dot" style="background:rgb(' + g.meshes[0].color.map((v) => Math.round(v * 255)).join(',') + ')"></i>' + esc(gName(g)) + '<small>' + (g.side ? SIDE_TXT[g.side] + ' · ' : '') + LAYERS[g.layer].n + '</small></button>').join('') : '<button disabled>Sin resultados</button>';
+      .sort((a, b) => (sexoOk(a) ? 0 : 1) - (sexoOk(b) ? 0 : 1) || (a.search.startsWith(s) ? 0 : 1) - (b.search.startsWith(s) ? 0 : 1) || gName(a).length - gName(b).length).slice(0, 40);
+    qr.innerHTML = res.length ? res.map((g, i) => '<button data-i="' + i + '"><i class="dot" style="background:rgb(' + g.meshes[0].color.map((v) => Math.round(v * 255)).join(',') + ')"></i>' + esc(gName(g)) + '<small>' + (g.side ? SIDE_TXT[g.side] + ' · ' : '') + LAYERS[g.layer].n + (sexoOk(g) ? '' : ' · modelo ' + (g.sexo === 'f' ? 'femenino' : 'masculino')) + '</small></button>').join('') : '<button disabled>Sin resultados</button>';
     qr.classList.add('on');
     $$('button[data-i]', qr).forEach((b) => (b.onclick = () => {
       const g = res[+b.dataset.i];
       if ((g.esc || '') !== (R.escena || '')) { if (TOUR.on) tourStop(true); focoSalir(); setEscena(g.esc, true); }
+      if (!sexoOk(g)) setSexo(g.sexo, true);
       LAYERS[g.layer].on = true; if (LAYERS[g.layer].op < 0.45) LAYERS[g.layer].op = 1;
       for (const m of g.meshes) m.hidden = false; HIDDEN.delete(g);
       if (R.isolate && !R.isolate.has(g.meshes[0])) R.isolate = null;
@@ -333,7 +340,9 @@ function togglePanel(k) {
 }
 function renderLayersPanel() {
   const p = $('#panel');
-  let h = '<h4>Capas y transparencia</h4>';
+  let h = '<h4>Modelo</h4><div class="seg" id="sexSeg">' + [['m', 'Masculino'], ['f', 'Femenino']].map(([k, n]) => '<button data-s="' + k + '" class="' + ((R.sexo || 'm') === k ? 'on' : '') + '">' + n + '</button>').join('') + '</div>' +
+    '<p class="note" style="margin-top:6px">Cambia pelvis, genitales, vejiga, periné y mamas. El resto del cuerpo es el mismo modelo en ambos.</p>';
+  h += '<h4 style="margin-top:12px">Capas y transparencia</h4>';
   for (const k in LAYERS) {
     const L = LAYERS[k];
     h += '<div class="lrow"><label><span class="sw"><input type="checkbox" data-l="' + k + '"' + (L.on ? ' checked' : '') + '><span></span></span><i class="dot" style="background:rgb(' + L.c.map((v) => Math.round(v * 255)).join(',') + ')"></i>' + L.n + '</label><span></span><input type="range" min="0.05" max="1" step="0.05" value="' + L.op + '" data-o="' + k + '" aria-label="Opacidad ' + L.n + '"></div>';
@@ -348,6 +357,7 @@ function renderLayersPanel() {
   h += '<div class="lrow"><label><span class="sw"><input type="checkbox" id="hqO"' + (GQ >= 1.3 ? ' checked' : '') + '><span></span></span>Gráficos de alta calidad</label></div><p class="note">Desactívalo si el atlas va lento en tu móvil (se recarga con menor resolución).</p>';
   h += '<details class="cred"><summary>Créditos del modelo 3D</summary>' + CREDITOS_MODELO.map((c) => '<p><a href="' + c[2] + '" target="_blank" rel="noopener">' + esc(c[0]) + '</a><br>' + esc(c[1]) + '</p>').join('') + '<p>' + esc(CAMBIOS_MODELO) + '</p></details>';
   p.innerHTML = h;
+  $$('#sexSeg button', p).forEach((b) => (b.onclick = () => { setSexo(b.dataset.s); renderLayersPanel(); }));
   $$('input[data-l]', p).forEach((i) => (i.onchange = () => { LAYERS[i.dataset.l].on = i.checked; R.dirty = true; markCustom(); }));
   $$('input[data-o]', p).forEach((i) => (i.oninput = () => { const L = LAYERS[i.dataset.o]; L.op = +i.value; L.on = true; $('input[data-l="' + i.dataset.o + '"]', p).checked = true; R.dirty = true; markCustom(); }));
   $$('#clipSeg button', p).forEach((b) => (b.onclick = () => { clipState.mode = b.dataset.m; if (b.dataset.m !== 'none') clipState.v = CLIP_RANGES[b.dataset.m][2]; applyClip(); renderLayersPanel(); }));
@@ -381,7 +391,7 @@ function renderQuizPanel() {
 function quizPool() {
   return GLIST.filter((g) => {
     if (['orbita', 'disco', 'cartilago_costal', 'dientes', 'raices_espinales', 'musculos_planta'].includes(g.sid)) return false;
-    if ((g.esc || '') !== (R.escena || '') || g.layer === 'insercion' || HIDDEN.has(g)) return false;
+    if ((g.esc || '') !== (R.escena || '') || !sexoOk(g) || g.layer === 'insercion' || HIDDEN.has(g)) return false;
     if (QUIZ.layer === 'car') return enPoolCarrera(g);
     if (QUIZ.layer !== 'all') return g.layer === QUIZ.layer;
     const L = LAYERS[g.layer];

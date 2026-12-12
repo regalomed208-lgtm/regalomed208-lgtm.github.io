@@ -10,6 +10,7 @@ Object.assign(WIKI, {
   cricoaritenoideo_lateral: 'Lateral cricoarytenoid muscle', aritenoideos: 'Arytenoid muscle', tiroaritenoideo: 'Thyroarytenoid muscle',
   palatofaringeo: 'Palatopharyngeus muscle', estilofaringeo: 'Stylopharyngeus muscle',
   yeyuno: 'Jejunum', ileon: 'Ileum', utero: 'Uterus', trompa_uterina: 'Fallopian tube', ovario: 'Ovary', placenta: 'Placenta', cordon_umbilical: 'Umbilical cord',
+  vagina: 'Vagina', uretra_femenina: 'Urethra', vulva: 'Vulva', mama: 'Mammary gland', perine: 'Perineal body', musc_perine: 'Bulbospongiosus muscle',
 });
 // categorías de Commons comprobadas (≥ 3 archivos)
 Object.assign(WIKI_CAT, {

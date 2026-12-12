@@ -1,7 +1,7 @@
 /* =====================================================================
    MÓDULOS POR CARRERA
    · selector de carrera con vistas rápidas, recorridos y examen propios
-   · escenas aparte (pelvis femenina y placenta del Human Reference Atlas)
+   · modelo masculino o femenino (pelvis, genitales, periné y mamas) y escena aparte de la placenta
    · modo disección: tocar para retirar estructuras, con deshacer
    · recorridos guiados (procedimientos y enfermedades) con rutas animadas
    · simulador de nutrición: alimento × situación clínica × fármaco
@@ -20,15 +20,16 @@ function gruposDe(lista, lado, esc) {
     const m = /^(ins:)?([a-z0-9_]+)(?:\/([^@]+))?(?:@([LR*]))?$/.exec(tk);
     if (!m) { console.warn('Estructura mal escrita: ' + tk); continue; }
     const ins = !!m[1], sid = m[2], lab = m[3], sd = m[4] === '*' ? '' : m[4] || lado || '';
-    let n = 0;
+    let n = 0, otro = 0;
     for (const g of GLIST) {
       if (g.sid !== sid || (g.esc || '') !== e0 || (g.layer === 'insercion') !== ins) continue;
+      if (!sexoOk(g)) { otro++; continue; } // estructura del otro sexo: se omite sin aviso
       if (lab !== undefined && (lab === '-' ? g.label : g.label !== lab)) continue;
       if (sd && g.side && g.side !== sd) continue;
       if (!out.includes(g)) out.push(g);
       n++;
     }
-    if (!n) console.warn('Sin estructuras para «' + tk + '» en la escena «' + e0 + '»');
+    if (!n && !otro) console.warn('Sin estructuras para «' + tk + '» en la escena «' + e0 + '»');
   }
   return out;
 }
@@ -73,12 +74,17 @@ function aplicarPaso(p, d) {
   d = d || {};
   const v = (k) => (p[k] !== undefined ? p[k] : d[k]);
   limpiarPaso();
-  const esc = v('esc') || '', lado = v('lado') || '';
+  const esc = v('esc') || '', lado = v('lado') || '', sx = v('sexo');
   if ((R.escena || '') !== esc) setEscena(esc, true);
+  if (sx && sx !== R.sexo) setSexo(sx, true);
   aplicarCapas(v('capas') || CAPA_BASE);
   const gs = v('solo') ? gruposDe(v('solo'), lado, esc) : null, gat = gruposDe(v('atenuar'), lado, esc);
   const mk = gruposDe(p.marcar, lado, esc);
-  if (gs) { for (const g of gs.concat(gat, mk)) LAYERS[g.layer].on = true; R.isolate = mallasDe(gs.concat(gat, mk)); } else R.isolate = null;
+  if (gs) {
+    for (const g of gs.concat(gat, mk)) LAYERS[g.layer].on = true;
+    R.isolate = mallasDe(gs.concat(gat, mk));
+    if (v('conPiel')) for (const m of R.meshes) if (m.layer === 'piel') R.isolate.add(m); // aislar sin perder la silueta
+  } else R.isolate = null;
   for (const m of mallasDe(gruposDe(v('ocultar'), lado, esc))) if (!m.hidden) { m.hidden = true; PASO.ocultas.push(m); }
   for (const m of mallasDe(gat)) { PASO.alfas.push([m, m.alpha]); m.alpha = Math.min(m.alpha || 1, 0.2); }
   R.selected = mk.length ? mallasDe(mk) : null; R.selT = performance.now();
@@ -101,7 +107,17 @@ function aplicarPaso(p, d) {
 }
 
 /* ---------------- escenas aparte ---------------- */
-const ESCENAS = { '': 'Cuerpo completo', pf: 'Pelvis femenina · modelo HRA', pl: 'Placenta a término y cordón · modelo HRA' };
+const ESCENAS = { '': 'Cuerpo completo', pl: 'Placenta a término y cordón · modelo HRA' };
+/* ---------------- modelo masculino / femenino ---------------- */
+function setSexo(s, silencioso) {
+  s = s === 'f' ? 'f' : 'm';
+  if (R.sexo === s) return;
+  R.sexo = s; store.set('sexo', s);
+  if (SEL && !sexoOk(SEL)) select(null);
+  if (R.isolate) { const ok = [...R.isolate].some((m) => !m.sexo || m.sexo === s); if (!ok) R.isolate = null; }
+  R.dirty = true; renderChips(); updateBars();
+  if (!silencioso) toast(s === 'f' ? 'Modelo femenino' : 'Modelo masculino');
+}
 function setEscena(e, sinCamara) {
   e = e || '';
   R.escena = e; R.isolate = null; select(null);
@@ -166,12 +182,13 @@ function rutaFrame(now) {
 const TOUR = { on: false, def: null, i: 0, prev: null };
 function guardarEstado() {
   const cap = {}; for (const k in LAYERS) cap[k] = [LAYERS[k].on, LAYERS[k].op];
-  return { cap, preset: curPreset, iso: R.isolate, clip: Object.assign({}, clipState), esc: R.escena || '', cam: { tgt: R.cam.tgt.slice(), dist: R.cam.dist, yaw: R.cam.yaw, pitch: R.cam.pitch } };
+  return { cap, preset: curPreset, iso: R.isolate, clip: Object.assign({}, clipState), esc: R.escena || '', sexo: R.sexo, cam: { tgt: R.cam.tgt.slice(), dist: R.cam.dist, yaw: R.cam.yaw, pitch: R.cam.pitch } };
 }
 function restaurarEstado(s) {
   if (!s) return;
   for (const k in s.cap) { LAYERS[k].on = s.cap[k][0]; LAYERS[k].op = s.cap[k][1]; }
   if ((R.escena || '') !== s.esc) setEscena(s.esc, true);
+  if (s.sexo && s.sexo !== R.sexo) setSexo(s.sexo, true);
   R.isolate = s.iso; Object.assign(clipState, s.clip); applyClip();
   curPreset = s.preset; renderChips();
   R.flyTo(s.cam.tgt, s.cam.dist, s.cam.yaw, s.cam.pitch);
@@ -302,10 +319,12 @@ function renderChips() {
   const c = carActual(), f = FOCO.on ? c.focos[FOCO.i] : null;
   let h = '<button class="chip car" id="chCar" aria-label="Vistas de ' + esc(c.n) + '">' + ico(c.ico) + esc(c.corto || c.n) + (f ? '' : ' · ' + c.focos.length + ' vistas') + ico('chev', 'dd') + '</button>';
   if (f) h += '<span class="chip vis"><span id="chVis" style="max-width:150px;overflow:hidden;text-overflow:ellipsis">' + esc(f.n) + '</span><button class="x" id="chVisX" aria-label="Quitar vista">' + ico('x') + '</button></span>';
+  h += '<button class="chip sx" id="chSexo" aria-label="Cambiar entre modelo masculino y femenino" title="Modelo masculino o femenino">' + (R && R.sexo === 'f' ? 'Femenino' : 'Masculino') + '</button>';
   h += '<button class="chip' + (curPreset && !f ? ' on' : '') + '" id="chSis">' + ico('capas') + (curPreset && !f ? esc(curPreset) : 'Sistemas') + ico('chev', 'dd') + '</button>';
   P.innerHTML = h;
   $('#chCar').onclick = () => togglePanel('vistas');
   $('#chSis').onclick = () => togglePanel('sistemas');
+  $('#chSexo').onclick = () => setSexo(R.sexo === 'f' ? 'm' : 'f');
   if (f) { $('#chVis').onclick = () => togglePanel('vistas'); $('#chVisX').onclick = (e) => { e.stopPropagation(); focoSalir(); }; }
 }
 function renderPanelExtra(k) {
@@ -325,7 +344,7 @@ function renderVistasPanel() {
     const items = c.focos.map((fo, i) => [fo, i]).filter(([fo]) => fo.reg === rk);
     if (!items.length) continue;
     h += '<div class="cat2">' + esc(rn) + '</div><div class="vlist">' + items.map(([fo, i]) => '<button class="vb' + (FOCO.on && FOCO.i === i ? ' on' : '') + '" data-f="' + i + '">' + esc(fo.n) +
-      '<small>' + (fo.esc ? 'modelo aparte' : fo.corte ? 'en corte' : '') + '</small></button>').join('') + '</div>';
+      '<small>' + (fo.esc ? 'modelo aparte' : fo.sexo ? (fo.sexo === 'f' ? 'modelo femenino' : 'modelo masculino') : fo.corte ? 'en corte' : '') + '</small></button>').join('') + '</div>';
   }
   if (FOCO.on) h += '<button class="btn" id="vsOff" style="width:100%;margin-top:10px">Quitar la vista</button>';
   h += '<p class="note">Cada vista aísla la zona, aplica el corte y encuadra la cámara. Los recorridos guiados están en <b>Aprende</b>.</p><button class="lnk" id="vsTodas">Ver la descripción de cada carrera</button>';
@@ -349,7 +368,7 @@ function renderCarreraPanel() {
   $$('[data-c]', p).forEach((b) => (b.onclick = () => { elegirCarrera(b.dataset.c); togglePanel('aprende'); }));
 }
 function itemTour(t) {
-  return '<button class="tl" data-t="' + t.id + '"><b>' + esc(t.t) + '</b><small>' + esc(t.cat) + ' · ' + t.pasos.length + ' pasos' + (t.esc ? ' · modelo aparte' : '') + '</small></button>';
+  return '<button class="tl" data-t="' + t.id + '"><b>' + esc(t.t) + '</b><small>' + esc(t.cat) + ' · ' + t.pasos.length + ' pasos' + (t.esc ? ' · modelo aparte' : t.sexo ? (t.sexo === 'f' ? ' · modelo femenino' : ' · modelo masculino') : '') + '</small></button>';
 }
 function renderAprende() {
   const p = $('#panel'), c = carActual();
@@ -369,9 +388,10 @@ function renderAprende() {
   $('#apDis').onclick = () => { closePanel(); disecarEntrar(); };
 }
 function prepQuizCarrera() {
-  const ce = carActual().escExamen;
+  const ce = carActual().escExamen, cs = carActual().sexoExamen;
   if (ce !== undefined && (R.escena || '') !== ce) setEscena(ce, true);
-  const gs = GLIST.filter((g) => EXAMEN_CAR.has(g.sid) && (g.esc || '') === (R.escena || '') && g.layer !== 'insercion');
+  if (cs && cs !== R.sexo) setSexo(cs, true);
+  const gs = GLIST.filter((g) => EXAMEN_CAR.has(g.sid) && (g.esc || '') === (R.escena || '') && sexoOk(g) && g.layer !== 'insercion');
   for (const g of gs) { LAYERS[g.layer].on = true; if (LAYERS[g.layer].op < 0.45) LAYERS[g.layer].op = 1; }
   R.isolate = gs.length ? mallasDe(gs) : null; R.dirty = true;
 }

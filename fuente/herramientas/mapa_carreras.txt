@@ -36,28 +36,55 @@ musculo|aritenoideos|Aritenoideo oblicuo y ariepiglótico|ary_epiglottic_part_of
 musculo|tiroaritenoideo||external_part_of_thyro_arytenoid_muscle thyro_epiglottic_part_of_thyro_arytenoid_muscle
 musculo|palatofaringeo||palatopharyngeus_muscle
 musculo|estilofaringeo||stylopharyngeus_muscle
-# Pelvis femenina (HRA, escena aparte «pf»)
-hueso|coxal|Ilion|hra_ilium_compact_bone|esc=pf,e=.03
-hueso|coxal|Isquion|hra_ischium_compact_bone|esc=pf,e=.03
-hueso|coxal|Pubis|hra_pubis_compact_bone|esc=pf,e=.03
-hueso|sacro||hra_sacrum|esc=pf,medio,e=.03
-hueso|coccix||hra_coccyx|esc=pf,medio,e=.03
-organo|utero|Fondo uterino|hra_fundus_of_uterus|esc=pf,medio,c=.82,.46,.46
-organo|utero|Pared anterior del útero|hra_anterior_wall_of_uterus|esc=pf,medio,c=.80,.44,.44
-organo|utero|Pared posterior del útero|hra_posterior_wall_of_uterus|esc=pf,medio,c=.74,.40,.40
-organo|utero|Cuernos uterinos|hra_cornua|esc=pf,medio,c=.80,.46,.46
-organo|utero|Segmento uterino inferior|hra_lower_uterine_segment|esc=pf,medio,c=.84,.52,.50
-organo|utero|Cuello uterino (cérvix)|hra_cervix|esc=pf,medio,c=.88,.60,.58
-organo|utero|Orificio cervical interno|hra_internal_cervical_os|esc=pf,medio,c=.60,.25,.30
-organo|utero|Orificio cervical externo|hra_external_cervical_os|esc=pf,medio,c=.60,.25,.30
-organo|trompa_uterina|Istmo|hra_isthmus_of_fallopian_tube|esc=pf,c=.88,.62,.56
-organo|trompa_uterina|Ampolla|hra_ampulla_of_uterine_tube|esc=pf,c=.86,.58,.54
-organo|trompa_uterina|Infundíbulo y fimbrias|hra_uterine_tube_infundibulum hra_fibria_of_uterine_tube|esc=pf,c=.90,.64,.60
-organo|ovario||hra_ovary|esc=pf,c=.92,.82,.74
-organo|vejiga|Cúpula vesical|hra_fundus_of_urinary_bladder_dome|esc=pf,medio,c=.86,.68,.56
-organo|vejiga|Base vesical|hra_fundus_of_urinary_bladder_base|esc=pf,medio,c=.82,.62,.50
-organo|vejiga|Trígono vesical|hra_trigone_of_urinary_bladder hra_ureteral_orifice|esc=pf,medio,c=.90,.56,.42
-organo|vejiga|Cuello vesical|hra_urinary_bladder_neck_smooth_muscle|esc=pf,medio,c=.80,.50,.42
+# Modo femenino (femenino.js): pelvis, órganos pélvicos y mama del HRA colocados en el cuerpo; el sexo viene de cada malla
+hueso|coxal|Ilion|hra_ilium_compact_bone|e=.02
+hueso|coxal|Isquion|hra_ischium_compact_bone|e=.02
+hueso|coxal|Pubis|hra_pubis_compact_bone|e=.02
+hueso|sacro||hra_sacrum|medio,e=.02
+hueso|coccix||hra_coccyx|medio,e=.02
+organo|utero|Fondo uterino|hra_fundus_of_uterus|medio,c=.82,.46,.46
+organo|utero|Pared anterior del útero|hra_anterior_wall_of_uterus|medio,c=.80,.44,.44
+organo|utero|Pared posterior del útero|hra_posterior_wall_of_uterus|medio,c=.74,.40,.40
+organo|utero|Cuernos uterinos|hra_cornua|medio,c=.80,.46,.46
+organo|utero|Segmento uterino inferior|hra_lower_uterine_segment|medio,c=.84,.52,.50
+organo|utero|Cuello uterino (cérvix)|hra_cervix|medio,c=.88,.60,.58
+organo|utero|Orificio cervical interno|hra_internal_cervical_os|medio,c=.60,.25,.30
+organo|utero|Orificio cervical externo|hra_external_cervical_os|medio,c=.60,.25,.30
+organo|utero|Unión cervicovaginal (zona de transformación)|hra_cervicovaginal_junction|medio,c=.92,.66,.66
+organo|trompa_uterina|Istmo|hra_isthmus_of_fallopian_tube|c=.88,.62,.56
+organo|trompa_uterina|Ampolla|hra_ampulla_of_uterine_tube|c=.86,.58,.54
+organo|trompa_uterina|Infundíbulo y fimbrias|hra_uterine_tube_infundibulum hra_fibria_of_uterine_tube|c=.90,.64,.60
+organo|ovario||hra_ovary|c=.92,.82,.74
+organo|vejiga|Cúpula vesical|hra_fundus_of_urinary_bladder_dome|medio,c=.86,.68,.56
+organo|vejiga|Base vesical|hra_fundus_of_urinary_bladder_base|medio,c=.82,.62,.50
+organo|vejiga|Trígono vesical|hra_trigone_of_urinary_bladder hra_ureteral_orifice|medio,c=.90,.56,.42
+organo|vejiga|Cuello vesical|hra_urinary_bladder_neck_smooth_muscle|medio,c=.80,.50,.42
+organo|ureter||fem_ureter|c=.90,.75,.60
+organo|mama|Tejido adiposo mamario|hra_mama_fat|espejo,e=.05,c=.96,.84,.64,a=.32
+organo|mama|Lóbulos mamarios (glándula)|hra_mama_mammary_lobes|espejo,e=.03,c=.90,.60,.56
+organo|mama|Conductos galactóforos|hra_mama_main_lactiferous_ducts|espejo,e=.015,c=.96,.90,.74
+organo|mama|Senos galactóforos|hra_mama_main_lactiferous_sinuses|espejo,e=.012,c=.94,.82,.64
+organo|mama|Ligamentos suspensorios (de Cooper)|hra_mama_suspensory_ligaments|espejo,e=.025,c=.94,.92,.86
+organo|mama|Areola|hra_mama_areola|espejo,c=.72,.44,.40
+organo|mama|Pezón|hra_mama_nipple|espejo,c=.66,.36,.34
+organo|mama|Tubérculos de Montgomery|hra_mama_areolar_tubercles|espejo,c=.76,.48,.44
+organo|vagina||fem_vagina|medio,c=.86,.52,.56
+organo|uretra_femenina||fem_uretra|medio,c=.90,.72,.40
+organo|vulva|Meato uretral externo|fem_meato|medio,c=.95,.80,.30
+organo|vulva|Introito vaginal (anillo himeneal)|fem_himen|medio,c=.80,.42,.46
+organo|vulva|Vestíbulo vaginal|fem_vestibulo|medio,c=.92,.60,.60
+organo|vulva|Labios menores|fem_labio_menor|c=.88,.54,.56
+organo|vulva|Labios mayores|fem_labio_mayor|c=.90,.74,.64
+organo|vulva|Clítoris (glande y prepucio)|fem_clitoris|medio,c=.80,.42,.52
+organo|vulva|Cuerpo y pilares del clítoris|fem_pilar_clitoris|c=.62,.30,.42
+organo|vulva|Bulbos del vestíbulo|fem_bulbo|c=.54,.30,.46
+organo|vulva|Glándulas vestibulares mayores (Bartholin)|fem_bartholin|c=.94,.82,.58
+organo|vulva|Monte del pubis|fem_monte_pubis|medio,c=.96,.86,.66,a=.55
+organo|perine|Cuerpo perineal (núcleo fibroso central)|fem_cuerpo_perineal|medio,c=.92,.88,.82
+musculo|musc_perine|Bulboesponjoso|fem_bulboesponjoso
+musculo|musc_perine|Isquiocavernoso|fem_isquiocavernoso
+musculo|musc_perine|Transverso superficial del periné|fem_transverso_perine
+piel|piel||fem_piel_torax fem_piel_vulva|medio
 # Placenta a término y cordón (HRA, escena aparte «pl»)
 organo|placenta|Cara materna (placa basal)|hra_basal_plate|esc=pl,medio,c=.56,.18,.20
 organo|placenta|Cara fetal (placa coriónica)|hra_chorionic_plate|esc=pl,medio,c=.74,.50,.60

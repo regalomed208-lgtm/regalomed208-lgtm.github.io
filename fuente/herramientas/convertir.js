@@ -51,7 +51,7 @@ const ENT = lines.concat(gen).map((l) => {
   return { layer, sid, label: label || null, src: src.split(/\s+/), o };
 });
 const ERR = { insercion: .02, hueso: .014, ligamento: .02, musculo: .03, nervio: .018, arteria: .016, vena: .018, organo: .022, piel: .05 };
-const ESID = { esclera: .004, cornea: .003, conjuntiva: .004, coroides: .004, retina: .003, vitreo: .004, cristalino: .003, zonula: .003, cuerpo_ciliar: .004, iris: .003, humor_acuoso: .003, malla_trabecular: .003, canal_schlemm: .003, utero: .01, trompa_uterina: .008, ovario: .008, placenta: .04, cordon_umbilical: .02, membrana_timpanica: .004, trompa_eustaquio: .008, cricotiroideo: .006, cricoaritenoideo_posterior: .006, cricoaritenoideo_lateral: .006, aritenoideos: .006, tiroaritenoideo: .006, oido_interno: .004, hipofisis: .008, aparato_lagrimal: .008, cerebro: .05, cerebelo: .045, tronco_encefalico: .03, dientes: .008, huesecillos: .004, falanges_mano: .012, metacarpianos: .014, falanges_pie: .012, escafoides: .012, semilunar: .012, piramidal: .012, pisiforme: .012, trapecio: .012, trapezoide: .012, grande: .012, ganchoso: .012, extraoculares: .012, globo_ocular: .01, oido_interno: .012, mimica: .025, orbicular_ojo: .025, orbicular_boca: .025, etmoides: .03, intercostales: .022 };
+const ESID = { esclera: .004, cornea: .003, conjuntiva: .004, coroides: .004, retina: .003, vitreo: .004, cristalino: .003, zonula: .003, cuerpo_ciliar: .004, iris: .003, humor_acuoso: .003, malla_trabecular: .003, canal_schlemm: .003, utero: .01, trompa_uterina: .008, ovario: .008, mama: .008, vulva: .004, vagina: .006, uretra_femenina: .004, perine: .006, musc_perine: .006, placenta: .04, cordon_umbilical: .02, membrana_timpanica: .004, trompa_eustaquio: .008, cricotiroideo: .006, cricoaritenoideo_posterior: .006, cricoaritenoideo_lateral: .006, aritenoideos: .006, tiroaritenoideo: .006, oido_interno: .004, hipofisis: .008, aparato_lagrimal: .008, cerebro: .05, cerebelo: .045, tronco_encefalico: .03, dientes: .008, huesecillos: .004, falanges_mano: .012, metacarpianos: .014, falanges_pie: .012, escafoides: .012, semilunar: .012, piramidal: .012, pisiforme: .012, trapecio: .012, trapezoide: .012, grande: .012, ganchoso: .012, extraoculares: .012, globo_ocular: .01, oido_interno: .012, mimica: .025, orbicular_ojo: .025, orbicular_boca: .025, etmoides: .03, intercostales: .022 };
 // piezas que se simplifican juntas para que no se abran grietas entre vecinas
 const CONJ = (e) => (e.sid === 'cerebro' && e.label !== 'Sustancia blanca') || e.sid === 'cerebelo' || e.sid === 'piel' ? e.sid : '';
 const ESQ = (p) => new RegExp('^' + p.replace(/\*/g, '.*') + '$');
@@ -154,9 +154,10 @@ function construir(u) {
         if (out.length < 3) continue;
         polis = []; for (let k = 1; k + 1 < out.length; k++) polis.push([out[0], out[k], out[k + 1]]);
       }
-      const tj = tejido(e, m.mat[t / 3]), ck = ei + '/' + tj;
+      // sexo: el de la malla (femenino.js) o el de la línea del mapa (sx=m / sx=f); vacío = ambos
+      const tj = tejido(e, m.mat[t / 3]), sx = m.sexo || e.o.sx || '', ck = ei + '/' + tj + '/' + sx;
       let ci = clases.findIndex((q) => q.ck === ck);
-      if (ci < 0) { ci = clases.length; clases.push({ ck, e, k: tj, n: 0 }); }
+      if (ci < 0) { ci = clases.length; clases.push({ ck, e, k: tj, n: 0, sx }); }
       clases[ci].n++;
       for (const p of polis) { idx.push(...p); cls.push(ci); }
     }
@@ -256,7 +257,7 @@ for (const u of U) {
 /* ---------- oclusión ambiental: rayos sobre rejilla de vóxeles + cavidad por curvatura ---------- */
 const VX = .5, X0 = -38, Y0 = -3, Z0 = -16, NX = 152, NY = 360, NZ = 84, NXY = NX * NY;
 const GR = { hueso: 0, ligamento: 0, musculo: 1, nervio: 2, arteria: 2, vena: 2, organo: 3 };
-const INTERNO = /^(esclera|cornea|conjuntiva|coroides|retina|vitreo|cristalino|zonula|cuerpo_ciliar|iris|humor_acuoso|malla_trabecular|canal_schlemm|membrana_timpanica|trompa_eustaquio|cuerpo_calloso|talamo|ganglios_basales|hipocampo|ventriculos|senos_venosos|bronquios|oido_interno|huesecillos|venas_cardiacas|hipofisis|optico|oculomotores|trigemino|olfatorio|cerebral_.*|poligono_willis|basilar|cerebelosas|coronaria_.*|tronco_encefalico)$/;
+const INTERNO = /^(mama|esclera|cornea|conjuntiva|coroides|retina|vitreo|cristalino|zonula|cuerpo_ciliar|iris|humor_acuoso|malla_trabecular|canal_schlemm|membrana_timpanica|trompa_eustaquio|cuerpo_calloso|talamo|ganglios_basales|hipocampo|ventriculos|senos_venosos|bronquios|oido_interno|huesecillos|venas_cardiacas|hipofisis|optico|oculomotores|trigemino|olfatorio|cerebral_.*|poligono_willis|basilar|cerebelosas|coronaria_.*|tronco_encefalico)$/;
 const interno = (e) => !!e.o.esc || INTERNO.test(e.sid) || /Sustancia blanca|Válvula|papilares|Pirámides|Pelvis y|Iris|Cristalino|Uretra/.test(e.label || '');
 const occ = [0, 1, 2, 3].map(() => new Uint8Array(NX * NY * NZ));
 for (const u of U) {
@@ -351,7 +352,7 @@ for (const u of U) {
   }
   if (cnt !== nt) throw new Error('recorrido incompleto');
   CAB.push({ s: u.side, m: u.espejo ? 1 : 0, v: ord.length, t: nt, e: u.ent[0].o.eje ? u.ent[0].o.eje.split(',').map(Number) : 0, u: u.ent[0].o.uv || 0,
-    c: u.clases.map((c) => [c.e.layer, c.e.sid, c.e.label || 0, c.k || 0, c.e.o.c ? c.e.o.c.split(',').map(Number) : 0, c.e.o.a ? +c.e.o.a : 0, c.e.o.esc || 0]) });
+    c: u.clases.map((c) => [c.e.layer, c.e.sid, c.e.label || 0, c.k || 0, c.e.o.c ? c.e.o.c.split(',').map(Number) : 0, c.e.o.a ? +c.e.o.a : 0, c.e.o.esc || 0, c.sx || 0]) });
 }
 // compactar símbolos: cuatro operaciones por byte
 const op4 = new Uint8Array(Math.ceil(OPS.length / 4)); OPS.forEach((o, i) => (op4[i >> 2] |= o << ((i & 3) * 2)));

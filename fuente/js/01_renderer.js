@@ -365,7 +365,7 @@ class Renderer {
     const out = [];
     for (const m of this.meshes) {
       const L = LAYERS[m.layer];
-      if (!L.on || m.hidden || (m.esc || '') !== (this.escena || '')) continue;
+      if (!L.on || m.hidden || (m.esc || '') !== (this.escena || '') || (m.sexo && m.sexo !== (this.sexo || 'm'))) continue;
       if (this.isolate && !this.isolate.has(m)) continue;
       if (forPick && (m.layer === 'piel' || L.op * (m.alpha || 1) < 0.45)) continue;
       out.push(m);

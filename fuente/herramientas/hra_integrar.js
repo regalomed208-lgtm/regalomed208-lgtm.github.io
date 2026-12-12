@@ -1,6 +1,7 @@
 // Integra modelos del Human Reference Atlas (HuBMAP, CC BY 4.0) en la lista de mallas de Z-Anatomy.
 //  · Ojo izquierdo detallado: se registra sobre la esclera de Z-Anatomy (escala uniforme + traslación).
-//  · Pelvis femenina, útero, trompas, ovarios y vejiga: escena aparte ('pf'), centrada en la pelvis del cuerpo.
+//  · Modo femenino (femenino.js): pelvis, útero, trompas, ovarios, vejiga y mama del HRA colocados en el cuerpo,
+//    más vagina, uretra, vulva y periné modelados a mano; marca como masculinas las piezas que se sustituyen.
 //  · Placenta y cordón: escena aparte ('pl').
 //  · Intestino delgado: solo se usa para rotular la malla de Z-Anatomy en yeyuno / íleon / íleon terminal.
 const path = require('path'), fs = require('fs');
@@ -34,14 +35,8 @@ module.exports = function integrar(meshes, dir) {
     console.log('  HRA ojo: escala', s.toFixed(3));
     for (const h of ojo) { mover(h, (x, y, z) => [zs.c[0] + (x - hs.c[0]) * s, zs.c[1] + (y - hs.c[1]) * s, zs.c[2] + (z - hs.c[2]) * s]); meshes.push(pseudo(h.name, h)); n++; }
   }
-  /* ---- pelvis femenina (escena aparte) ---- */
-  const pf = [...leer('VH_F_Pelvis'), ...leer('VH_F_Uterus'), ...leer('VH_F_Ovary_L'), ...leer('VH_F_Ovary_R'), ...leer('VH_F_Fallopian_Tube_L'), ...leer('VH_F_Fallopian_Tube_R'), ...leer('VH_F_Urinary_Bladder')];
-  if (pf.length) {
-    const hp = caja(pf.filter((m) => /pubis|ilium|ischium|sacrum|coccyx/.test(m.name))), zc = zb(/hip_bone_[lr]$/);
-    const sac = caja(pf.filter((m) => /sacrum/.test(m.name)));
-    const d = [-sac.c[0], zc.c[1] - hp.c[1], zc.c[2] - hp.c[2]];
-    for (const h of pf) { mover(h, (x, y, z) => [x + d[0], y + d[1], z + d[2]]); meshes.push(pseudo(h.name, h)); n++; }
-  }
+  /* ---- modo femenino (en el cuerpo) ---- */
+  n += require('./femenino.js')(meshes, leer, pseudo, mover);
   /* ---- placenta (escena aparte) ---- */
   const pl = leer('VH_F_Placenta');
   if (pl.length) {
